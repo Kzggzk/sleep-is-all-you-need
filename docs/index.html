@@ -1,0 +1,3632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Is All You Need (v2.0) — 跨期大睡理论、AI 生产力交汇点与 SleepFormer 架构 | KZG (口罩哥)</title>
+  <meta name="description" content="Sleep Is All You Need (v2.0) by KZG (口罩哥) — 致敬 Vaswani et al. (2017) NeurIPS 2017 经典版式，提出跨期大睡与 AI 生产力交汇最优控制理论及 SleepFormer 生物架构，附实时交互式交汇点模拟器与 66 篇跨学科一手文献库。" />
+  <meta property="og:title" content="Sleep Is All You Need (v2.0) — KZG (口罩哥)" />
+  <meta property="og:description" content="交互式 Sleep–AI 生产力交汇点模拟器 + SleepFormer 生物架构 + 66 篇神经科学与宏观经济学一手文献库。" />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --paper-tint: #F3F1EB;
+      --surface: #FFFFFF;
+      --ink: #111318;
+      --ink-secondary: #3F4550;
+      --ink-muted: #6C727F;
+      --rule: #E2E0D8;
+      --rule-strong: #C9C5B9;
+
+      /* Quantitative Crossover Palette */
+      --navy: #1B3B6F;
+      --navy-soft: #EEF3FA;
+      --navy-border: #B9CBE6;
+      --crimson: #B83B36;
+      --crimson-soft: #FDF1F0;
+      --crimson-border: #E8B8B5;
+      --amber: #A66E14;
+      --amber-soft: #FBF6EA;
+      --amber-border: #E6D3A5;
+      --pine: #246A4A;
+      --pine-soft: #EDF6F1;
+      --pine-border: #B5D9C6;
+      --slate: #737A86;
+
+      /* Vaswani (2017) Official Pastel Palette */
+      --v-peach: #FCE4D6;
+      --v-peach-b: #C98A63;
+      --v-blue: #DAE8FC;
+      --v-blue-b: #6C8EBF;
+      --v-yellow: #FFF2CC;
+      --v-yellow-b: #C8A94E;
+      --v-lavender: #E1D5E7;
+      --v-lavender-b: #9673A6;
+      --v-green: #D5E8D4;
+      --v-green-b: #82B366;
+      --v-coral: #F8CECC;
+      --v-coral-b: #B85450;
+
+      --font-serif: 'Newsreader', 'Noto Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 8px 24px rgba(17, 19, 24, 0.03);
+      --shadow-hover: 0 2px 6px rgba(17, 19, 24, 0.06), 0 14px 32px rgba(17, 19, 24, 0.05);
+      --max-w: 1180px;
+      --paper-col: 820px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    a:hover {
+      color: var(--crimson);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* Sticky Editorial Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .top-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 2px 6px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      background: var(--surface);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--paper-tint);
+    }
+
+    .nav-pill.primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .nav-pill.primary:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Left-Margin Authentic arXiv Stamp (Wide Desktop) */
+    .arxiv-margin-stamp {
+      position: fixed;
+      left: 14px;
+      top: 52%;
+      writing-mode: vertical-rl;
+      transform: translateY(-50%) rotate(180deg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #8A8F99;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 10;
+      display: none;
+    }
+
+    @media (min-width: 1320px) {
+      .arxiv-margin-stamp {
+        display: block;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Section 1: NeurIPS 2017 Double-Rule Hero Masthead */
+    .masthead {
+      padding: 36px 0 44px;
+    }
+
+    .masthead-sheet {
+      max-width: var(--paper-col);
+      margin: 0 auto;
+    }
+
+    .permission-banner {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .neurips-title-block {
+      border-top: 4px solid var(--ink);
+      border-bottom: 1.25px solid var(--ink);
+      padding: 24px 12px 22px;
+      text-align: center;
+    }
+
+    .neurips-title-block h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .masthead-subtitle {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .author-block {
+      text-align: center;
+      padding: 22px 0 20px;
+    }
+
+    .author-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .author-affiliation {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .author-meta-line {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .author-meta-line span.sep {
+      color: var(--rule-strong);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--paper-tint);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-pdf {
+      border-color: var(--crimson-border);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .btn-pdf:hover {
+      border-color: var(--crimson);
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* NeurIPS Indented Abstract */
+    .abstract-box {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      padding: 20px 26px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .abstract-heading {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    .abstract-box p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      text-align: justify;
+    }
+
+    .abstract-box p + p {
+      margin-top: 10px;
+    }
+
+    /* Archival Proof Strip */
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .proof-cell {
+      padding: 14px 16px;
+      text-align: center;
+      border-right: 1px solid var(--rule);
+    }
+
+    .proof-cell:last-child {
+      border-right: none;
+    }
+
+    .proof-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .proof-value.accent-navy { color: var(--navy); }
+    .proof-value.accent-crimson { color: var(--crimson); }
+    .proof-value.accent-pine { color: var(--pine); }
+
+    .proof-label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Shared Section Headings */
+    .section {
+      padding: 52px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      max-width: 720px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Section 2: Interactive Sleep-AI Crossover Simulator */
+    .sim-shell {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .sim-topbar {
+      padding: 16px 22px;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sim-topbar-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-parity-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid var(--pine-border);
+      font-weight: 600;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .preset-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Live Diagnostic Scorecard */
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kpi-card {
+      padding: 18px 20px;
+      border-right: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .kpi-card:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .kpi-value .regime-pill,
+    .regime-pill {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 4px;
+      margin-top: 3px;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+
+    .regime-hibernation {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid var(--navy-border);
+    }
+
+    .regime-activation {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .regime-danger {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* KZG Live Voice Verdict + BAC Alert */
+    .diagnostic-strip {
+      padding: 16px 22px;
+      background: #FCFBF8;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kzg-verdict {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .kzg-tag {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--ink);
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .bac-alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-left: 3px solid var(--crimson);
+      color: #7D1E1B;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .bac-alert.visible {
+      display: block;
+    }
+
+    .bac-alert strong {
+      color: var(--crimson);
+    }
+
+    /* Dual-Panel SVG Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .chart-panel {
+      padding: 18px 20px 14px;
+      position: relative;
+    }
+
+    .chart-panel:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .chart-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .chart-unit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .horizon-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--paper);
+      flex-shrink: 0;
+    }
+
+    .horizon-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .horizon-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 16px;
+      height: 2.5px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-swatch.dashed {
+      height: 0;
+      border-top: 2px dashed;
+      background: transparent !important;
+    }
+
+    .svg-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(17, 19, 24, 0.94);
+      color: #FAF9F6;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      z-index: 20;
+      min-width: 168px;
+    }
+
+    .chart-tooltip.show {
+      opacity: 1;
+    }
+
+    /* Bio Sub-Telemetry Strip */
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+    }
+
+    .telemetry-item {
+      padding: 10px 18px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .telemetry-item:last-child {
+      border-right: none;
+    }
+
+    .telemetry-k {
+      color: var(--ink-muted);
+    }
+
+    .telemetry-v {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* 6 Interactive Controls Grid */
+    .controls-panel {
+      padding: 22px;
+      background: var(--surface);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 24px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .control-readout {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .control-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: var(--rule);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(17, 19, 24, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--navy);
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(17, 19, 24, 0.35);
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .segmented-control.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 8px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .seg-btn.active-danger {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* Equations Drawer */
+    .math-drawer {
+      border-top: 1px solid var(--rule);
+      background: var(--paper-tint);
+    }
+
+    .math-drawer summary {
+      padding: 13px 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .math-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .math-drawer summary::after {
+      content: "+ 展开方程与 Python 一致性校验";
+      color: var(--navy);
+    }
+
+    .math-drawer[open] summary::after {
+      content: "− 收起方程";
+    }
+
+    .math-drawer-body {
+      padding: 0 22px 20px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+    }
+
+    .eq-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      line-height: 1.65;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    /* Section 3: Four Core Breakthroughs */
+    .breakthroughs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .finding-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .finding-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--rule-strong);
+    }
+
+    .finding-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vaswani-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .chip-peach { background: var(--v-peach); border-color: var(--v-peach-b); color: #7C4422; }
+    .chip-blue { background: var(--v-blue); border-color: var(--v-blue-b); color: #244778; }
+    .chip-green { background: var(--v-green); border-color: var(--v-green-b); color: #265623; }
+    .chip-coral { background: var(--v-coral); border-color: var(--v-coral-b); color: #7B2522; }
+    .chip-lavender { background: var(--v-lavender); border-color: var(--v-lavender-b); color: #543366; }
+    .chip-yellow { background: var(--v-yellow); border-color: var(--v-yellow-b); color: #6E540B; }
+
+    .finding-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .finding-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .finding-card p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    .finding-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--paper-tint);
+    }
+
+    .stat-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      background: var(--paper-tint);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    /* Paper Preview Gallery */
+    .gallery-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .gallery-header h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .gallery-header span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .page-thumb {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      text-align: left;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-thumb:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--navy-border);
+    }
+
+    .page-thumb-img-wrap {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--rule);
+      aspect-ratio: 8.5 / 11;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-thumb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .page-thumb-cap {
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .page-thumb-cap strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    /* Section 4: Verified Reference Explorer */
+    .ref-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ref-search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .ref-search {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .ref-search:focus {
+      border-color: var(--navy);
+    }
+
+    .ref-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .ref-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .ref-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .tag-filter {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tag-filter:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .tag-filter.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .ref-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .ref-scroll {
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.ref-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 11px 14px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    table.ref-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--paper-tint);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    table.ref-table tbody tr:hover {
+      background: #FCFBF7;
+    }
+
+    .ref-idx {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      width: 52px;
+    }
+
+    .ref-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ref-authors {
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    .ref-venue {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 12.2px;
+    }
+
+    .ref-stat {
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    .ref-empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    /* Section 5: Reproducibility, BibTeX & Bedroom Protocol */
+    .repro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .repro-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .repro-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .repro-card-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .copy-btn.copied {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    pre.code-block {
+      margin: 0;
+      padding: 14px 16px;
+      background: #171A21;
+      color: #E8E6DF;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.62;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .protocol-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .protocol-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 13px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .step-body span {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.86);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 840px;
+      max-height: 92vh;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-bar {
+      padding: 10px 16px;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .lightbox-close:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .lightbox-img-box {
+      overflow: auto;
+      background: #FFFFFF;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .lightbox-img-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 2px solid var(--ink);
+      padding: 36px 0 48px;
+      background: var(--paper-tint);
+      margin-top: 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Responsive Breakpoints (Tablet & Mobile 390px) */
+    @media (max-width: 980px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-panel:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .controls-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .scorecard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-card:nth-child(2) {
+        border-right: none;
+      }
+      .kpi-card:nth-child(1),
+      .kpi-card:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+      .telemetry-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .telemetry-item:nth-child(2) {
+        border-right: none;
+      }
+      .telemetry-item:nth-child(1),
+      .telemetry-item:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+      .repro-grid,
+      .math-drawer-body,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .top-nav-inner {
+        padding: 0 14px;
+        gap: 8px;
+      }
+      .nav-brand {
+        min-width: 0;
+        gap: 6px;
+      }
+      .nav-brand-id {
+        display: none;
+      }
+      .nav-actions {
+        gap: 6px;
+      }
+      .nav-pill {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+      .container {
+        padding: 0 14px;
+      }
+      .masthead {
+        padding: 22px 0 32px;
+      }
+      .abstract-box {
+        padding: 16px 18px;
+      }
+      .proof-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .proof-cell:nth-child(2) {
+        border-right: none;
+      }
+      .proof-cell:nth-child(1),
+      .proof-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+      .breakthroughs-grid,
+      .gallery-grid,
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .scorecard-grid,
+      .telemetry-bar {
+        grid-template-columns: 1fr;
+      }
+      .kpi-card,
+      .telemetry-item {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .kpi-card:last-child,
+      .telemetry-item:last-child {
+        border-bottom: none;
+      }
+      .chart-panel,
+      .repro-card,
+      .finding-card,
+      .sim-shell,
+      .eq-box,
+      pre.code-block {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+      .sim-topbar {
+        padding: 14px 16px;
+      }
+      .preset-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .controls-panel {
+        padding: 16px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      /* Mobile Stacked Reference Rows */
+      table.ref-table thead {
+        display: none;
+      }
+      table.ref-table tbody tr {
+        display: block;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--rule);
+      }
+      table.ref-table tbody td {
+        display: block;
+        padding: 3px 0;
+        border: none;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="arxiv-margin-stamp" aria-hidden="true">arXiv:2612.08888v20 &nbsp;[q-bio.NC / econ.GN] &nbsp;23 Dec 2026</div>
+
+  <!-- Sticky Academic Top Bar -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-title">SleepFormer</span>
+        <span class="nav-brand-id">v2.0 · NAPS 2026</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#simulator">交汇点模拟器</a>
+        <a href="#breakthroughs">四大突破</a>
+        <a href="#gallery">论文图鉴</a>
+        <a href="#references">实证文献库</a>
+        <a href="#reproduce">复现与引用</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-pill" href="https://github.com/Kzggzk/sleep-is-all-you-need" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="nav-pill primary" href="https://github.com/Kzggzk/sleep-is-all-you-need/blob/main/Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener">PDF 论文</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: NEURIPS 2017 DOUBLE-RULE HERO MASTHEAD -->
+    <section class="masthead">
+      <div class="container">
+        <div class="masthead-sheet">
+          <p class="permission-banner">
+            Provided proper attribution is provided, KZG Sleep Research hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic, scholarly, or bedtime works.
+          </p>
+
+          <div class="neurips-title-block">
+            <h1>Sleep Is All You Need</h1>
+            <p class="masthead-subtitle">睡一觉就够了：跨期大睡战略冬眠、AI 生产力交汇点与 SleepFormer 生物架构</p>
+          </div>
+
+          <div class="author-block">
+            <div class="author-name">KZG（口罩哥）</div>
+            <div class="author-affiliation">KZG Sleep Research · Solo Author &middot; <a href="https://x.com/KZG6886" target="_blank" rel="noopener">@KZG6886</a></div>
+            <div class="author-meta-line">
+              <span>NAPS 2026 (Bedroom, Earth)</span>
+              <span class="sep">·</span>
+              <span>arXiv:2612.08888v20 [q-bio.NC / econ.GN]</span>
+              <span class="sep">·</span>
+              <span>23 Dec 2026</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#simulator" class="btn btn-primary">🧪 交互式交汇点模拟器</a>
+            <a href="https://github.com/Kzggzk/sleep-is-all-you-need/blob/main/Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener" class="btn btn-pdf">📄 下载 / 阅读 19 页 NeurIPS PDF</a>
+            <a href="https://github.com/Kzggzk/sleep-is-all-you-need/blob/main/READ_ONLINE.md" target="_blank" rel="noopener" class="btn">📖 在线完整文字版</a>
+            <a href="https://github.com/Kzggzk/sleep-is-all-you-need" target="_blank" rel="noopener" class="btn">⭐ GitHub 源码</a>
+          </div>
+
+          <div class="abstract-box">
+            <h2 class="abstract-heading">Abstract</h2>
+            <p>
+              在美股 23×5、加密 24×7 与 AI 算力按半年翻倍的过渡窗口里，拿 20 W 碳基大脑硬熬通宵、靠四份浓缩冰美式跟硅基机房拼时长，是人类有史以来回报率最差的一笔跨期交易。本文在 v1 <strong>SleepFormer</strong> 生物架构同构基础上全面升级为 v2.0，提出<strong>「跨期大睡与 AI 生产力交汇最优控制理论」</strong>：在 AI 代理与物理 AI 尚未彻底引爆全民杠杆的 <strong>Regime I（战略冬眠期，2026–<span class="mono" id="abs-tstar">2030.08</span>）</strong>，熬夜内卷的边际效率处于历史谷底，而睡眠的跨期影子效率处于历史峰值（<span class="mono">R_sleep / M_grind = 51.2×</span>）；直到临界交汇点 <span class="mono">t*</span> 之后进入 <strong>Regime II（苏醒释放期）</strong>，完整健康寿命与未受损的前额叶资本叠加高阶机器杠杆与 UBI/UHI 分红，终生产出反超 5.5h 熬夜卷王 <strong>5.48×</strong>。
+            </p>
+            <p>
+              全篇严格核验 <span class="mono" id="abs-refcount">66</span> 篇神经科学、药理学、行为金融学与宏观增长经济学一手跨学科文献：完整睡眠将隐藏规律顿悟率推至 <strong>59.1%</strong>（2.6×），在活体小鼠中撑开超 <strong>60%</strong> 脑间质空间、令 Aβ 清除提速 <strong>2×</strong>；连续清醒 17–19 小时即跌落 <strong>0.05% BAC</strong> 酒驾线，周工时跨过 <strong>49 小时</strong>后边际产出断崖塌陷；而美国 3 年 UBI 随机对照试验证实，单纯发钱在第一年后对客观临床健康指标零修复。整套方案硬件账单 <strong>$0</strong>，今晚把手机放客厅即可零成本复现。
+            </p>
+          </div>
+
+          <div class="proof-strip">
+            <div class="proof-cell">
+              <div class="proof-value accent-crimson" id="proof-tstar">2030.08</div>
+              <div class="proof-label">基线临界交汇点 t*</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value accent-navy" id="proof-refs">66</div>
+              <div class="proof-label">一手核验跨学科文献</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value accent-pine">5.48×</div>
+              <div class="proof-label">战略冬眠终生产出 vs 卷王</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value">$0</div>
+              <div class="proof-label">零 GPU 卧室硬件账单</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CENTERPIECE INTERACTIVE SIMULATOR -->
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Interactive Figure 1 · Exact Pontryagin Optimal Control Engine</div>
+            <h2 class="section-title">Sleep–AI 生产力交汇点与战略冬眠模拟器</h2>
+            <p class="section-desc">
+              前端直接运行完整 <strong>35 轮 Pontryagin 前向–后向最优控制求解器</strong>，与仓库 Python 模型 <code>sim/sleep_crossover_model.py</code> 严格逐位对齐。拖动参数即可实时重算临界交汇点 <strong>t*</strong>、当前最优制度、健康寿命 ΔT 与终生杠杆产出倍数。
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-shell">
+          <!-- Top Preset Bar -->
+          <div class="sim-topbar">
+            <div class="sim-topbar-title">
+              <span>PONTRYAGIN SOLVER</span>
+              <span class="sim-parity-tag" id="parity-badge">Bit-Exact · sim/sleep_crossover_model.py</span>
+            </div>
+            <div class="preset-group" role="group" aria-label="Archetype Presets">
+              <button type="button" class="preset-btn" data-preset="grinder">🔥 23×5 熬夜卷王 5.5h</button>
+              <button type="button" class="preset-btn" data-preset="office">⚖️ 普通上班族 7.0h</button>
+              <button type="button" class="preset-btn active" data-preset="kzg">🛌 KZG 大睡战略冬眠 9.5h</button>
+              <button type="button" class="preset-btn" data-preset="uhi">🚀 激进大睡 + UHI 11h</button>
+            </div>
+          </div>
+
+          <!-- Live Diagnostic Scorecard -->
+          <div class="scorecard-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">临界交汇点 Crossover t*</div>
+              <div class="kpi-value" id="kpi-tstar">2030.08</div>
+              <div class="kpi-sub" id="kpi-tstar-sub">基线共识 · R_sleep 峰值 2028.70</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">当前最优状态 (2026)</div>
+              <div class="kpi-value">
+                <span class="regime-pill regime-hibernation" id="kpi-regime">Regime I · 战略冬眠期</span>
+              </div>
+              <div class="kpi-sub" id="kpi-regime-sub">R_sleep / M_grind = 51.2×</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">健康寿命增量 ΔT (vs 卷王)</div>
+              <div class="kpi-value" id="kpi-delta-t">+6.27 yrs</div>
+              <div class="kpi-sub" id="kpi-delta-t-sub">相对 7.5h 基准 +1.35 yr (T=2067.35)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">终生杠杆产出倍数</div>
+              <div class="kpi-value" id="kpi-mult">5.48×</div>
+              <div class="kpi-sub" id="kpi-mult-sub">2036 年 2.35× · 终生 5.48× vs 卷王</div>
+            </div>
+          </div>
+
+          <!-- KZG Voice Commentary + BAC Alert -->
+          <div class="diagnostic-strip">
+            <div class="kzg-verdict">
+              <span class="kzg-tag">KZG 诊断</span>
+              <div id="kzg-commentary">加载模型诊断中…</div>
+            </div>
+            <div class="bac-alert" id="bac-alert" role="alert"></div>
+          </div>
+
+          <!-- Dual-Panel Interactive SVG Charts -->
+          <div class="charts-grid">
+            <!-- Panel A -->
+            <div class="chart-panel">
+              <div class="chart-header">
+                <h3 class="chart-title">Panel A · 睡眠影子效率 vs. AI 机器杠杆与熬夜内卷 ROI</h3>
+                <span class="chart-unit">Normalized to L_AI(2026) = 1.00</span>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="legend-swatch" style="background: var(--navy);"></i>R_sleep(t) 战略睡眠影子效率</span>
+                <span class="legend-item"><i class="legend-swatch" style="background: var(--crimson);"></i>L_AI(t) AI 机器杠杆</span>
+                <span class="legend-item"><i class="legend-swatch dashed" style="border-color: var(--slate);"></i>M_grind(t) 熬夜内卷 ROI</span>
+                <span class="legend-item"><i class="legend-swatch dashed" style="border-color: var(--amber);"></i>Y_UBI(t) [BAU]</span>
+              </div>
+              <div class="svg-wrap" id="wrap-panel-a">
+                <svg id="svg-panel-a" viewBox="0 0 560 315" role="img" aria-label="Sleep shadow efficiency versus AI machine leverage and manual grind ROI crossover diagram"></svg>
+                <div class="chart-tooltip" id="tip-a"></div>
+              </div>
+            </div>
+
+            <!-- Panel B -->
+            <div class="chart-panel">
+              <div class="chart-header">
+                <h3 class="chart-title">Panel B · 累计终生杠杆产出轨迹 J(t)</h3>
+                <div class="horizon-toggle" role="group" aria-label="Panel B Time Horizon">
+                  <button type="button" class="horizon-btn active" data-horizon="decade">2026–2036 交汇</button>
+                  <button type="button" class="horizon-btn" data-horizon="lifetime">终生至 T (2067)</button>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="legend-swatch" style="background: var(--navy);"></i>你的自定义策略</span>
+                <span class="legend-item"><i class="legend-swatch dashed" style="border-color: var(--pine);"></i>9.5h→8.0h 战略冬眠基准</span>
+                <span class="legend-item"><i class="legend-swatch dashed" style="border-color: var(--crimson);"></i>5.5h 23×5 熬夜卷王基准</span>
+              </div>
+              <div class="svg-wrap" id="wrap-panel-b">
+                <svg id="svg-panel-b" viewBox="0 0 560 315" role="img" aria-label="Cumulative lifetime leveraged output comparison across sleep strategies"></svg>
+                <div class="chart-tooltip" id="tip-b"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Biological Sub-Telemetry Bar -->
+          <div class="telemetry-bar">
+            <div class="telemetry-item">
+              <span class="telemetry-k">清晰度 η_cog · H(2036)</span>
+              <span class="telemetry-v" id="tel-eta">99.8% · 1.035</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-k">睡前咖啡因 · 损失</span>
+              <span class="telemetry-v" id="tel-caf">0.00 mg (-0.00h)</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-k">褪黑素压制 (452nm)</span>
+              <span class="telemetry-v" id="tel-mel">0.0%</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-k">vs W_c (15.84h)</span>
+              <span class="telemetry-v" id="tel-wc">安全余量 +1.34h</span>
+            </div>
+          </div>
+
+          <!-- 6 Interactive Controls -->
+          <div class="controls-panel">
+            <div class="controls-grid">
+              <!-- Control 1: Pre-t* Sleep Hours -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="ctrl-sleep">1. 交汇前每日睡眠时长 (s_pre)</label>
+                  <span class="control-readout" id="val-sleep">9.5 h · 6.3 周期</span>
+                </div>
+                <input type="range" id="ctrl-sleep" min="5.0" max="12.0" step="0.1" value="9.5" />
+                <div class="range-ticks"><span>5.0h 卷王</span><span>7.8h Base</span><span>9.5h 大睡</span><span>12.0h</span></div>
+                <div class="control-hint">大于 8.5h 触发「战略冬眠→交汇后 8.0h 苏醒释放」机制；锚定 W_c = 15.84h。</div>
+              </div>
+
+              <!-- Control 2: AI Capability Growth Rate -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="ctrl-ai">2. AI 生产力增速情景 (g_AI)</label>
+                  <span class="control-readout" id="val-ai">Baseline · g=0.78</span>
+                </div>
+                <div class="segmented-control cols-3" id="ctrl-ai-group" role="group" aria-label="AI Growth Scenario">
+                  <button type="button" class="seg-btn" data-ai="conservative">保守 Acemoglu</button>
+                  <button type="button" class="seg-btn active" data-ai="baseline">基线共识</button>
+                  <button type="button" class="seg-btn" data-ai="hyper">奇点超扩展</button>
+                </div>
+                <div class="control-hint">Conservative (0.32, M=8.5×) / Baseline (0.78, M=14×) / Hyper (1.20, M=20×)。</div>
+              </div>
+
+              <!-- Control 3: UBI / UHI Fiscal Onset Year -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="ctrl-ubi">3. UBI / UHI 分红拐点年份 (t_UBI)</label>
+                  <span class="control-readout" id="val-ubi">2032.5</span>
+                </div>
+                <input type="range" id="ctrl-ubi" min="2028" max="2036" step="0.5" value="2032.5" />
+                <div class="range-ticks"><span>2028</span><span>2030.5</span><span>2032.5</span><span>2036</span></div>
+                <div class="control-hint">控制 AI 社会分红 S 曲线中点年份；按 Miller (2024) 发钱无法修复受损 H(t)。</div>
+              </div>
+
+              <!-- Control 4: Afternoon Caffeine Cutoff -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="ctrl-caffeine">4. 午后咖啡因剂量 @T-6h (C_0)</label>
+                  <span class="control-readout" id="val-caffeine">0 mg · 午后清零</span>
+                </div>
+                <input type="range" id="ctrl-caffeine" min="0" max="400" step="50" value="0" />
+                <div class="range-ticks"><span>0mg 清零</span><span>150mg</span><span>250mg</span><span>400mg @T-6h</span></div>
+                <div class="control-hint">Eq. (3a)/(8b)：400mg @T-6h 睡前残 174.11mg，客观削去 1.156h 深度修复睡眠。</div>
+              </div>
+
+              <!-- Control 5: Bedtime Screen Dropout -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">5. 睡前手机掩码 (M_3AM Dropout)</span>
+                  <span class="control-readout" id="val-screen">P_drop = 1.0</span>
+                </div>
+                <div class="segmented-control" id="ctrl-screen-group" role="group" aria-label="Bedtime Screen Mode">
+                  <button type="button" class="seg-btn active" data-screen="living">客厅充电（无蓝光）</button>
+                  <button type="button" class="seg-btn" data-screen="bed">躺床刷盘（452nm）</button>
+                </div>
+                <div class="control-hint">Chang (2015)：452nm 发光屏压低褪黑素 55.12%，推迟节律 &gt;1.5h 并削减 0.35h 有效睡眠。</div>
+              </div>
+
+              <!-- Control 6: Discount Rate / Horizon -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="ctrl-rho">6. 跨期贴现率 / 耐心视野 (ρ)</label>
+                  <span class="control-readout" id="val-rho">5.2% / yr</span>
+                </div>
+                <input type="range" id="ctrl-rho" min="4.8" max="8.0" step="0.2" value="5.2" />
+                <div class="range-ticks"><span>4.8% 复利</span><span>5.2% 基准</span><span>6.6%</span><span>8.0% 短视</span></div>
+                <div class="control-hint">要求 ρ &gt; g_sec 以保证终生积分收敛；贴现率越低越放大十年后的健康寿命复利。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Equations & Python Parity Drawer -->
+          <details class="math-drawer">
+            <summary>Model Specification · 跨期最优控制核心方程 (Eqs. 1–8) 与 Python 逐位一致性校验</summary>
+            <div class="math-drawer-body">
+              <div class="eq-box" id="eq-summary-box">Eq (1a) Lifetime Compounded Output &amp; UBI/UHI Functional:
+  J({s_t}) = ∫_{t0}^{T} e^{-ρ(t-t0)} [ H(t)·W(s_t)·η_cog(s_t)·P_AI(t) + Y_UBI/UHI(t) ] dt
+
+Eq (1b–1c) Grossman Neural Capital &amp; Healthspan Reserve:
+  dH/dt = ψ(s_eff) - δ_H(s_eff)·H,   H(2026) = 1.0
+  dB/dt = -(1 - γ_T(s_eff)),         B(2026) = 40.0 yr,  B(T) = 0
+
+Eq (2b–2c) Theorem 1 Crossover Point (normalized by L_AI(2026) = 337.31):
+  R_sleep(t) = Λ_H(t)·[ψ'(s_b) - δ_H'(s_b)·H*(t)] + Λ_B·γ_T'(s_b)
+  L_AI(t)    = e^{-ρ(t-t0)}·H*(t)·P_AI(t)·|Ω'(s_b)|
+  Crossover:   R_sleep(t*) = L_AI(t*)  →  Baseline t* = 2030.08 (Unique Root)
+
+Eq (3a)/(8b) Caffeine &amp; Screen Bridge (Tier A Empirical Constants):
+  C_bed = C_0 · 2^{-6/5}  (400mg @ T-6h → 174.11 mg → -1.156 h TST, Drake 2013)
+  W_c = 15.84 ± 0.73 h/day (Van Dongen 2003);  a_kink = 7.0 h/day (Pencavel 2015)</div>
+              <div class="eq-box"># Verify exact numerical parity locally in 1 second:
+python3 -m sim.sleep_crossover_model --scenario baseline --json
+pytest -v tests/test_model.py
+
+# Live Pontryagin Parity Telemetry (Browser V8 vs Python NumPy):
+<span id="parity-snapshot-text">Computing Pontryagin sweep...</span></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PAPER ARCHITECTURE & FOUR CORE BREAKTHROUGHS -->
+    <section id="breakthroughs" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Paper Architecture · Sections 1–7</div>
+            <h2 class="section-title">四大核心突破与实证账本</h2>
+            <p class="section-desc">
+              从宏观跨期最优控制定理一路打穿到神经生物学微观基础与全天候金融市场风控，每一项核心数字均来自一手跨学科文献原文核验。
+            </p>
+          </div>
+        </div>
+
+        <div class="breakthroughs-grid">
+          <!-- Card 1 -->
+          <article class="finding-card">
+            <div class="finding-meta">
+              <span class="vaswani-chip chip-blue">Theorem 1 · Macro Optimal Control</span>
+              <span class="finding-num">01 / 04</span>
+            </div>
+            <h3>跨期大睡与 AI 生产力交汇定理</h3>
+            <p>
+              将 Grossman 健康资本方程、Hall–Jones 寿命边际效用理论、Aghion–Jones–Jones 机器增长框架、Pencavel 周工时 49h 边际塌陷与 UBI/UHI 托底统一进单一 Pontryagin 泛函。证明 2026–<span class="mono" id="card-tstar">2030.08</span> 的过渡期里，战略睡眠影子效率压过熬夜内卷 <strong>51.2×</strong>；卷王虽在前 16 个月靠咖啡因透支微弱领跑，但交汇后终生产出被 9.5h→8.0h 战略冬眠党反超 <strong>5.48×</strong>（+6.27 年健康寿命）。
+            </p>
+            <div class="finding-stats">
+              <span class="stat-pill">Pencavel &gt;49h/wk 边际崩塌</span>
+              <span class="stat-pill">基线 t* = 2030.08</span>
+              <span class="stat-pill">Miller (2024) UBI 零生物修复</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="finding-card">
+            <div class="finding-meta">
+              <span class="vaswani-chip chip-peach">SleepFormer · Vaswani Isomorphism</span>
+              <span class="finding-num">02 / 04</span>
+            </div>
+            <h3>SleepFormer 纯内源生物架构</h3>
+            <p>
+              以 1-to-1 形式化同构致敬 Vaswani et al. (2017)：砍掉凌晨三点盯盘 RNN 循环与冰美式兴奋剂卷积，用缩放类淋巴点积（除以 √d_SWS 防止梯度饱和）、N1/N2/N3/REM 四阶段多头超昼夜周期、SHY-FFN 突触剪枝前馈层与 Borbély 双过程昼夜位置编码重构大脑夜间维护闭环。
+            </p>
+            <div class="finding-stats">
+              <span class="stat-pill">Base: N=5 (7.5–8.0h)</span>
+              <span class="stat-pill">Big: N=6 (9.0–10h+)</span>
+              <span class="stat-pill">M_3AM 客厅手机掩码</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="finding-card">
+            <div class="finding-meta">
+              <span class="vaswani-chip chip-green">Neuroscience &amp; Pharmacology</span>
+              <span class="finding-num">03 / 04</span>
+            </div>
+            <h3>神经科学与药理学硬核实证账本</h3>
+            <p>
+              完整睡眠将隐藏规律顿悟率从 22.7% 拉升至 59.1%（2.6×，<em>Nature</em> 2004）；活体小鼠自然睡眠将脑间质撑开超 60%、Aβ 清除提速 2×（<em>Science</em> 2013），并在人类深度慢波里驱动宏观脑脊液冲刷（<em>Science</em> 2019）。相反，连睡两周 6 小时警觉掉帧追平通宵 48 小时，且当事人完全无感。
+            </p>
+            <div class="finding-stats">
+              <span class="stat-pill">W_c = 15.84±0.73h</span>
+              <span class="stat-pill">17–19h ≈ 0.05% BAC</span>
+              <span class="stat-pill">杏仁核 +60% / 情景记忆 -19%</span>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="finding-card">
+            <div class="finding-meta">
+              <span class="vaswani-chip chip-coral">23×5 Equities &amp; 24×7 Crypto</span>
+              <span class="finding-num">04 / 04</span>
+            </div>
+            <h3>全天候市场风险偏移与复利吞噬</h3>
+            <p>
+              通宵一晚后经济决策从防守亏损下限 <em>L_min</em>（α_risk = 0.95）翻成追逐最大涨幅 <em>G_max</em>（α_risk = 1.10，<em>p</em>&lt;0.05），且与 PVT 警觉度下降<strong>完全不相关</strong>（<em>J. Neurosci.</em> 2011）。夏令时仅错位 1 小时就造成非专业预测者精度跳水，高频过度交易年化拖累 −6.5%/yr，十年复利蒸发 43.3% 终值财富。
+            </p>
+            <div class="finding-stats">
+              <span class="stat-pill">L_min → G_max 赌徒翻转</span>
+              <span class="stat-pill">高频交易 −6.5%/yr</span>
+              <span class="stat-pill">10年终值蒸发 43.3%</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Paper Preview Gallery (v2.0 19-Page Edition) -->
+        <div id="gallery">
+          <div class="gallery-header">
+            <h3>NeurIPS 2017 版式原页图鉴（v2.0 · 19 页纯 TikZ 矢量编译）</h3>
+            <span>点击任意页面放大检视原版排版与矢量图表</span>
+          </div>
+          <div class="gallery-grid">
+            <button type="button" class="page-thumb" data-src="./assets/page-01.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-01.png" data-caption="Page 1 — 独作扉页与摘要（NeurIPS 2017 双横线、KZG 独作与 arXiv 竖戳）">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-01.png" alt="Page 1: Solo Author Masthead and Abstract" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-01.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 01 · 独作扉页与摘要</strong>
+                4pt/1pt 经典横线、独作 KZG 与双学科 arXiv 竖戳
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-02.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-02.png" data-caption="Page 2 — Figure 1: 睡眠—AI 生产力交汇与战略冬眠双联主图">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-02.png" alt="Page 2: Figure 1 Sleep-AI Production Crossover" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-02.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 02 · Fig. 1 交汇主图</strong>
+                睡眠影子效率 vs. AI 机器杠杆与 5.48× 终生反转
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-04.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-04.png" data-caption="Page 4 — Theorem 1: 跨期最优控制 Hamiltonian、临界交汇点与四项推论">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-04.png" alt="Page 4: Theorem 1 Optimal Control and Crossover" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-04.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 04 · Theorem 1 定理</strong>
+                跨期最优控制方程 (1e)–(2c) 与临界交汇唯一性证明
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-07.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-07.png" data-caption="Page 7 — Figure 2: SleepFormer 日间编码器 / 夜间解码器生物修复架构">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-07.png" alt="Page 7: Figure 2 SleepFormer Biological Architecture" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-07.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 07 · Fig. 2 SleepFormer</strong>
+                日间编码器 / 夜间多周期解码器架构（对应 Vaswani Fig. 1）
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-08.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-08.png" data-caption="Page 8 — Figure 3: 缩放类淋巴点积睡眠与四阶段多头超昼夜周期">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-08.png" alt="Page 8: Figure 3 Scaled Glymphatic and Multi-Stage Sleep" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-08.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 08 · Fig. 3 多期睡眠机制</strong>
+                缩放类淋巴点积、N1/N2/N3/REM 四头并行与 Footnote 1
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-13.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-13.png" data-caption="Page 13 — Figure 4 四联跨学科实证与 Table 3 架构消融实验">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-13.png" alt="Page 13: Figure 4 Empirical Benchmarks and Table 3 Ablations" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-13.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 13 · Fig. 4 与 Table 3</strong>
+                四联实证量化图与架构消融实验账本
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-14.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-14.png" data-caption="Page 14 — Table 4 跨期最优控制仿真与 Table 5 全天候金融市场泛化">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-14.png" alt="Page 14: Table 4 Crossover Simulation and Table 5 Market Generalization" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-14.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 14 · Tables 4 &amp; 5</strong>
+                五大原型跨期仿真对比与 23×5 / 24×7 金融市场泛化
+              </div>
+            </button>
+
+            <button type="button" class="page-thumb" data-src="./assets/page-17.png" data-fallback="https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-17.png" data-caption="Page 17 — Appendix Figure 5: 跨夜因果注意力流可视化（对应 Vaswani Fig. 3）">
+              <div class="page-thumb-img-wrap">
+                <img src="./assets/page-17.png" alt="Page 17: Appendix Figure 5 Cross-Night Causal Attention" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Kzggzk/sleep-is-all-you-need/main/assets/page-17.png';" />
+              </div>
+              <div class="page-thumb-cap">
+                <strong>Page 17 · Appendix Fig. 5</strong>
+                下午四点冰美式与凌晨三点盯盘的跨夜因果连线
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE VERIFIED REFERENCE EXPLORER -->
+    <section id="references" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Primary-Source Verified Corpus · Zero Hallucinations</div>
+            <h2 class="section-title">实证参考文献检索库</h2>
+            <p class="section-desc">
+              按严格字母顺序编排的全部 66 篇一手核验跨学科文献（同行评审论文、工作论文与公开政策/演讲原源），涵盖睡眠神经科学、宏观 AI 增长经济学、UBI/UHI 随机对照试验、行为金融学与深度学习经典文献。
+            </p>
+          </div>
+        </div>
+
+        <div class="ref-toolbar">
+          <div class="ref-search-wrap">
+            <span class="ref-search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="ref-search" class="ref-search" placeholder="检索作者、年份、期刊、关键词或数据（如 Pencavel, UBI, 0.05% BAC, Science）…" aria-label="Search references" />
+          </div>
+          <div class="ref-count" id="ref-count">Showing 0 of 0 verified citations</div>
+        </div>
+
+        <div class="ref-tags" id="ref-tags" role="group" aria-label="Filter references by discipline">
+          <button type="button" class="tag-filter active" data-cat="All">All</button>
+          <button type="button" class="tag-filter" data-cat="Sleep Neuroscience">Sleep Neuroscience</button>
+          <button type="button" class="tag-filter" data-cat="AI &amp; Macroeconomics">AI &amp; Macroeconomics</button>
+          <button type="button" class="tag-filter" data-cat="UBI / UHI">UBI / UHI</button>
+          <button type="button" class="tag-filter" data-cat="Behavioral Finance">Behavioral Finance</button>
+          <button type="button" class="tag-filter" data-cat="Transformers / ML">Transformers / ML</button>
+        </div>
+
+        <div class="ref-table-wrap">
+          <div class="ref-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Authors, Title &amp; Venue</th>
+                  <th>Discipline</th>
+                  <th>Verified Empirical Anchor / Role</th>
+                </tr>
+              </thead>
+              <tbody id="ref-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REPRODUCIBILITY, BIBTEX & BEDROOM PROTOCOL -->
+    <section id="reproduce" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Open-Source Reproducibility · Zero-GPU Hardware</div>
+            <h2 class="section-title">一键引用 BibTeX 与卧室零算力复现协议</h2>
+            <p class="section-desc">
+              完整 XeLaTeX 源码、纯矢量 TikZ 图表与 NumPy 数值模拟测试集完全开源（MIT License）；而真正的生物端复现不需要一张 GPU。
+            </p>
+          </div>
+        </div>
+
+        <div class="repro-grid">
+          <div class="repro-card">
+            <div class="repro-card-head">
+              <h3>BibTeX Citation</h3>
+              <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+            </div>
+            <pre class="code-block" id="bibtex-block">@inproceedings{kzg2026sleep,
+  title     = {Sleep Is All You Need},
+  author    = {KZG (口罩哥)},
+  booktitle = {Proceedings of the 31st Conference on Neural Restoration and Circadian Systems (NAPS)},
+  pages     = {1--19},
+  year      = {2026},
+  address   = {Bedroom, Earth},
+  note      = {Version 2.0: Intertemporal Sleep--AI Production Crossover Theory and SleepFormer Architecture. Tribute to Vaswani et al. (2017). Preprint arXiv:2612.08888v20 [q-bio.NC / econ.GN]},
+  url       = {https://github.com/Kzggzk/sleep-is-all-you-need}
+}</pre>
+
+            <div class="repro-card-head" style="margin-top: 20px;">
+              <h3>Reproduce Python Sim &amp; XeLaTeX PDF</h3>
+              <button type="button" class="copy-btn" id="copy-cli">Copy Commands</button>
+            </div>
+            <pre class="code-block" id="cli-block">git clone https://github.com/Kzggzk/sleep-is-all-you-need.git
+cd sleep-is-all-you-need
+python3 -m sim.sleep_crossover_model --scenario baseline --json
+pytest -v tests/test_model.py
+./build.sh main.tex</pre>
+          </div>
+
+          <div class="repro-card">
+            <div class="repro-card-head">
+              <h3>Bedroom Hardware Protocol ($0)</h3>
+              <span class="vaswani-chip chip-yellow">Zero-GPU Rig</span>
+            </div>
+            <ol class="protocol-list">
+              <li class="protocol-step">
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong>零美元肉身液冷（18–20°C · &lt;3 lux）</strong>
+                  <span>拉严遮光窗帘，把卧室压进深黑低温区间，别让 20 W 碳基处理器在闷热和光污染里热降频。</span>
+                </div>
+              </li>
+              <li class="protocol-step">
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong>午后 12:00 切断咖啡因（A₁/A₂A 清零）</strong>
+                  <span>咖啡因半衰期约 5 小时。戒掉下午四点的四份浓缩冰美式，避免睡前体内还悬着 174 mg 拮抗剂。</span>
+                </div>
+              </li>
+              <li class="protocol-step">
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <strong>22:30 开启 Residual Phone Dropout (P_drop = 1.0)</strong>
+                  <span>手机放客厅屏幕朝下充电，物理阻断 452 nm 蓝光与凌晨三点弹窗推送，严防 M_3AM 掩码穿孔。</span>
+                </div>
+              </li>
+              <li class="protocol-step">
+                <span class="step-num">4</span>
+                <div class="step-body">
+                  <strong>后台 AI 干活，肉身战略冬眠 N = 5–6 周期</strong>
+                  <span>把机械任务排给后台 Agent，自己连续睡满 8–10 小时。把寿命 T 和清晰前额叶留到交汇点 t* 之后收割机器杠杆。</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-title">Scientific Transparency &amp; Disclaimer</h4>
+          <p style="margin: 0;">
+            本文引用的全部实证文献及神经科学、药理学、行为金融学与宏观增长定量锚点均经一手原文核验；跨期最优控制模型明确区分<strong>实证文献常数</strong>（W_c = 15.84h、t_1/2 ≈ 5h、Pencavel 49h 拐点、Cappuccio 死亡率 RR）与<strong>宏观情景校准参数</strong>（g_AI、ρ、t_UBI），并附带敏感性区间。SleepFormer 方程组与附录示意图为致敬 Vaswani et al. (2017) 的形式化架构同构。本站与论文属于开源学术体裁与跨学科科普作品，不构成任何医疗诊断或投资建议。
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-title">Sleep Is All You Need · v2.0</h4>
+          <p style="margin: 0;">
+            Solo Author: <strong>KZG（口罩哥）</strong> · KZG Sleep Research<br />
+            MIT Open-Source License · Built with zero external JS frameworks.
+          </p>
+          <div class="footer-links">
+            <a href="https://github.com/Kzggzk/sleep-is-all-you-need" target="_blank" rel="noopener">GitHub Repo</a>
+            <a href="https://github.com/Kzggzk/sleep-is-all-you-need/blob/main/Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener">PDF Paper</a>
+            <a href="https://github.com/Kzggzk/sleep-is-all-you-need/blob/main/READ_ONLINE.md" target="_blank" rel="noopener">Read Online</a>
+            <a href="https://x.com/KZG6886" target="_blank" rel="noopener">@KZG6886</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Paper Page Preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-cap">Page Preview</span>
+        <button type="button" class="lightbox-close" id="lightbox-close">ESC 关闭</button>
+      </div>
+      <div class="lightbox-img-box">
+        <img id="lightbox-img" src="" alt="Paper page zoom view" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CANONICAL CALIBRATED PARAMETERS (Exact JSON Dict from main.tex §2–§3
+            Equations 1–8 & Theorem 1 / sim/sleep_crossover_model.py — Bit-Exact Parity)
+         ====================================================================== */
+      const CONST = {
+        D_Y: 365.0,
+        T_0: 2026.0,
+        T_NOW: 2026.9,
+        W_C: 15.84,
+        T_HALF_CAF: 5.0,
+        TAU_W_BORBELY: 18.2,
+        TAU_S_BORBELY: 4.2,
+        TAU_INERTIA: 0.3333,
+        BAU_REF_2026: 2042.11,
+        CAF_DELAY_H: 6.0,
+        WIN_START: 2024.0,
+        WIN_END: 2036.0,
+        WIN_POINTS: 241
+      };
+
+      const BIO = {
+        m0: 10.2, a_kink: 7.0, beta_p: 0.55,
+        K_d: 225.0, delta_caf_max: 2.65, delta_screen_max: 0.35, kappa_mask: 0.50,
+        lam_debt: 0.090, eps_soft: 0.25,
+        w_rem: 0.20, s_stage_mid: 5.8, k_stage: 1.25,
+        s_inertia_start: 10.5, k_inertia: 0.015,
+        delta_0: 0.010, delta_sd_max: 0.150, s_deg_mid: 5.90, k_deg: 2.10,
+        psi_min: 0.008, psi_max: 0.0185, s_psi_mid: 7.85, k_psi: 0.95, k_psi_over: 0.0012, s_psi_over: 10.1,
+        B_0: 40.0, gT_min: -0.16, gT_max: 0.12, s_T_mid: 7.15, k_T: 0.82, k_T_over: 0.016, s_T_over: 10.1,
+        beta_auto: 0.14, theta_risk: 0.45,
+        s_boundary: 8.75, s_grind: 5.5
+      };
+
+      const MODEL_CONFIG = {
+        scenarios: {
+          conservative: { label: '保守 Acemoglu', P_0: 1.0, M_AI: 8.5,  g_AI: 0.32, g_sec: 0.032, Y_max: 2500.0,  kappa_ubi: 0.50, t_ubi: 2036.0, rho: 0.052 },
+          baseline:     { label: '基线共识',       P_0: 1.0, M_AI: 14.0, g_AI: 0.78, g_sec: 0.045, Y_max: 6500.0,  kappa_ubi: 0.75, t_ubi: 2032.5, rho: 0.052 },
+          hyper:        { label: '奇点超扩展',     P_0: 1.0, M_AI: 20.0, g_AI: 1.20, g_sec: 0.050, Y_max: 16000.0, kappa_ubi: 0.95, t_ubi: 2030.5, rho: 0.052 }
+        },
+        presets: {
+          grinder: { sleep: 5.5,  ai: 'baseline', ubi: 2032.5, caffeine: 400, screen: 'bed',    rho: 5.2 },
+          office:  { sleep: 7.0,  ai: 'baseline', ubi: 2032.5, caffeine: 200, screen: 'bed',    rho: 5.2 },
+          kzg:     { sleep: 9.5,  ai: 'baseline', ubi: 2032.5, caffeine: 0,   screen: 'living', rho: 5.2 },
+          uhi:     { sleep: 11.0, ai: 'hyper',    ubi: 2030.5, caffeine: 0,   screen: 'living', rho: 5.2 }
+        }
+      };
+
+      const state = {
+        sleep: 9.5,
+        ai: 'baseline',
+        ubi: 2032.5,
+        caffeine: 0,
+        screen: 'living',
+        rho: 5.2,
+        horizonMode: 'decade',
+        activePreset: 'kzg'
+      };
+
+      /* ======================================================================
+         2. EXACT MICRO-BIOLOGICAL & PONTRYAGIN OPTIMAL CONTROL ENGINE
+            (Bit-Exact Implementation of Eqs. 1a–8b & 35-Iteration Sweep)
+         ====================================================================== */
+      function softplus(x, eps) {
+        return x / eps > 40.0 ? x : eps * Math.log1p(Math.exp(x / eps));
+      }
+
+      function computeCaffeineResidual(C0, dtCaf) {
+        return C0 * Math.pow(2.0, -dtCaf / CONST.T_HALF_CAF);
+      }
+
+      function computeCaffeineSleepLoss(C0, dtCaf) {
+        const cBed = computeCaffeineResidual(C0, dtCaf);
+        return BIO.delta_caf_max * (cBed / (BIO.K_d + cBed));
+      }
+
+      function sEff(s, C0, dtCaf, Pdrop) {
+        const cBed = computeCaffeineResidual(C0, dtCaf);
+        return Math.max(2.0, s - BIO.delta_caf_max * (cBed / (BIO.K_d + cBed)) - BIO.delta_screen_max * (1.0 - Pdrop));
+      }
+
+      function sAcute(s, C0, dtCaf, Pdrop) {
+        const cBed = computeCaffeineResidual(C0, dtCaf);
+        return Math.max(2.0, s - (1.0 - BIO.kappa_mask) * BIO.delta_caf_max * (cBed / (BIO.K_d + cBed)) - BIO.delta_screen_max * (1.0 - Pdrop));
+      }
+
+      function wEff(s) {
+        const a = Math.max(0.0, 24.0 - s - BIO.m0);
+        return a <= BIO.a_kink ? a : BIO.a_kink + (1.0 - Math.exp(-BIO.beta_p * (a - BIO.a_kink))) / BIO.beta_p;
+      }
+
+      function etaCog(s, C0, dtCaf, Pdrop) {
+        const sa = sAcute(s, C0, dtCaf, Pdrop);
+        const debt = Math.exp(-BIO.lam_debt * softplus((24.0 - sa) - CONST.W_C, BIO.eps_soft));
+        const stage = (1.0 - BIO.w_rem) + BIO.w_rem / (1.0 + Math.exp(-BIO.k_stage * (sa - BIO.s_stage_mid)));
+        const ov = Math.max(0.0, s - BIO.s_inertia_start);
+        return debt * stage / (1.0 + BIO.k_inertia * ov * ov);
+      }
+
+      function Omega(s, C0, dtCaf, Pdrop) {
+        return CONST.D_Y * wEff(s) * etaCog(s, C0, dtCaf, Pdrop);
+      }
+
+      function psi(s, C0, dtCaf, Pdrop) {
+        const se = sEff(s, C0, dtCaf, Pdrop);
+        const ov = Math.max(0.0, s - BIO.s_psi_over);
+        return BIO.psi_min + (BIO.psi_max - BIO.psi_min) / (1.0 + Math.exp(-BIO.k_psi * (se - BIO.s_psi_mid))) - BIO.k_psi_over * ov * ov;
+      }
+
+      function deltaH(s, C0, dtCaf, Pdrop) {
+        const se = sEff(s, C0, dtCaf, Pdrop);
+        return BIO.delta_0 + BIO.delta_sd_max / (1.0 + Math.exp(BIO.k_deg * (se - BIO.s_deg_mid)));
+      }
+
+      function gammaT(s, C0, dtCaf, Pdrop) {
+        const se = sEff(s, C0, dtCaf, Pdrop);
+        const ov = Math.max(0.0, s - BIO.s_T_over);
+        return BIO.gT_min + (BIO.gT_max - BIO.gT_min) / (1.0 + Math.exp(-BIO.k_T * (se - BIO.s_T_mid))) - BIO.k_T_over * ov * ov;
+      }
+
+      function P_AI(t, sc) {
+        const dt = t - CONST.T_0;
+        return sc.P_0 * (sc.M_AI / (1.0 + (sc.M_AI - 1.0) * Math.exp(-sc.g_AI * dt))) * Math.exp(sc.g_sec * dt);
+      }
+
+      function Y_UBI(t, sc) {
+        return sc.Y_max / (1.0 + Math.exp(-sc.kappa_ubi * (t - sc.t_ubi)));
+      }
+
+      function centralDeriv(fn, x) {
+        const h = 1e-5;
+        return (fn(x + h) - fn(x - h)) / (2.0 * h);
+      }
+
+      // Precomputed 321-point control grid s in [4.0, 12.0] for ultra-fast Pontryagin sweeps
+      const S_N = 321;
+      const sGrid = new Float64Array(S_N);
+      const omGrid = new Float64Array(S_N);
+      const psiGrid = new Float64Array(S_N);
+      const delGrid = new Float64Array(S_N);
+      const gTGrid = new Float64Array(S_N);
+      for (let j = 0; j < S_N; j++) {
+        const s = 4.0 + (8.0 * j) / (S_N - 1);
+        sGrid[j] = s;
+        omGrid[j] = Omega(s, 0.0, CONST.CAF_DELAY_H, 1.0);
+        psiGrid[j] = psi(s, 0.0, CONST.CAF_DELAY_H, 1.0);
+        delGrid[j] = deltaH(s, 0.0, CONST.CAF_DELAY_H, 1.0);
+        gTGrid[j] = gammaT(s, 0.0, CONST.CAF_DELAY_H, 1.0);
+      }
+
+      const dPsiB = centralDeriv(s => psi(s, 0, CONST.CAF_DELAY_H, 1), BIO.s_boundary);
+      const dDelB = centralDeriv(s => deltaH(s, 0, CONST.CAF_DELAY_H, 1), BIO.s_boundary);
+      const dGTB  = centralDeriv(s => gammaT(s, 0, CONST.CAF_DELAY_H, 1), BIO.s_boundary);
+      const absDOmB = Math.abs(centralDeriv(s => Omega(s, 0, CONST.CAF_DELAY_H, 1), BIO.s_boundary));
+
+      // Grinder constants (5.5h, 400mg @ T-6h, Phone in Bed)
+      const psiGrind = psi(BIO.s_grind, 400.0, CONST.CAF_DELAY_H, 0.0);
+      const delGrind = deltaH(BIO.s_grind, 400.0, CONST.CAF_DELAY_H, 0.0);
+      const etaGrind = etaCog(BIO.s_grind, 400.0, CONST.CAF_DELAY_H, 0.0);
+      const negDwGrind = Math.exp(-BIO.beta_p * (Math.max(0.0, 24.0 - BIO.s_grind - BIO.m0) - BIO.a_kink));
+
+      const macroCache = new Map();
+
+      function solveMacroPontryagin(aiKey, tUbiUser, rhoPct) {
+        const baseScen = MODEL_CONFIG.scenarios[aiKey];
+        const effRho = Math.max(baseScen.g_sec + 0.002, rhoPct / 100.0);
+        const cacheKey = `${aiKey}|${tUbiUser.toFixed(2)}|${effRho.toFixed(4)}`;
+        if (macroCache.has(cacheKey)) {
+          return macroCache.get(cacheKey);
+        }
+
+        const sc = Object.assign({}, baseScen, { t_ubi: tUbiUser, rho: effRho });
+        const dt = 0.10;
+        const N = 551; // t = 2026.0 .. 2081.0
+        const sPath = new Float64Array(N);
+        sPath.fill(BIO.s_boundary);
+        const H = new Float64Array(N);
+        const Bv = new Float64Array(N);
+        const lamH = new Float64Array(N);
+        let lamB = 0.0;
+        let kT = N - 1;
+
+        const pArr = new Float64Array(N);
+        const yArr = new Float64Array(N);
+        const discArr = new Float64Array(N);
+        for (let k = 0; k < N; k++) {
+          const t = CONST.T_0 + k * dt;
+          pArr[k] = P_AI(t, sc);
+          yArr[k] = Y_UBI(t, sc);
+          discArr[k] = Math.exp(-sc.rho * (t - CONST.T_0));
+        }
+
+        for (let it = 0; it < 35; it++) {
+          H[0] = 1.0;
+          Bv[0] = BIO.B_0;
+          kT = N - 1;
+          for (let k = 0; k < N - 1; k++) {
+            const sk = sPath[k];
+            H[k + 1] = H[k] + dt * (psi(sk, 0, CONST.CAF_DELAY_H, 1) - deltaH(sk, 0, CONST.CAF_DELAY_H, 1) * H[k]);
+            Bv[k + 1] = Bv[k] - dt * (1.0 - gammaT(sk, 0, CONST.CAF_DELAY_H, 1));
+            if (Bv[k + 1] <= 0.0) {
+              kT = k + 1;
+              break;
+            }
+          }
+          const sT = sPath[kT];
+          const lamBNew = discArr[kT] * (H[kT] * Omega(sT, 0, CONST.CAF_DELAY_H, 1) * pArr[kT] + yArr[kT]) / (1.0 - gammaT(sT, 0, CONST.CAF_DELAY_H, 1));
+          lamB = it === 0 ? lamBNew : 0.5 * lamB + 0.5 * lamBNew;
+
+          lamH[kT] = 0.0;
+          for (let k = kT - 1; k >= 0; k--) {
+            const sn = sPath[k + 1];
+            lamH[k] = Math.exp(-deltaH(sn, 0, CONST.CAF_DELAY_H, 1) * dt) * lamH[k + 1] +
+              dt * discArr[k + 1] * Omega(sn, 0, CONST.CAF_DELAY_H, 1) * pArr[k + 1];
+          }
+
+          for (let k = 0; k <= kT; k++) {
+            const c1 = discArr[k] * H[k] * pArr[k];
+            const lh = lamH[k];
+            const hk = H[k];
+            let bestVal = -1e30;
+            let bestS = BIO.s_boundary;
+            for (let j = 0; j < S_N; j++) {
+              const val = c1 * omGrid[j] + lh * (psiGrid[j] - delGrid[j] * hk) + lamB * gTGrid[j];
+              if (val > bestVal) {
+                bestVal = val;
+                bestS = sGrid[j];
+              }
+            }
+            sPath[k] = 0.65 * sPath[k] + 0.35 * bestS;
+          }
+          for (let k = kT + 1; k < N; k++) {
+            sPath[k] = sPath[kT];
+          }
+        }
+
+        function interpArr(arr, t) {
+          if (t <= CONST.T_0) return arr[0];
+          const idx = (t - CONST.T_0) / dt;
+          const i0 = Math.min(kT, Math.floor(idx));
+          const i1 = Math.min(kT, i0 + 1);
+          const f = idx - i0;
+          return arr[i0] * (1.0 - f) + arr[i1] * f;
+        }
+
+        function lamHAt(t) {
+          if (t >= CONST.T_0) return interpArr(lamH, t);
+          const s0 = sPath[0];
+          const d0 = deltaH(s0, 0, CONST.CAF_DELAY_H, 1);
+          const om0 = Omega(s0, 0, CONST.CAF_DELAY_H, 1);
+          const steps = 30;
+          const h = (CONST.T_0 - t) / steps;
+          let integ = 0.0;
+          for (let i = 0; i <= steps; i++) {
+            const tau = t + i * h;
+            const w = (i === 0 || i === steps) ? 0.5 : 1.0;
+            integ += w * Math.exp(-d0 * (tau - t)) * Math.exp(-sc.rho * (tau - CONST.T_0)) * om0 * P_AI(tau, sc);
+          }
+          return Math.exp(-d0 * (CONST.T_0 - t)) * lamH[0] + h * integ;
+        }
+
+        function HgrindAt(t) {
+          if (t <= CONST.T_0) return 1.0;
+          const hss = psiGrind / delGrind;
+          return hss + (1.0 - hss) * Math.exp(-delGrind * (t - CONST.T_0));
+        }
+
+        const L2026 = H[0] * P_AI(CONST.T_0, sc) * absDOmB;
+        const times = [];
+        const rSleepArr = [];
+        const lAiArr = [];
+        const mGrindArr = [];
+        const yUbiBauArr = [];
+        const sOptArr = [];
+
+        let tStar = CONST.WIN_END;
+        let yStar = 0.0;
+        let peakR = -1.0;
+        let peakRYear = CONST.T_0;
+        let r2026 = 0.0;
+        let m2026 = 0.0;
+        let foundRoot = false;
+
+        for (let i = 0; i < CONST.WIN_POINTS; i++) {
+          const t = +(CONST.WIN_START + i * 0.05).toFixed(2);
+          const Ht = t <= CONST.T_0 ? 1.0 : interpArr(H, t);
+          const lHt = lamHAt(t);
+          const disc = Math.exp(-sc.rho * (t - CONST.T_0));
+          const Rt = (lHt * (dPsiB - dDelB * Ht) + lamB * dGTB) / L2026;
+          const Lt = (disc * Ht * P_AI(t, sc) * absDOmB) / L2026;
+          const Mt = (disc * HgrindAt(t) * sc.P_0 * Math.exp(-BIO.beta_auto * (t - CONST.T_0)) * CONST.D_Y * negDwGrind * etaGrind * (1.0 - BIO.theta_risk)) / L2026;
+          const yBau = Y_UBI(t, sc) / CONST.BAU_REF_2026;
+          const sOpt = t <= CONST.T_0 ? sPath[0] : interpArr(sPath, t);
+
+          times.push(t);
+          rSleepArr.push(Rt);
+          lAiArr.push(Lt);
+          mGrindArr.push(Mt);
+          yUbiBauArr.push(yBau);
+          sOptArr.push(sOpt);
+
+          if (Rt > peakR) {
+            peakR = Rt;
+            peakRYear = t;
+          }
+          if (Math.abs(t - CONST.T_0) < 1e-6) {
+            r2026 = Rt;
+            m2026 = Mt;
+          }
+          if (i > 0 && !foundRoot) {
+            const diffPrev = lAiArr[i - 1] - rSleepArr[i - 1];
+            const diffCurr = Lt - Rt;
+            if (diffPrev <= 0.0 && diffCurr >= 0.0) {
+              const frac = (0.0 - diffPrev) / Math.max(1e-12, diffCurr - diffPrev);
+              tStar = times[i - 1] + frac * (t - times[i - 1]);
+              yStar = rSleepArr[i - 1] + frac * (Rt - rSleepArr[i - 1]);
+              foundRoot = true;
+            }
+          }
+        }
+
+        const result = {
+          sc,
+          effRho,
+          L2026,
+          times,
+          rSleepArr,
+          lAiArr,
+          mGrindArr,
+          yUbiBauArr,
+          sOptArr,
+          tStar,
+          yStar: foundRoot ? yStar : rSleepArr[rSleepArr.length - 1],
+          peakRYear,
+          r2026,
+          m2026,
+          ratioRM: r2026 / Math.max(1e-9, m2026),
+          sOpt2026: sPath[0],
+          sOpt2036: interpArr(sPath, 2036.0)
+        };
+
+        if (macroCache.size > 48) {
+          macroCache.clear();
+        }
+        macroCache.set(cacheKey, result);
+        return result;
+      }
+
+      function integrateArchetype(sc, tStar, sPre, sPost, C0, dtCaf, Pdrop) {
+        const dta = 0.05;
+        let h = 1.0;
+        let b = BIO.B_0;
+        let t = CONST.T_0;
+        let J = 0.0;
+        let J2027 = 0.0;
+        let J2036 = 0.0;
+        let H2036 = 1.0;
+
+        const decTimes = [CONST.T_0];
+        const decJ = [0.0];
+        const lifeTimes = [CONST.T_0];
+        const lifeJ = [0.0];
+        let stepCount = 0;
+
+        while (b > 1e-12 && t < CONST.T_0 + 70.0) {
+          const s = t < tStar ? sPre : sPost;
+          const gT = gammaT(s, C0, dtCaf, Pdrop);
+          const rateB = 1.0 - gT;
+          const step = (b - dta * rateB <= 0.0) ? (b / rateB) : dta;
+          const flow = Math.exp(-sc.rho * (t - CONST.T_0)) *
+            (h * Omega(s, C0, dtCaf, Pdrop) * P_AI(t, sc) + Y_UBI(t, sc));
+          J += flow * step;
+          h += step * (psi(s, C0, dtCaf, Pdrop) - deltaH(s, C0, dtCaf, Pdrop) * h);
+          b -= step * rateB;
+          t += step;
+          stepCount++;
+
+          if (t <= 2036.026) {
+            decTimes.push(+t.toFixed(2));
+            decJ.push(J);
+          }
+          if (stepCount % 4 === 0 || b <= 1e-12) {
+            lifeTimes.push(+t.toFixed(2));
+            lifeJ.push(J);
+          }
+          if (Math.abs(t - 2027.0) < 0.026) J2027 = J;
+          if (Math.abs(t - 2036.0) < 0.026) {
+            J2036 = J;
+            H2036 = h;
+          }
+        }
+
+        return {
+          decTimes,
+          decJ,
+          lifeTimes,
+          lifeJ,
+          J2027,
+          J2036,
+          Jlife: J,
+          T: t,
+          dTBase: t - (CONST.T_0 + BIO.B_0),
+          H2036
+        };
+      }
+
+      function runFullSimulation(cfg) {
+        const macro = solveMacroPontryagin(cfg.ai, cfg.ubi, cfg.rho);
+        const Pdrop = cfg.screen === 'living' ? 1.0 : 0.0;
+        const sPostCustom = cfg.sleep > 8.5 ? 8.0 : cfg.sleep;
+
+        const custom = integrateArchetype(macro.sc, macro.tStar, cfg.sleep, sPostCustom, cfg.caffeine, CONST.CAF_DELAY_H, Pdrop);
+        const hibernator = integrateArchetype(macro.sc, macro.tStar, 9.5, 8.0, 0.0, CONST.CAF_DELAY_H, 1.0);
+        const grinder = integrateArchetype(macro.sc, macro.tStar, 5.5, 5.5, 400.0, CONST.CAF_DELAY_H, 0.0);
+
+        // Exact overtake year when Hibernator overtakes Grinder in 2026-2036
+        let overtakeYear = null;
+        for (let i = 1; i < Math.min(hibernator.decTimes.length, grinder.decTimes.length); i++) {
+          const prevDiff = hibernator.decJ[i - 1] - grinder.decJ[i - 1];
+          const currDiff = hibernator.decJ[i] - grinder.decJ[i];
+          if (prevDiff < 0 && currDiff >= 0) {
+            const frac = (0 - prevDiff) / Math.max(1e-9, currDiff - prevDiff);
+            overtakeYear = hibernator.decTimes[i - 1] + frac * (hibernator.decTimes[i] - hibernator.decTimes[i - 1]);
+            break;
+          }
+        }
+
+        const residualMg = computeCaffeineResidual(cfg.caffeine, CONST.CAF_DELAY_H);
+        const cafLossH = computeCaffeineSleepLoss(cfg.caffeine, CONST.CAF_DELAY_H);
+        const effSleepVal = sEff(cfg.sleep, cfg.caffeine, CONST.CAF_DELAY_H, Pdrop);
+        const etaCogVal = etaCog(cfg.sleep, cfg.caffeine, CONST.CAF_DELAY_H, Pdrop);
+
+        return {
+          macro,
+          custom,
+          hibernator,
+          grinder,
+          overtakeYear,
+          tStar: macro.tStar,
+          yStar: macro.yStar,
+          multLife: custom.Jlife / Math.max(1e-6, grinder.Jlife),
+          mult2036: custom.J2036 / Math.max(1e-6, grinder.J2036),
+          dTVsGrinder: custom.T - grinder.T,
+          effSleep: effSleepVal,
+          etaCog: etaCogVal,
+          residualMg,
+          cafLossH,
+          melatoninPenalty: cfg.screen === 'bed' ? 55.12 : 0.0,
+          awakeHours: 24.0 - cfg.sleep,
+          sPostCustom
+        };
+      }
+
+      /* ======================================================================
+         3. INTERACTIVE SVG CHART ENGINE (Crisp Publication-Grade Dual Panels)
+         ====================================================================== */
+      function buildPath(xs, ys) {
+        let d = '';
+        for (let i = 0; i < xs.length; i++) {
+          d += (i === 0 ? 'M' : 'L') + xs[i].toFixed(2) + ',' + ys[i].toFixed(2);
+        }
+        return d;
+      }
+
+      function formatCompactNum(v) {
+        if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
+        if (v >= 1e3) return (v / 1e3).toFixed(0) + 'k';
+        return v.toFixed(0);
+      }
+
+      function renderPanelA(sim) {
+        const svg = document.getElementById('svg-panel-a');
+        const m = sim.macro;
+        const W = 560, H = 315;
+        const pad = { l: 46, r: 20, t: 28, b: 40 };
+        const pw = W - pad.l - pad.r;
+        const ph = H - pad.t - pad.b;
+
+        const maxY = Math.max(
+          ...m.rSleepArr,
+          ...m.lAiArr,
+          ...m.mGrindArr,
+          ...m.yUbiBauArr,
+          10.0
+        ) * 1.12;
+
+        const xOf = t => pad.l + ((t - CONST.WIN_START) / (CONST.WIN_END - CONST.WIN_START)) * pw;
+        const yOf = v => pad.t + ph - (v / maxY) * ph;
+
+        const xs = m.times.map(xOf);
+        const pR = buildPath(xs, m.rSleepArr.map(yOf));
+        const pL = buildPath(xs, m.lAiArr.map(yOf));
+        const pM = buildPath(xs, m.mGrindArr.map(yOf));
+        const pU = buildPath(xs, m.yUbiBauArr.map(yOf));
+
+        const xStar = xOf(m.tStar);
+        const yStar = yOf(m.yStar);
+        const xNow = xOf(CONST.T_NOW);
+
+        // Smart non-overlapping placement for Crossover Callout
+        const badgeW = 120;
+        const badgeH = 34;
+        let badgeX = xStar - badgeW / 2;
+        if (badgeX < pad.l + 6) badgeX = pad.l + 6;
+        if (badgeX + badgeW > W - pad.r - 4) badgeX = W - pad.r - badgeW - 4;
+        let badgeY = yStar - 48;
+        if (badgeY < pad.t + 24) badgeY = yStar + 16;
+
+        let gridHtml = '';
+        const yTicks = 4;
+        for (let i = 0; i <= yTicks; i++) {
+          const val = (maxY / yTicks) * i;
+          const yy = yOf(val);
+          gridHtml += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${W - pad.r}" y2="${yy.toFixed(1)}" stroke="#EAE8E1" stroke-width="1" />`;
+          gridHtml += `<text x="${pad.l - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6C727F">${val.toFixed(1)}</text>`;
+        }
+
+        const xYears = [2024, 2026, 2028, 2030, 2032, 2034, 2036];
+        for (const yr of xYears) {
+          const xx = xOf(yr);
+          gridHtml += `<line x1="${xx.toFixed(1)}" y1="${pad.t}" x2="${xx.toFixed(1)}" y2="${pad.t + ph}" stroke="#F1EFE9" stroke-width="1" />`;
+          gridHtml += `<text x="${xx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#454A54">${yr}</text>`;
+        }
+
+        const r1W = Math.max(0, xStar - pad.l);
+        const r2W = Math.max(0, (W - pad.r) - xStar);
+
+        svg.innerHTML = `
+          <rect x="${pad.l}" y="${pad.t}" width="${r1W.toFixed(1)}" height="${ph}" fill="#EEF3FA" opacity="0.62" />
+          <rect x="${xStar.toFixed(1)}" y="${pad.t}" width="${r2W.toFixed(1)}" height="${ph}" fill="#FBF6EA" opacity="0.72" />
+          ${gridHtml}
+          <text x="${(pad.l + Math.min(r1W / 2, 130)).toFixed(1)}" y="${pad.t + 15}" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#1B3B6F" opacity="0.9">${r1W > 90 ? 'Regime I · 战略冬眠期' : ''}</text>
+          <text x="${(xStar + Math.min(r2W / 2, 130)).toFixed(1)}" y="${pad.t + 15}" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#A66E14" opacity="0.92">${r2W > 95 ? 'Regime II · 机器杠杆苏醒期' : ''}</text>
+
+          <!-- Today Vertical Marker -->
+          <line x1="${xNow.toFixed(1)}" y1="${pad.t}" x2="${xNow.toFixed(1)}" y2="${pad.t + ph}" stroke="#111318" stroke-width="1" stroke-dasharray="2,3" opacity="0.45" />
+          <g transform="translate(${(xNow - 32).toFixed(1)}, ${(pad.t + 25).toFixed(1)})">
+            <rect width="64" height="16" rx="3" fill="#FFFFFF" stroke="#C9C5B9" stroke-width="0.9" opacity="0.95" />
+            <text x="32" y="11" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600" fill="#111318">NOW 2026</text>
+          </g>
+
+          <!-- Curves -->
+          <path d="${pU}" fill="none" stroke="#A66E14" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.85" />
+          <path d="${pM}" fill="none" stroke="#737A86" stroke-width="2" stroke-dasharray="6,4" />
+          <path d="${pR}" fill="none" stroke="#1B3B6F" stroke-width="2.6" stroke-linecap="round" />
+          <path d="${pL}" fill="none" stroke="#B83B36" stroke-width="2.6" stroke-linecap="round" />
+
+          <!-- Crossover Drop-line & Dot -->
+          <line x1="${xStar.toFixed(1)}" y1="${yStar.toFixed(1)}" x2="${xStar.toFixed(1)}" y2="${pad.t + ph}" stroke="#B83B36" stroke-width="1.5" stroke-dasharray="4,3" />
+          <circle cx="${xStar.toFixed(1)}" cy="${yStar.toFixed(1)}" r="8" fill="#B83B36" opacity="0.18" />
+          <circle cx="${xStar.toFixed(1)}" cy="${yStar.toFixed(1)}" r="4.5" fill="#B83B36" stroke="#FFFFFF" stroke-width="1.8" />
+
+          <!-- Crossover Callout Badge -->
+          <g transform="translate(${badgeX.toFixed(1)}, ${badgeY.toFixed(1)})">
+            <rect width="${badgeW}" height="${badgeH}" rx="4" fill="#FFFFFF" stroke="#B83B36" stroke-width="1.2" opacity="0.97" />
+            <text x="${badgeW / 2}" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#B83B36">t* = ${m.tStar.toFixed(2)}</text>
+            <text x="${badgeW / 2}" y="27" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="9.5" fill="#3F4550">临界交汇点 Crossover</text>
+          </g>
+
+          <!-- Axes Frame -->
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#111318" stroke-width="1.2" />
+          <line x1="${pad.l}" y1="${pad.t + ph}" x2="${W - pad.r}" y2="${pad.t + ph}" stroke="#111318" stroke-width="1.2" />
+
+          <!-- Hover Crosshair -->
+          <line id="cross-a" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + ph}" stroke="#111318" stroke-width="1" stroke-dasharray="2,2" opacity="0" />
+          <rect id="hit-a" x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor: crosshair;" />
+        `;
+
+        bindPanelAHover(pad, pw, sim);
+      }
+
+      function renderPanelB(sim) {
+        const svg = document.getElementById('svg-panel-b');
+        const isLife = state.horizonMode === 'lifetime';
+        const W = 560, H = 315;
+        const pad = { l: 50, r: 20, t: 28, b: 40 };
+        const pw = W - pad.l - pad.r;
+        const ph = H - pad.t - pad.b;
+
+        const tMin = CONST.T_0;
+        const tMax = isLife
+          ? Math.max(sim.custom.T, sim.hibernator.T, sim.grinder.T, 2068.0)
+          : CONST.WIN_END;
+
+        const cTimes = isLife ? sim.custom.lifeTimes : sim.custom.decTimes;
+        const cVals  = isLife ? sim.custom.lifeJ     : sim.custom.decJ;
+        const hTimes = isLife ? sim.hibernator.lifeTimes : sim.hibernator.decTimes;
+        const hVals  = isLife ? sim.hibernator.lifeJ     : sim.hibernator.decJ;
+        const gTimes = isLife ? sim.grinder.lifeTimes : sim.grinder.decTimes;
+        const gVals  = isLife ? sim.grinder.lifeJ     : sim.grinder.decJ;
+
+        const maxY = Math.max(
+          cVals[cVals.length - 1] || 1,
+          hVals[hVals.length - 1] || 1,
+          gVals[gVals.length - 1] || 1,
+          1000
+        ) * 1.12;
+
+        const xOf = t => pad.l + ((t - tMin) / (tMax - tMin)) * pw;
+        const yOf = v => pad.t + ph - (v / maxY) * ph;
+
+        const pCustom = buildPath(cTimes.map(xOf), cVals.map(yOf));
+        const pHib    = buildPath(hTimes.map(xOf), hVals.map(yOf));
+        const pGrind  = buildPath(gTimes.map(xOf), gVals.map(yOf));
+
+        const xStar = xOf(sim.tStar);
+
+        // Area fill under custom curve
+        const areaCustom = pCustom +
+          `L${xOf(cTimes[cTimes.length - 1]).toFixed(2)},${(pad.t + ph).toFixed(2)}` +
+          `L${pad.l.toFixed(2)},${(pad.t + ph).toFixed(2)}Z`;
+
+        let gridHtml = '';
+        const yTicks = 4;
+        for (let i = 0; i <= yTicks; i++) {
+          const val = (maxY / yTicks) * i;
+          const yy = yOf(val);
+          gridHtml += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${W - pad.r}" y2="${yy.toFixed(1)}" stroke="#EAE8E1" stroke-width="1" />`;
+          gridHtml += `<text x="${pad.l - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6C727F">${formatCompactNum(val)}</text>`;
+        }
+
+        const xYears = isLife ? [2026, 2036, 2046, 2056, 2066] : [2026, 2028, 2030, 2032, 2034, 2036];
+        for (const yr of xYears) {
+          if (yr > tMax + 0.5) continue;
+          const xx = xOf(yr);
+          gridHtml += `<line x1="${xx.toFixed(1)}" y1="${pad.t}" x2="${xx.toFixed(1)}" y2="${pad.t + ph}" stroke="#F1EFE9" stroke-width="1" />`;
+          gridHtml += `<text x="${xx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#454A54">${yr}</text>`;
+        }
+
+        const endMult = isLife ? sim.multLife : sim.mult2036;
+        const endLabel = isLife ? `${endMult.toFixed(2)}× 终生 vs 卷王` : `${endMult.toFixed(2)}× (2036 vs 卷王)`;
+        const xEndC = xOf(cTimes[cTimes.length - 1]);
+        const yEndC = yOf(cVals[cVals.length - 1]);
+        const xEndG = xOf(gTimes[gTimes.length - 1]);
+        const yEndG = yOf(gVals[gVals.length - 1]);
+
+        // Extra annotation: Hustle Illusion in decade view OR Grinder early horizon T in lifetime view
+        let extraNoteHtml = '';
+        if (!isLife && sim.overtakeYear && sim.overtakeYear < 2030) {
+          const xOv = xOf(sim.overtakeYear);
+          extraNoteHtml = `
+            <rect x="${pad.l}" y="${pad.t}" width="${Math.max(0, xOv - pad.l).toFixed(1)}" height="${ph}" fill="#FDF1F0" opacity="0.55" />
+            <text x="${(pad.l + 6).toFixed(1)}" y="${(pad.t + 16).toFixed(1)}" font-family="Inter, Noto Sans SC, sans-serif" font-size="9.5" font-weight="600" fill="#B83B36">卷王前 ${((sim.overtakeYear - 2026) * 12).toFixed(0)} 月虚高幻觉</text>
+          `;
+        } else if (isLife) {
+          extraNoteHtml = `
+            <line x1="${xEndG.toFixed(1)}" y1="${yEndG.toFixed(1)}" x2="${xEndG.toFixed(1)}" y2="${pad.t + ph}" stroke="#B83B36" stroke-width="1.2" stroke-dasharray="3,2" />
+            <text x="${Math.max(pad.l + 60, xEndG - 6).toFixed(1)}" y="${(yEndG - 8).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#B83B36">卷王终点 T=${sim.grinder.T.toFixed(1)} (${sim.grinder.dTBase.toFixed(1)}y)</text>
+          `;
+        }
+
+        const pillW = 132;
+        const pillX = Math.max(pad.l + 6, Math.min(xEndC - pillW - 8, W - pad.r - pillW - 4));
+        const pillY = Math.max(pad.t + 22, Math.min(yEndC - 14, pad.t + ph - 34));
+
+        svg.innerHTML = `
+          ${extraNoteHtml}
+          ${gridHtml}
+          <line x1="${xStar.toFixed(1)}" y1="${pad.t}" x2="${xStar.toFixed(1)}" y2="${pad.t + ph}" stroke="#B83B36" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6" />
+          <text x="${Math.min(xStar + 5, W - 92).toFixed(1)}" y="${pad.t + 14}" font-family="JetBrains Mono, monospace" font-size="9.8" fill="#B83B36">t*=${sim.tStar.toFixed(2)}</text>
+
+          <path d="${areaCustom}" fill="${endMult >= 1 ? '#1B3B6F' : '#B83B36'}" opacity="0.06" />
+
+          <!-- Curves -->
+          <path d="${pGrind}" fill="none" stroke="#B83B36" stroke-width="2.0" stroke-dasharray="5,4" opacity="0.85" />
+          <path d="${pHib}" fill="none" stroke="#246A4A" stroke-width="2.0" stroke-dasharray="4,3" opacity="0.88" />
+          <path d="${pCustom}" fill="none" stroke="#1B3B6F" stroke-width="2.8" stroke-linecap="round" />
+
+          <!-- End Markers -->
+          <circle cx="${xEndC.toFixed(1)}" cy="${yEndC.toFixed(1)}" r="4.2" fill="#1B3B6F" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="${xEndG.toFixed(1)}" cy="${yEndG.toFixed(1)}" r="3.6" fill="#B83B36" stroke="#FFFFFF" stroke-width="1.5" />
+
+          <!-- End Multiplier Callout -->
+          <g transform="translate(${pillX.toFixed(1)}, ${pillY.toFixed(1)})">
+            <rect width="${pillW}" height="24" rx="4" fill="#FFFFFF" stroke="${endMult >= 1.05 ? '#246A4A' : '#B83B36'}" stroke-width="1.2" opacity="0.96" />
+            <text x="${pillW / 2}" y="15.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="${endMult >= 1.05 ? '#246A4A' : '#B83B36'}">${endLabel}</text>
+          </g>
+
+          <!-- Axes Frame -->
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#111318" stroke-width="1.2" />
+          <line x1="${pad.l}" y1="${pad.t + ph}" x2="${W - pad.r}" y2="${pad.t + ph}" stroke="#111318" stroke-width="1.2" />
+
+          <!-- Hover Crosshair -->
+          <line id="cross-b" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + ph}" stroke="#111318" stroke-width="1" stroke-dasharray="2,2" opacity="0" />
+          <rect id="hit-b" x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor: crosshair;" />
+        `;
+
+        bindPanelBHover(pad, pw, tMin, tMax, sim, isLife);
+      }
+
+      function interpCurve(ts, vs, tTarget) {
+        if (tTarget <= ts[0]) return vs[0];
+        if (tTarget >= ts[ts.length - 1]) return vs[vs.length - 1];
+        let lo = 0, hi = ts.length - 1;
+        while (hi - lo > 1) {
+          const mid = (lo + hi) >> 1;
+          if (ts[mid] <= tTarget) lo = mid; else hi = mid;
+        }
+        const f = (tTarget - ts[lo]) / Math.max(1e-9, ts[hi] - ts[lo]);
+        return vs[lo] + f * (vs[hi] - vs[lo]);
+      }
+
+      function bindPanelAHover(pad, pw, sim) {
+        const svg = document.getElementById('svg-panel-a');
+        const hit = document.getElementById('hit-a');
+        const cross = document.getElementById('cross-a');
+        const tip = document.getElementById('tip-a');
+        const wrap = document.getElementById('wrap-panel-a');
+        const m = sim.macro;
+        if (!hit || !cross || !tip) return;
+
+        function onMove(evt) {
+          const rect = svg.getBoundingClientRect();
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const svgX = ((clientX - rect.left) / rect.width) * 560;
+          const clamped = Math.max(pad.l, Math.min(pad.l + pw, svgX));
+          const frac = (clamped - pad.l) / pw;
+          const idx = Math.min(m.times.length - 1, Math.max(0, Math.round(frac * (m.times.length - 1))));
+          const t = m.times[idx];
+
+          cross.setAttribute('x1', clamped.toFixed(1));
+          cross.setAttribute('x2', clamped.toFixed(1));
+          cross.setAttribute('opacity', '0.75');
+
+          tip.innerHTML =
+            `<div style="font-weight:700;margin-bottom:3px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:2px;">Year ${t.toFixed(2)} ${t < m.tStar ? '(Regime I)' : '(Regime II)'}</div>` +
+            `<div>R_sleep(t): <b>${m.rSleepArr[idx].toFixed(2)}</b></div>` +
+            `<div>L_AI(t):    <b>${m.lAiArr[idx].toFixed(2)}</b></div>` +
+            `<div>M_grind(t): <b>${m.mGrindArr[idx].toFixed(2)}</b></div>` +
+            `<div>Y_UBI(t):   <b>${m.yUbiBauArr[idx].toFixed(2)} BAU</b></div>` +
+            `<div>Opt s*(t):  <b>${m.sOptArr[idx].toFixed(2)} h/day</b></div>`;
+
+          const wrapRect = wrap.getBoundingClientRect();
+          let leftPx = (clientX - wrapRect.left) + 14;
+          if (leftPx + 188 > wrapRect.width) leftPx = Math.max(6, (clientX - wrapRect.left) - 190);
+          tip.style.left = leftPx + 'px';
+          tip.style.top = '18px';
+          tip.classList.add('show');
+        }
+
+        function onLeave() {
+          cross.setAttribute('opacity', '0');
+          tip.classList.remove('show');
+        }
+
+        hit.addEventListener('mousemove', onMove);
+        hit.addEventListener('touchmove', onMove, { passive: true });
+        hit.addEventListener('mouseleave', onLeave);
+        hit.addEventListener('touchend', onLeave);
+      }
+
+      function bindPanelBHover(pad, pw, tMin, tMax, sim, isLife) {
+        const svg = document.getElementById('svg-panel-b');
+        const hit = document.getElementById('hit-b');
+        const cross = document.getElementById('cross-b');
+        const tip = document.getElementById('tip-b');
+        const wrap = document.getElementById('wrap-panel-b');
+        if (!hit || !cross || !tip) return;
+
+        const cT = isLife ? sim.custom.lifeTimes : sim.custom.decTimes;
+        const cV = isLife ? sim.custom.lifeJ     : sim.custom.decJ;
+        const hT = isLife ? sim.hibernator.lifeTimes : sim.hibernator.decTimes;
+        const hV = isLife ? sim.hibernator.lifeJ     : sim.hibernator.decJ;
+        const gT = isLife ? sim.grinder.lifeTimes : sim.grinder.decTimes;
+        const gV = isLife ? sim.grinder.lifeJ     : sim.grinder.decJ;
+
+        function onMove(evt) {
+          const rect = svg.getBoundingClientRect();
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const svgX = ((clientX - rect.left) / rect.width) * 560;
+          const clamped = Math.max(pad.l, Math.min(pad.l + pw, svgX));
+          const frac = (clamped - pad.l) / pw;
+          const t = tMin + frac * (tMax - tMin);
+
+          cross.setAttribute('x1', clamped.toFixed(1));
+          cross.setAttribute('x2', clamped.toFixed(1));
+          cross.setAttribute('opacity', '0.75');
+
+          const vC = interpCurve(cT, cV, t);
+          const vH = interpCurve(hT, hV, t);
+          const vG = interpCurve(gT, gV, t);
+          const gDead = t > sim.grinder.T ? ' (已停机)' : '';
+
+          tip.innerHTML =
+            `<div style="font-weight:700;margin-bottom:3px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:2px;">Year ${t.toFixed(1)} · Cumulative J(t)</div>` +
+            `<div>你的策略:   <b>${Math.round(vC).toLocaleString()}</b></div>` +
+            `<div>9.5h 冬眠:  <b>${Math.round(vH).toLocaleString()}</b></div>` +
+            `<div>5.5h 卷王:  <b>${Math.round(vG).toLocaleString()}${gDead}</b></div>`;
+
+          const wrapRect = wrap.getBoundingClientRect();
+          let leftPx = (clientX - wrapRect.left) + 14;
+          if (leftPx + 195 > wrapRect.width) leftPx = Math.max(6, (clientX - wrapRect.left) - 198);
+          tip.style.left = leftPx + 'px';
+          tip.style.top = '18px';
+          tip.classList.add('show');
+        }
+
+        function onLeave() {
+          cross.setAttribute('opacity', '0');
+          tip.classList.remove('show');
+        }
+
+        hit.addEventListener('mousemove', onMove);
+        hit.addEventListener('touchmove', onMove, { passive: true });
+        hit.addEventListener('mouseleave', onLeave);
+        hit.addEventListener('touchend', onLeave);
+      }
+
+      /* ======================================================================
+         4. LIVE DIAGNOSTIC SCORECARD & AUTHENTIC KZG VOICE ENGINE
+         ====================================================================== */
+      function buildKzgCommentary(sim, cfg) {
+        const m = sim.macro;
+        const cafNote = sim.residualMg > 80
+          ? `你下午灌的 ${cfg.caffeine}mg 咖啡因到睡前体内还悬着 ${sim.residualMg.toFixed(1)}mg，属于拿黑胶带贴报警灯，每晚客观砍掉 ${sim.cafLossH.toFixed(2)} 小时真修复睡眠。`
+          : '';
+        const scrNote = cfg.screen === 'bed'
+          ? '躺床上拿 452nm 发光屏糊脸，褪黑素直接砍掉 55.12%，视交叉上核推迟超 1.5h，后半夜 REM 顿悟头被拔掉一半。'
+          : '';
+
+        if (cfg.sleep < 6.5) {
+          return `我实话说，你现在这套跑法属于在临界交汇点（${m.tStar.toFixed(2)}）之前提前把 20 W 碳基主板烧冒烟。前一年半靠咖啡因遮蔽看着多抢出那点虚高产出（2027 年卷王甚至能短暂领先），但到了 2036 年神经资本 H 跌穿到 ${sim.custom.H2036.toFixed(2)}，终生杠杆产出反被 9.5h 低能耗战略冬眠党反超 ${(sim.hibernator.Jlife / Math.max(1e-6, sim.custom.Jlife)).toFixed(2)} 倍、健康寿命白亏 ${Math.abs(sim.hibernator.T - sim.custom.T).toFixed(1)} 年。${cafNote}${scrNote}硅基通胀、碳基通缩的年代，这笔账真算不过来。`;
+        }
+        if (cfg.sleep <= 8.5) {
+          return `每天 ${cfg.sleep.toFixed(1)} 小时能稳住底盘不翻车，已经甩开 5.5h 卷王 ${sim.multLife.toFixed(2)} 倍了。不过你算一下：当下 2026 年战略睡眠影子效率压过熬夜内卷整整 ${m.ratioRM.toFixed(1)} 倍（Pontryagin 理论最优睡满 ${m.sOpt2026.toFixed(2)} h），往 9.5h 战略冬眠再多靠一点，把寿命总长度 T 攒过 2029–2030 交汇口，等机器杠杆起势再切回 8.0h 苏醒释放，还能多吃一截复利。${cafNote}${scrNote}`;
+        }
+        return `这套配置正踩在「低能耗战略冬眠」甜点区：此刻（2026）处在临界交汇点 ${m.tStar.toFixed(2)} 左侧的 Regime I，睡眠影子效率压过盲目内卷 ${m.ratioRM.toFixed(1)} 倍。把机械活排给后台 168h 运转的 AI Agent，肉身稳睡 ${cfg.sleep.toFixed(1)} 小时保住神经资本（H(2036)=${sim.custom.H2036.toFixed(3)}）与健康寿命（比 5.5h 卷王多活 +${sim.dTVsGrinder.toFixed(2)} 年），过了 ${m.tStar.toFixed(2)} 再切 8.0h 苏醒加机器杠杆，2036 年已领先卷王 ${sim.mult2036.toFixed(2)}×、终生拉出 ${sim.multLife.toFixed(2)}× 鸿沟。${cafNote}${scrNote}`;
+      }
+
+      function updateUI() {
+        const sim = runFullSimulation(state);
+        const m = sim.macro;
+
+        // Controls readouts
+        const cycles = (state.sleep / 1.5).toFixed(1);
+        document.getElementById('val-sleep').textContent = `${state.sleep.toFixed(1)} h · ${cycles} 周期`;
+        document.getElementById('val-ai').textContent = `${m.sc.label} · g=${m.sc.g_AI.toFixed(2)}`;
+        document.getElementById('val-ubi').textContent = `${state.ubi.toFixed(1)}`;
+        document.getElementById('val-caffeine').textContent = state.caffeine === 0
+          ? '0 mg · 午后清零'
+          : `${state.caffeine} mg → 残 ${sim.residualMg.toFixed(1)} mg`;
+        document.getElementById('val-screen').textContent = state.screen === 'living' ? 'P_drop = 1.0' : '452nm 蓝光泄露';
+        document.getElementById('val-rho').textContent = `${(m.effRho * 100).toFixed(1)}% / yr`;
+
+        // Scorecard KPIs
+        document.getElementById('kpi-tstar').textContent = m.tStar.toFixed(2);
+        document.getElementById('kpi-tstar-sub').textContent = `${m.sc.label} · R_sleep 峰值 ${m.peakRYear.toFixed(2)} · s*(2026)=${m.sOpt2026.toFixed(2)}h`;
+
+        const regimeEl = document.getElementById('kpi-regime');
+        const regimeSub = document.getElementById('kpi-regime-sub');
+        if (state.sleep < 6.5) {
+          regimeEl.textContent = '过热警告 · 睡眠债透支';
+          regimeEl.className = 'regime-pill regime-danger';
+          regimeSub.textContent = `R_sleep / M_grind = ${m.ratioRM.toFixed(1)}× · 立刻切回战略冬眠`;
+        } else if (CONST.T_NOW < m.tStar) {
+          regimeEl.textContent = 'Regime I · 战略冬眠期';
+          regimeEl.className = 'regime-pill regime-hibernation';
+          regimeSub.textContent = `R_sleep / M_grind = ${m.ratioRM.toFixed(1)}× · 交汇后自动切 ${sim.sPostCustom.toFixed(1)}h`;
+        } else {
+          regimeEl.textContent = 'Regime II · 苏醒加杠杆';
+          regimeEl.className = 'regime-pill regime-activation';
+          regimeSub.textContent = 'L_AI 压过 R_sleep · 满血调动机器代理';
+        }
+
+        const dtEl = document.getElementById('kpi-delta-t');
+        dtEl.textContent = `${sim.dTVsGrinder >= 0 ? '+' : ''}${sim.dTVsGrinder.toFixed(2)} yrs`;
+        dtEl.style.color = sim.dTVsGrinder >= 4.0 ? 'var(--pine)' : (sim.dTVsGrinder <= 0.5 ? 'var(--crimson)' : 'var(--ink)');
+        document.getElementById('kpi-delta-t-sub').textContent = `相对 7.5h 基准 ${sim.custom.dTBase >= 0 ? '+' : ''}${sim.custom.dTBase.toFixed(2)} yr (T=${sim.custom.T.toFixed(2)})`;
+
+        const multEl = document.getElementById('kpi-mult');
+        multEl.textContent = `${sim.multLife.toFixed(2)}×`;
+        multEl.style.color = sim.multLife >= 3.0 ? 'var(--pine)' : (sim.multLife <= 1.15 ? 'var(--crimson)' : 'var(--navy)');
+        document.getElementById('kpi-mult-sub').textContent = `2036 年 ${sim.mult2036.toFixed(2)}× · 终生 ${Math.round(sim.custom.Jlife).toLocaleString()} vs ${Math.round(sim.grinder.Jlife).toLocaleString()}`;
+
+        // Telemetry Strip
+        document.getElementById('tel-eta').textContent = `${(sim.etaCog * 100).toFixed(1)}% · H=${sim.custom.H2036.toFixed(3)}`;
+        document.getElementById('tel-caf').textContent = `${sim.residualMg.toFixed(2)} mg (-${sim.cafLossH.toFixed(2)}h)`;
+        document.getElementById('tel-mel').textContent = sim.melatoninPenalty > 0 ? `-${sim.melatoninPenalty.toFixed(2)}%` : '0.0%';
+        const wcMargin = CONST.W_C - sim.awakeHours;
+        const wcEl = document.getElementById('tel-wc');
+        if (wcMargin >= 0) {
+          wcEl.textContent = `安全余量 +${wcMargin.toFixed(2)}h`;
+          wcEl.style.color = 'var(--pine)';
+        } else {
+          wcEl.textContent = `越线透支 ${Math.abs(wcMargin).toFixed(2)}h/天`;
+          wcEl.style.color = 'var(--crimson)';
+        }
+
+        // KZG Commentary & BAC Alert
+        document.getElementById('kzg-commentary').textContent = buildKzgCommentary(sim, state);
+        const bacEl = document.getElementById('bac-alert');
+        if (state.sleep < 6.5 || sim.effSleep < 6.0) {
+          const awake = sim.awakeHours.toFixed(1);
+          const bacEq = sim.awakeHours >= 18.5 ? '0.05%–0.08% BAC（酒驾至准醉驾区间）' : '0.05% BAC 酒驾警戒线';
+          bacEl.innerHTML = `<strong>⚠ 酒驾等效与风控翻转警报（实证红线）：</strong>你当前每日清醒 <strong>${awake} 小时</strong>（扣除咖啡因与蓝光后真实修复睡眠仅 <strong>${sim.effSleep.toFixed(2)} h</strong>），已突破 Van Dongen (2003) <strong>W_c = 15.84h</strong> 红线，反应衰退逼近 <strong>${bacEq}</strong>（Dawson &amp; Reid, <em>Nature</em> 1997；Williamson &amp; Feyer 2000）。按 Venkatraman (<em>J. Neurosci.</em> 2011)，你此时主观觉得清醒，大脑风控开关其实已经翻到赌徒档（<em>L_min → G_max</em>）——严禁在后半夜给杠杆账户点下单。`;
+          bacEl.classList.add('visible');
+        } else {
+          bacEl.classList.remove('visible');
+        }
+
+        // Render both SVG charts
+        renderPanelA(sim);
+        renderPanelB(sim);
+
+        // Update Parity Snapshot in drawer
+        document.getElementById('parity-snapshot-text').textContent =
+          `t* = ${m.tStar.toFixed(2)} | R(2026) = ${m.r2026.toFixed(2)} | M(2026) = ${m.m2026.toFixed(2)} (R/M = ${m.ratioRM.toFixed(2)}×)\n` +
+          `J(2027) Custom = ${Math.round(sim.custom.J2027).toLocaleString()} vs Grinder = ${Math.round(sim.grinder.J2027).toLocaleString()}\n` +
+          `J(2036) Custom = ${Math.round(sim.custom.J2036).toLocaleString()} (${sim.mult2036.toFixed(2)}×) | J_life = ${Math.round(sim.custom.Jlife).toLocaleString()} (${sim.multLife.toFixed(2)}×)`;
+      }
+
+      /* ======================================================================
+         5. VERIFIED REFERENCE CORPUS (ALL 66 Primary-Source Citations [1]-[66])
+            Synced strictly alphabetically to main.tex References [1]–[66]
+         ====================================================================== */
+      const REFERENCES = [
+        { num: 1,  authors: 'Acemoglu, D.', year: 2025, title: 'The simple macroeconomics of AI', venue: 'Economic Policy, 40(121):13–58 (NBER w32487, 2024)', category: 'AI & Macroeconomics', stat: '保守宏观反锚点：未来 10 年累计 TFP 增幅上限 ≤0.66%（剔除难学任务后 <0.53%），提示资本对劳动收入剪刀差扩大。' },
+        { num: 2,  authors: 'Aghion, P., Jones, B. F., & Jones, C. I.', year: 2019, title: 'Artificial intelligence and economic growth', venue: 'The Economics of Artificial Intelligence, Ch. 9, pp. 237–282, UChicago Press', category: 'AI & Macroeconomics', stat: '刻画 Baumol 成本病（σ<1 弱链约束）与 Type I/II 奇点条件：自动化创意生产可触发增速爆炸，稀缺人类判断成为高溢价互补瓶颈。' },
+        { num: 3,  authors: 'Altman, S.', year: 2021, title: 'Moore’s Law for Everything', venue: 'Essay, March 16, 2021 (moores.samaltman.com)', category: 'UBI / UHI', stat: '政策思想实验（非同行评审）：提出 American Equity Fund，对大公司股权与私有土地年征 2.5%，估算十年后每位美国成年人年分红 ~$13,500。' },
+        { num: 4,  authors: 'Ba, J. L., Kiros, J. R., & Hinton, G. E.', year: 2016, title: 'Layer normalization', venue: 'arXiv:1607.06450', category: 'Transformers / ML', stat: 'GlymphNorm 类淋巴层归一化原型，稳定夜间残差更新。' },
+        { num: 5,  authors: 'Bahdanau, D., Cho, K., & Bengio, Y.', year: 2015, title: 'Neural machine translation by jointly learning to align and translate', venue: 'ICLR 2015 (arXiv:1409.0473)', category: 'Transformers / ML', stat: '软对齐注意力奠基，启发海马体—新皮层夜间跨层重放。' },
+        { num: 6,  authors: 'Banerjee, A., Niehaus, P., & Suri, T.', year: 2019, title: 'Universal basic income in the developing world', venue: 'Annual Review of Economics, 11:959–983', category: 'UBI / UHI', stat: '发展中经济体综述：无条件现金转移未系统性降低劳动供给，且令烟酒等诱惑支出下降 0.18 SD（需与发达国家证据成对阅读）。' },
+        { num: 7,  authors: 'Barber, B. M., & Odean, T.', year: 2000, title: 'Trading is hazardous to your wealth: The common stock investment performance of individual investors', venue: 'The Journal of Finance, 55(2):773–806', category: 'Behavioral Finance', stat: '66,465 户散户中最频交易组年化 11.4% vs 市场 17.9%（−6.5%/yr，十年复利终值少 43.3%）。' },
+        { num: 8,  authors: 'Bazley, W., Cuculiza, C., & Pisciotta, K.', year: 2025, title: 'Sleep disruptions and information processing in financial markets', venue: 'Management Science, 71(4):3146–3165', category: 'Behavioral Finance', stat: '春季夏令时少睡 1h 后，盈利预测精度跳水主要集中在非专业与低经验预测者，资深机构相对稳健。' },
+        { num: 9,  authors: 'Belenky, G., Wesensten, N. J., Thorne, D. R., et al.', year: 2003, title: 'Patterns of performance degradation and restoration during sleep restriction and subsequent recovery', venue: 'Journal of Sleep Research, 12(1):1–12', category: 'Sleep Neuroscience', stat: '每晚限睡 5h/7h 一周后连补 3 晚 8h，PVT 警觉度仍无法回到基线；9h 组稳居基线。' },
+        { num: 10, authors: 'Blanchard, J., & Sawers, S. J. A.', year: 1983, title: 'The absolute bioavailability of caffeine in man', venue: 'Eur. J. Clin. Pharmacol., 24(1):93–98', category: 'Sleep Neuroscience', stat: '咖啡因口服生物利用度 ~99%，消除半衰期均值 ~5.0h（个体差异 2.7–9.9h）。' },
+        { num: 11, authors: 'Borbély, A. A.', year: 1982, title: 'A two process model of sleep regulation', venue: 'Human Neurobiology, 1(3):195–204', category: 'Sleep Neuroscience', stat: '经典睡眠双过程模型：Process C（24h 昼夜节律）× Process S（稳态腺苷睡眠压力）。' },
+        { num: 12, authors: 'Borbély, A. A., Daan, S., Wirz-Justice, A., & Deboer, T.', year: 2016, title: 'The two-process model of sleep regulation: a reappraisal', venue: 'Journal of Sleep Research, 25(2):131–143', category: 'Sleep Neuroscience', stat: '双过程模型 34 年再评估，确认清醒累积与 NREM 慢波耗散动力学。' },
+        { num: 13, authors: 'Brooks, A., & Lack, L.', year: 2006, title: 'A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative?', venue: 'Sleep, 29(6):831–840', category: 'Sleep Neuroscience', stat: '10 分钟午睡换来最长 155 分钟警觉抬升；30 分钟触发显著睡眠惯性，无法替代完整夜间周期。' },
+        { num: 14, authors: 'Brynjolfsson, E., Li, D., & Raymond, L. R.', year: 2025, title: 'Generative AI at work', venue: 'The Quarterly Journal of Economics, 140(2):889–942', category: 'AI & Macroeconomics', stat: 'N=5,172 客服人员（300 万次对话）真实职场准实验：平均每小时解决量 +15%，新手/低技能员工 +30%（资深员工质量小幅下滑）。' },
+        { num: 15, authors: 'Cappuccio, F. P., D’Elia, L., Strazzullo, P., & Miller, M. A.', year: 2010, title: 'Sleep duration and all-cause mortality: a systematic review and meta-analysis of prospective studies', venue: 'Sleep, 33(5):585–592', category: 'Sleep Neuroscience', stat: '16 项前瞻队列（N=1,382,999）：短睡全因死亡率 RR=1.12（因果代谢/心血管通路）；长睡 ≥9h RR=1.30 反映反向因果与潜在疾病混杂。' },
+        { num: 16, authors: 'Chang, A.-M., Aeschbach, D., Duffy, J. F., & Czeisler, C. A.', year: 2015, title: 'Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness', venue: 'PNAS, 112(4):1232–1237', category: 'Sleep Neuroscience', stat: '睡前 4h 452nm 发光屏压低褪黑素 55.12%，推迟 φ_DLMO >1.5h，缩减 REM（109.0 vs 120.9 min）。' },
+        { num: 17, authors: 'Cottier, B., Snodin, B., Owen, D., & Adamczewski, T.', year: 2025, title: 'LLM inference prices have fallen rapidly but unequally across tasks', venue: 'Epoch AI Data Insights, March 12, 2025', category: 'AI & Macroeconomics', stat: '固定能力下 LLM 每百万 Token 推理价格年降 9×–900×（如 GPQA Diamond ~40×/yr、MMLU 9×–40×/yr；按每 Token 计价）。' },
+        { num: 18, authors: 'Dawson, D., & Reid, K.', year: 1997, title: 'Fatigue, alcohol and performance impairment', venue: 'Nature, 388(6639):235', category: 'Sleep Neuroscience', stat: '连续清醒 17h 等效 0.05% BAC 酒驾线，通宵 24h 对齐 0.10% BAC 醉驾标准。' },
+        { num: 19, authors: 'Depner, C. M., Melanson, E. L., Eckel, R. H., et al.', year: 2019, title: 'Ad libitum weekend recovery sleep fails to prevent metabolic dysregulation', venue: 'Current Biology, 29(6):957–967.e4', category: 'Sleep Neuroscience', stat: '工作日 5h + 周末随便补觉周一回切后，全身/肝/肌胰岛素敏感性反降 9%–27%。' },
+        { num: 20, authors: 'Diekelmann, S., & Born, J.', year: 2010, title: 'The memory function of sleep', venue: 'Nature Reviews Neuroscience, 11(2):114–126', category: 'Sleep Neuroscience', stat: '系统巩固综述：NREM 慢波配合尖波涟漪驱动海马体—新皮层长期记忆搬运。' },
+        { num: 21, authors: 'Dinges, D. F., Pack, F., Williams, K., et al.', year: 1997, title: 'Cumulative sleepiness, mood disturbance, and psychomotor vigilance performance decrements', venue: 'Sleep, 20(4):267–277', category: 'Sleep Neuroscience', stat: '连睡一周 4–5h 导致 PVT 失神持续恶化与情绪下滑，彻底证伪「熬习惯」幻觉。' },
+        { num: 22, authors: 'Drake, C., Roehrs, T., Shambroom, J., & Roth, T.', year: 2013, title: 'Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed', venue: 'J. Clin. Sleep Med., 9(11):1195–1200', category: 'Sleep Neuroscience', stat: '双盲试验：睡前 6h 摄入 400mg 咖啡因仍砍掉 1.1–1.2h 客观总睡眠，且受试者主观毫无察觉。' },
+        { num: 23, authors: 'Emberson, L., & Roodman, D.', year: 2026, title: 'The plunging price of thought', venue: 'Epoch AI Report, September 22, 2026', category: 'AI & Macroeconomics', stat: '计入推理模型全任务 Token 成本后，2023–2026 固定水平任务成本每季度暴跌 ~47%（约 13×/yr；GPQA 75% 18 个月降 725 倍）。' },
+        { num: 24, authors: 'Fultz, N. E., Bonmassar, G., Setsompop, K., et al.', year: 2019, title: 'Coupled electrophysiological, hemodynamic, and cerebrospinal fluid oscillations in human sleep', venue: 'Science, 366(6465):628–631', category: 'Sleep Neuroscience', stat: '人类高速 EEG–fMRI 证实深度 NREM 慢波驱动脑血流回撤与宏观脑脊液周期性冲刷。' },
+        { num: 25, authors: 'Grossman, M.', year: 1972, title: 'On the concept of health capital and the demand for health', venue: 'Journal of Political Economy, 80(2):223–255', category: 'AI & Macroeconomics', stat: '跨期健康资本奠基方程 H_{t+1} − H_t = I_t − δ_t H_t：睡眠属于生产健康时间与压低折旧率的自有时间资本投资。' },
+        { num: 26, authors: 'Hafner, M., Stepanek, M., Taylor, J., Troxel, W. M., & van Stolk, C.', year: 2017, title: 'Why sleep matters—the economic costs of insufficient sleep: a cross-country comparative analysis', venue: 'RAND Health Quarterly, 6(4):11', category: 'AI & Macroeconomics', stat: '五大 OECD 经济体睡眠不足年损失高达 $680B（2015 USD）：美 $280.6B–$411.0B (1.56%–2.28% GDP)、日 1.86%–2.92%、德/英/加 0.85%–1.86%。' },
+        { num: 27, authors: 'Hall, R. E., & Jones, C. I.', year: 2007, title: 'The value of life and the rise in health spending', venue: 'The Quarterly Journal of Economics, 122(1):39–72', category: 'AI & Macroeconomics', stat: '核心理论桥：随着物质丰裕度提高，消费边际效用骤降，而延长健康寿命的影子价值急剧攀升（健康是收入弹性 >1 的超级奢侈品）。' },
+        { num: 28, authors: 'He, K., Zhang, X., Ren, S., & Sun, J.', year: 2016, title: 'Deep residual learning for image recognition', venue: 'Proc. IEEE CVPR, pp. 770–778', category: 'Transformers / ML', stat: '残差连接范式，映射昼夜状态累积与夜间修复路径。' },
+        { num: 29, authors: 'Hirshkowitz, M., Whiton, K., Albert, S. M., et al.', year: 2015, title: 'National Sleep Foundation’s sleep time duration recommendations', venue: 'Sleep Health, 1(1):40–43', category: 'Sleep Neuroscience', stat: '美国国家睡眠基金会成年人 7–9h 权威推荐区间（SleepFormer-base 锚点）。' },
+        { num: 30, authors: 'Hochreiter, S., & Schmidhuber, J.', year: 1997, title: 'Long short-term memory', venue: 'Neural Computation, 9(8):1735–1780', category: 'Transformers / ML', stat: '循环隐状态原型：对照无梯度裁剪的连续清醒熬夜循环。' },
+        { num: 31, authors: 'Hoynes, H., & Rothstein, J.', year: 2019, title: 'Universal basic income in the United States and advanced countries', venue: 'Annual Review of Economics, 11:929–958', category: 'UBI / UHI', stat: '发达国家财政现实校验：不依赖 AI 生产率爆发与新税基，高水平普遍基本收入面临极高财政成本与再分配约束。' },
+        { num: 32, authors: 'Kamstra, M. J., Kramer, L. A., & Levi, M. D.', year: 2000, title: 'Losing sleep at the market: The daylight saving anomaly', venue: 'American Economic Review, 90(4):1005–1011', category: 'Behavioral Finance', stat: '夏令时拨表 1h 后周一跌幅达平时 200%–500%（美单日估 ~$31B ≈ $517M/min；全市场聚合效应学界有争论）。' },
+        { num: 33, authors: 'Killgore, W. D. S.', year: 2010, title: 'Effects of sleep deprivation on cognition', venue: 'Progress in Brain Research, 185:105–129', category: 'Sleep Neuroscience', stat: '系统综述：兴奋剂仅能短暂拉回基础点击速度，救不了高阶发散决策与组合风控。' },
+        { num: 34, authors: 'Kingma, D. P., & Ba, J.', year: 2015, title: 'Adam: A method for stochastic optimization', venue: 'ICLR 2015 (arXiv:1412.6980)', category: 'Transformers / ML', stat: '自适应学习率与预热调度原型，启发晨起认知预热方程。' },
+        { num: 35, authors: 'Korinek, A., & Juelfs, M.', year: 2022, title: 'Preparing for the (non-existent?) future of work', venue: 'NBER Working Paper No. 30172', category: 'UBI / UHI', stat: '功利主义最优退出工作定理：当机器盈余推高非劳动收入，退出低效内卷转向休息与闲暇反而是社会福利最优解（Region 3）。' },
+        { num: 36, authors: 'Korinek, A., & Stiglitz, J. E.', year: 2019, title: 'Artificial intelligence and its implications for income distribution and unemployment', venue: 'The Economics of Artificial Intelligence, Ch. 14, pp. 349–390, UChicago Press', category: 'UBI / UHI', stat: '诺奖级分配分析：AI 奇点下帕累托改进在技术上可行（对固定要素/租金征税），但并非市场自动实现，须依靠制度安排与自身资产/杠杆。' },
+        { num: 37, authors: 'Krause, A. J., Ben Simon, E., Mander, B. A., et al.', year: 2017, title: 'The sleep-deprived human brain', venue: 'Nature Reviews Neuroscience, 18(7):404–418', category: 'Sleep Neuroscience', stat: '缺觉人类大脑神经机制综述：注意网络、前额叶情绪刹车与奖励系统全面失衡。' },
+        { num: 38, authors: 'Kwa, T., West, B., Becker, J., et al. (METR)', year: 2025, title: 'Measuring AI ability to complete long software tasks', venue: 'NeurIPS 2025 (arXiv:2503.14499)', category: 'AI & Macroeconomics', stat: '前沿 AI 完成长软件任务 50% 成功率的时间跨度每 ~7 个月（~212 天）翻倍；外推 2028–2031 触及月级任务（需注意基准外部效度边界）。' },
+        { num: 39, authors: 'Landolt, H.-P.', year: 2008, title: 'Sleep homeostasis: a role for adenosine in humans?', venue: 'Biochemical Pharmacology, 75(11):2070–2079', category: 'Sleep Neuroscience', stat: '咖啡因作为 A1/A2A 腺苷受体拮抗剂仅遮蔽困意报警灯，不清除真实睡眠压力。' },
+        { num: 40, authors: 'Lim, J., & Dinges, D. F.', year: 2010, title: 'A meta-analysis of the impact of short-term sleep deprivation on cognitive variables', venue: 'Psychological Bulletin, 136(3):375–389', category: 'Sleep Neuroscience', stat: '元分析证实短期睡眠剥夺对简单注意与反应速度伤害最大，工作记忆同步塌陷。' },
+        { num: 41, authors: 'Marcus, G. M., Rosenthal, D. G., Nah, G., et al.', year: 2023, title: 'Acute effects of coffee consumption on health among ambulatory adults (CRAVE)', venue: 'New England Journal of Medicine, 388(12):1092–1100', category: 'Sleep Neuroscience', stat: '随机交叉试验确认饮用咖啡的日子每晚客观少睡 36 分钟。' },
+        { num: 42, authors: 'Miller, S., Rhodes, E., Bartik, A. W., Broockman, D. E., Krause, P. K., & Vivalt, E.', year: 2024, title: 'Does income affect health? Evidence from a randomized controlled trial of a guaranteed income', venue: 'NBER Working Paper No. 32711 (rev. Aug 2026)', category: 'UBI / UHI', stat: 'UBI 与睡眠的关键实证桥（N=3,000，$1,000/月×3 年）：发钱仅在第一年短时缓压，之后对客观临床生物标志物与身心健康零修复！钱买不回透支的肉身。' },
+        { num: 43, authors: 'Murphy, K. M., & Topel, R. H.', year: 2006, title: 'The value of health and longevity', venue: 'Journal of Political Economy, 114(5):871–904', category: 'AI & Macroeconomics', stat: '1970–2000 美国预期寿命延长每年创造 ~$3.2T 国民全收入价值（约占同期 GDP 一半）；癌症死亡率降 1% 现值 ~$500B，全因降 10% 值 $18.5T。' },
+        { num: 44, authors: 'Musk, E.', year: 2024, title: 'Public remarks on AI abundance and “Universal High Income”', venue: 'UK AI Safety Summit (London, Nov 2, 2023) & VivaTech (Paris, May 23, 2024)', category: 'UBI / UHI', stat: '产业界乐观极（非实证经济模型）：预言良性情景下工作可选、进入「全民高收入（UHI）」丰裕时代，但未给出财政与税制落地机制。' },
+        { num: 45, authors: 'Newbury, C. R., Crowley, R., Rastle, K., & Tamminen, J.', year: 2021, title: 'Sleep deprivation and memory: Meta-analytic reviews', venue: 'Psychological Bulletin, 147(11):1215–1240', category: 'Sleep Neuroscience', stat: '五十年双元分析：学前缺觉对记忆编码破坏高达 Hedges’ g = 0.621，远超学后缺觉 g = 0.277。' },
+        { num: 46, authors: 'Nordhaus, W. D.', year: 2021, title: 'Are we approaching an economic singularity? Information technology and the future of economic growth', venue: 'American Economic Journal: Macroeconomics, 13(1):299–332', category: 'AI & Macroeconomics', stat: '界定经济奇点充要条件（信息资本与劳动替代弹性 σ>1）；历史预 LLM 数据下多数检验未通过，强调宏观奇点须以数据为准。' },
+        { num: 47, authors: 'Noy, S., & Zhang, W.', year: 2023, title: 'Experimental evidence on the productivity effects of generative artificial intelligence', venue: 'Science, 381(6654):187–192', category: 'AI & Macroeconomics', stat: 'N=453 专业白领预注册 RCT：使用早期 ChatGPT 完成写作任务耗时降 40%、盲评质量升 18%（约 0.45 SD）。' },
+        { num: 48, authors: 'Pencavel, J.', year: 2015, title: 'The productivity of working hours', venue: 'The Economic Journal, 125(589):2052–2076', category: 'AI & Macroeconomics', stat: '内卷效率塌陷铁证（一战英国军工厂 122 组周数据）：49h/wk 以上边际产出断崖下滑（弹性 1.00→0.17），70h 总产出与 56h 几乎持平，周日加班拖累全周 −10%。' },
+        { num: 49, authors: 'Rasch, B., & Born, J.', year: 2013, title: 'About sleep’s role in memory', venue: 'Physiological Reviews, 93(2):681–766', category: 'Sleep Neuroscience', stat: '睡眠记忆巩固权威总评：NREM 与 REM 跨阶段分工架构。' },
+        { num: 50, authors: 'Scott, A. J., Ellison, M., & Sinclair, D. A.', year: 2021, title: 'The economic value of targeting aging', venue: 'Nature Aging, 1(7):616–623', category: 'AI & Macroeconomics', stat: '减缓衰老令美国预期寿命延 1 年社会价值 $38T、延 10 年达 $367T；且「健康寿命（HLE）」支付意愿严格压过单纯延寿。' },
+        { num: 51, authors: 'Sevilla, J., Heim, L., Ho, A., Besiroglu, T., Hobbhahn, M., & Villalobos, P.', year: 2022, title: 'Compute trends across three eras of machine learning', venue: 'Proc. IEEE IJCNN 2022, pp. 1–8 (arXiv:2202.05924)', category: 'AI & Macroeconomics', stat: '机器学习训练算力三纪元：前深度学习 ~20 月翻倍 → 深度学习 ~6 月翻倍（2010 后累增百亿倍）→ 大规模纪元阶跃 10–100× 后 ~10 月翻倍。' },
+        { num: 52, authors: 'Singh, S., Keller, P. R., Busija, L., et al.', year: 2023, title: 'Blue-light filtering spectacle lenses for visual performance, sleep, and macular health', venue: 'Cochrane Database Syst. Rev., 2023(8):CD013244', category: 'Sleep Neuroscience', stat: '17 项 RCT 系统综述：防蓝光镜片短期内无可靠睡眠质量改善证据。' },
+        { num: 53, authors: 'Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., & Salakhutdinov, R.', year: 2014, title: 'Dropout: A simple way to prevent neural networks from overfitting', venue: 'JMLR, 15(56):1929–1958', category: 'Transformers / ML', stat: '随机失活正则化，同构为睡前客厅 Residual Phone Dropout。' },
+        { num: 54, authors: 'Szegedy, C., Vanhoucke, V., Ioffe, S., Shlens, J., & Wojna, Z.', year: 2016, title: 'Rethinking the inception architecture for computer vision', venue: 'Proc. IEEE CVPR, pp. 2818–2826', category: 'Transformers / ML', stat: '标签平滑与计算效率优化原型。' },
+        { num: 55, authors: 'Tononi, G., & Cirelli, C.', year: 2014, title: 'Sleep and the price of plasticity: from synaptic and cellular homeostasis to memory consolidation', venue: 'Neuron, 81(1):12–34', category: 'Sleep Neuroscience', stat: '突触稳态假说（SHY）：夜间按阈值修剪弱噪音突触，对应 SleepFormer SHY-FFN。' },
+        { num: 56, authors: 'Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F.', year: 2003, title: 'The cumulative cost of additional wakefulness', venue: 'Sleep, 26(2):117–126', category: 'Sleep Neuroscience', stat: '确立清醒红线 W_c = 15.84 ± 0.73h；连睡 14 天 6h 掉帧追平通宵 48h，主观困意却提前平台化。' },
+        { num: 57, authors: 'Vaswani, A., Shazeer, N., Parmar, N., et al.', year: 2017, title: 'Attention is all you need', venue: 'NeurIPS (NIPS), vol. 30, pp. 5998–6008', category: 'Transformers / ML', stat: 'Transformer 开山蓝本，本文逐页 NeurIPS 2017 版式与 SleepFormer 形式化同构致敬对象。' },
+        { num: 58, authors: 'Venkatraman, V., Chuah, Y. M. L., Huettel, S. A., & Chee, M. W. L.', year: 2007, title: 'Sleep deprivation elevates expectation of gains and attenuates response to losses', venue: 'Sleep, 30(5):603–609', category: 'Behavioral Finance', stat: '24h 剥夺后右侧伏隔核收益预期亢奋、脑岛与眶额皮层亏损痛觉钝化。' },
+        { num: 59, authors: 'Venkatraman, V., Huettel, S. A., Chuah, L. Y. M., Payne, J. W., & Chee, M. W. L.', year: 2011, title: 'Sleep deprivation biases the neural mechanisms underlying economic preferences', venue: 'Journal of Neuroscience, 31(10):3712–3718', category: 'Behavioral Finance', stat: '通宵一晚令经济策略从守亏损下限 L_min (α_risk=0.95) 翻成追最高涨幅 G_max (α_risk=1.10, p<0.05)，且与 PVT 警觉度完全不相关。' },
+        { num: 60, authors: 'Vivalt, E., Rhodes, E., Bartik, A. W., Broockman, D. E., Krause, P., & Miller, S.', year: 2026, title: 'The employment effects of a guaranteed income: experimental evidence from two U.S. states', venue: 'The Quarterly Journal of Economics, 141(4):2675–2734 (NBER w32719)', category: 'UBI / UHI', stat: 'OpenResearch 3 年美国大型 RCT（N=3,000）：发 $1,000/月致个体劳动收入降 ~$1,900/yr、参与率 −4.2pp、周工时 −1–2h，最大时间增量流向休息与闲暇。' },
+        { num: 61, authors: 'Wagner, U., Gais, S., Haider, H., Verleger, R., & Born, J.', year: 2004, title: 'Sleep inspires insight', venue: 'Nature, 427(6972):352–355', category: 'Sleep Neuroscience', stat: '睡满 8h 悟出数字缩减隐藏规则比例 59.1% vs 清醒/熬夜 22.7%（2.6×, p=0.014）。' },
+        { num: 62, authors: 'Wesensten, N. J., Killgore, W. D. S., & Balkin, T. J.', year: 2005, title: 'Performance and alertness effects of caffeine, dextroamphetamine, and modafinil', venue: 'Journal of Sleep Research, 14(3):255–266', category: 'Sleep Neuroscience', stat: '连熬 64h 后莫达非尼等兴奋剂最多短暂拉回 2–4h 基础警觉，难救高阶执行功能。' },
+        { num: 63, authors: 'Williamson, A. M., & Feyer, A.-M.', year: 2000, title: 'Moderate sleep deprivation produces impairments equivalent to alcohol intoxication', venue: 'Occup. Environ. Med., 57(10):649–655', category: 'Sleep Neuroscience', stat: '17–19h 清醒表现跌至 0.05% BAC 酒驾线，部分反应测试慢 50%。' },
+        { num: 64, authors: 'Xie, L., Kang, H., Xu, Q., et al.', year: 2013, title: 'Sleep drives metabolite clearance from the adult brain', venue: 'Science, 342(6156):373–377', category: 'Sleep Neuroscience', stat: '活体小鼠自然睡眠脑间质体积分数 α_ISF 从 14.1% 扩至 23.4%（>60%），Aβ 清除提速 2×。' },
+        { num: 65, authors: 'Yoo, S.-S., Gujar, N., Hu, P., Jolesz, F. A., & Walker, M. P.', year: 2007, title: 'The human emotional brain without sleep—a prefrontal amygdala disconnect', venue: 'Current Biology, 17(20):R877–R878', category: 'Sleep Neuroscience', stat: '35h 剥夺令杏仁核激活暴涨 +60%（激活体积 3×）、mPFC 刹车线功能断联。' },
+        { num: 66, authors: 'Yoo, S.-S., Hu, P. T., Gujar, N., Jolesz, F. A., & Walker, M. P.', year: 2007, title: 'A deficit in the ability to form new human memories without sleep', venue: 'Nature Neuroscience, 10(3):385–392', category: 'Sleep Neuroscience', stat: '整夜不睡致海马体情景记忆编码缩水 19%（识别辨别力 d’ 从 2.58 跌至 2.17）。' }
+      ];
+
+      let activeCategory = 'All';
+      let searchQuery = '';
+
+      function chipClassForCategory(cat) {
+        switch (cat) {
+          case 'Sleep Neuroscience':  return 'chip-green';
+          case 'AI & Macroeconomics': return 'chip-blue';
+          case 'UBI / UHI':           return 'chip-yellow';
+          case 'Behavioral Finance':  return 'chip-coral';
+          case 'Transformers / ML':   return 'chip-lavender';
+          default:                    return 'chip-peach';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderReferences() {
+        const tbody = document.getElementById('ref-tbody');
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = REFERENCES.filter(r => {
+          const catOk = activeCategory === 'All' || r.category === activeCategory;
+          if (!catOk) return false;
+          if (!q) return true;
+          const hay = `[${r.num}] ${r.authors} ${r.year} ${r.title} ${r.venue} ${r.category} ${r.stat}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        document.getElementById('ref-count').textContent = `Showing ${filtered.length} of ${REFERENCES.length} verified citations`;
+        document.getElementById('proof-refs').textContent = String(REFERENCES.length);
+        document.getElementById('abs-refcount').textContent = String(REFERENCES.length);
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="ref-empty">未找到匹配「${escapeHtml(searchQuery)}」的文献，请尝试清空关键词或切换领域标签。</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(r => `
+          <tr>
+            <td class="ref-idx">[${r.num}]</td>
+            <td>
+              <div class="ref-title">${escapeHtml(r.title)}</div>
+              <div class="ref-authors">${escapeHtml(r.authors)} (${r.year})</div>
+              <div class="ref-venue">${escapeHtml(r.venue)}</div>
+            </td>
+            <td><span class="vaswani-chip ${chipClassForCategory(r.category)}">${escapeHtml(r.category)}</span></td>
+            <td class="ref-stat">${escapeHtml(r.stat)}</td>
+          </tr>
+        `).join('');
+      }
+
+      /* ======================================================================
+         6. EVENT BINDINGS, PRESETS, LIGHTBOX & 1-CLICK COPY
+         ====================================================================== */
+      function applyPreset(name) {
+        const p = MODEL_CONFIG.presets[name];
+        if (!p) return;
+        state.sleep = p.sleep;
+        state.ai = p.ai;
+        state.ubi = p.ubi;
+        state.caffeine = p.caffeine;
+        state.screen = p.screen;
+        state.rho = p.rho;
+        state.activePreset = name;
+
+        document.getElementById('ctrl-sleep').value = String(p.sleep);
+        document.getElementById('ctrl-ubi').value = String(p.ubi);
+        document.getElementById('ctrl-caffeine').value = String(p.caffeine);
+        document.getElementById('ctrl-rho').value = String(p.rho);
+
+        document.querySelectorAll('#ctrl-ai-group .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.ai === p.ai);
+        });
+        document.querySelectorAll('#ctrl-screen-group .seg-btn').forEach(b => {
+          b.classList.remove('active', 'active-danger');
+          if (b.dataset.screen === p.screen) {
+            b.classList.add(p.screen === 'bed' ? 'active-danger' : 'active');
+          }
+        });
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.preset === name);
+        });
+
+        updateUI();
+      }
+
+      function clearActivePreset() {
+        state.activePreset = null;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      }
+
+      function bindControls() {
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+        });
+
+        document.getElementById('ctrl-sleep').addEventListener('input', e => {
+          state.sleep = parseFloat(e.target.value);
+          clearActivePreset();
+          updateUI();
+        });
+
+        document.getElementById('ctrl-ubi').addEventListener('input', e => {
+          state.ubi = parseFloat(e.target.value);
+          clearActivePreset();
+          updateUI();
+        });
+
+        document.getElementById('ctrl-caffeine').addEventListener('input', e => {
+          state.caffeine = parseFloat(e.target.value);
+          clearActivePreset();
+          updateUI();
+        });
+
+        document.getElementById('ctrl-rho').addEventListener('input', e => {
+          state.rho = parseFloat(e.target.value);
+          clearActivePreset();
+          updateUI();
+        });
+
+        document.querySelectorAll('#ctrl-ai-group .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.ai = btn.dataset.ai;
+            const scDefault = MODEL_CONFIG.scenarios[state.ai];
+            if (scDefault) {
+              state.ubi = scDefault.t_ubi;
+              document.getElementById('ctrl-ubi').value = String(scDefault.t_ubi);
+            }
+            document.querySelectorAll('#ctrl-ai-group .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            clearActivePreset();
+            updateUI();
+          });
+        });
+
+        document.querySelectorAll('.horizon-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.horizonMode = btn.dataset.horizon;
+            document.querySelectorAll('.horizon-btn').forEach(b => b.classList.toggle('active', b === btn));
+            updateUI();
+          });
+        });
+
+        document.querySelectorAll('#ctrl-screen-group .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.screen = btn.dataset.screen;
+            document.querySelectorAll('#ctrl-screen-group .seg-btn').forEach(b => b.classList.remove('active', 'active-danger'));
+            btn.classList.add(state.screen === 'bed' ? 'active-danger' : 'active');
+            clearActivePreset();
+            updateUI();
+          });
+        });
+
+        // References search & category pills
+        document.getElementById('ref-search').addEventListener('input', e => {
+          searchQuery = e.target.value;
+          renderReferences();
+        });
+
+        document.querySelectorAll('#ref-tags .tag-filter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            document.querySelectorAll('#ref-tags .tag-filter').forEach(b => b.classList.toggle('active', b === btn));
+            renderReferences();
+          });
+        });
+
+        // Lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCap = document.getElementById('lightbox-cap');
+        document.querySelectorAll('.page-thumb').forEach(btn => {
+          btn.addEventListener('click', () => {
+            lbImg.onerror = () => {
+              lbImg.onerror = null;
+              lbImg.src = btn.dataset.fallback;
+            };
+            lbImg.src = btn.dataset.src;
+            lbCap.textContent = btn.dataset.caption;
+            lb.classList.add('open');
+          });
+        });
+        document.getElementById('lightbox-close').addEventListener('click', () => lb.classList.remove('open'));
+        lb.addEventListener('click', e => {
+          if (e.target === lb) lb.classList.remove('open');
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') lb.classList.remove('open');
+        });
+
+        // 1-Click Copy buttons
+        function wireCopy(btnId, sourceId, labelDefault) {
+          const btn = document.getElementById(btnId);
+          btn.addEventListener('click', () => {
+            const text = document.getElementById(sourceId).textContent;
+            const done = () => {
+              btn.textContent = 'Copied ✓';
+              btn.classList.add('copied');
+              setTimeout(() => {
+                btn.textContent = labelDefault;
+                btn.classList.remove('copied');
+              }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done).catch(() => {
+                fallbackCopy(text);
+                done();
+              });
+            } else {
+              fallbackCopy(text);
+              done();
+            }
+          });
+        }
+
+        function fallbackCopy(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+
+        wireCopy('copy-bibtex', 'bibtex-block', 'Copy BibTeX');
+        wireCopy('copy-cli', 'cli-block', 'Copy Commands');
+      }
+
+      // Expose read-only verification API for automated parity tests
+      window.__SLEEP_PORTAL_API__ = Object.freeze({
+        CONST,
+        BIO,
+        MODEL_CONFIG,
+        REFERENCES,
+        solveMacroPontryagin,
+        integrateArchetype,
+        runFullSimulation
+      });
+
+      // Initialize portal
+      bindControls();
+      applyPreset('kzg');
+      renderReferences();
+    })();
+  </script>
+</body>
+</html>

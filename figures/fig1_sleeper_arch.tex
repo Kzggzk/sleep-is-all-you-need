@@ -1,7 +1,7 @@
 % figures/fig1_sleeper_arch.tex
-% Figure 1: The SleepFormer — biological model architecture
+% Figure 2: The SleepFormer — biological model architecture
 % Exact structural & color-palette visual twin of Vaswani et al. (2017) Fig. 1
-% Synchronized with PAPER_BLUEPRINT_AND_CITATIONS.md Equations (1)-(4)
+% Synchronized with main.tex §3 (Equations 4–7)
 % Designed natively within NeurIPS 2017 textwidth (5.5in = 13.97cm)
 
 \begin{tikzpicture}[
@@ -224,7 +224,7 @@
 \draw[wire] (enc_norm2.north) -- (\xE, 8.10) -- (0.00, 8.10) -- (0.00, 5.50) -- ({\xD}, 5.50);
 \draw[arr] ({\xD - 0.72}, 5.50) -- ({\xD - 0.72}, 5.87);
 \draw[arr] ({\xD}, 5.50) -- ({\xD}, 5.87);
-% Crisp bold-matrix K, V, Q micro-labels matching main.tex Eq. (1)-(2)
+% Crisp bold-matrix K, V, Q micro-labels matching main.tex Eqs. (4)-(5)
 \node[font=\sffamily\fontsize{5.9}{6.2}\selectfont\color{vMuted}] at ({\xD - 0.96}, 5.66) {$\bm{K}$};
 \node[font=\sffamily\fontsize{5.9}{6.2}\selectfont\color{vMuted}] at ({\xD - 0.22}, 5.66) {$\bm{V}$};
 \node[font=\sffamily\fontsize{5.9}{6.2}\selectfont\color{vMuted}] at ({\xD + 0.96}, 5.66) {$\bm{Q}$};

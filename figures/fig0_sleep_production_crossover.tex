@@ -1,0 +1,410 @@
+% figures/fig0_sleep_production_crossover.tex
+% Figure 0 (Hero Figure, Page 2): The Sleep-AI Production Crossover & Strategic Hibernation
+% 100% REAL deterministic numerical trajectories directly from sim/data/crossover_curves.json
+% Synchronized with main.tex §2–§3 (Equations 1–3 & Theorem 1) and sim/sleep_crossover_model.py
+% Pure vector TikZ/PGFPlots designed natively inside NeurIPS 2017 textwidth (<= 5.45in)
+
+\begin{tikzpicture}[
+  font=\sffamily,
+  >=Stealth,
+  line cap=round,
+  line join=round
+]
+
+% =============================================================================
+% PANEL (a): The Sleep-AI Production Crossover & Strategic Hibernation Phase Diagram
+% =============================================================================
+\begin{axis}[
+  name=panelA,
+  width=13.45cm,
+  height=5.35cm,
+  scale only axis=false,
+  axis on top=true,
+  xmin=2024, xmax=2036,
+  ymin=0, ymax=17.4,
+  xtick={2024,2026,2028,2030,2032,2034,2036},
+  xticklabels={2024,2026,2028,2030,2032,2034,2036},
+  ytick={0,3,6,9,12,15},
+  yticklabels={$0$,$3\times$,$6\times$,$9\times$,$12\times$,$15\times$},
+  xlabel={},
+  ylabel={{\sffamily\fontsize{6.8}{7.6}\selectfont Marginal Value ($\times L_{\text{AI}}(2026)$)}},
+  ylabel style={text=vInk, yshift=-3pt},
+  tick label style={font=\sffamily\fontsize{6.3}{6.9}\selectfont, text=vInk},
+  axis lines=box,
+  axis line style={draw=vInk!65, line width=0.55pt},
+  major tick length=2.4pt,
+  ymajorgrids=true,
+  grid style={draw=vInk!13, line width=0.35pt, densely dotted},
+  clip=false,
+  legend style={
+    at={(0.016,0.235)},
+    anchor=south west,
+    fill=white,
+    fill opacity=0.95,
+    text opacity=1,
+    draw=cRuleLight,
+    line width=0.45pt,
+    rounded corners=2pt,
+    inner sep=2.2pt,
+    row sep=0.6pt,
+    font=\sffamily\fontsize{5.6}{6.4}\selectfont,
+    text=vInk,
+    cells={anchor=west}
+  },
+  legend image post style={scale=0.60},
+  title={(a) 睡眠---AI 生产力临界交汇与战略冬眠相图 (Sleep--AI Production Crossover Phase Diagram, 2024--2036)},
+  title style={
+    at={(0.0, 1.035)},
+    anchor=south west,
+    font=\sffamily\bfseries\fontsize{7.5}{8.4}\selectfont,
+    text=vInk,
+    inner sep=0pt
+  }
+]
+
+  % Phase Shading: Regime I (Cool Slate-Blue) & Regime II (Warm Gold/Amber)
+  \fill[cSlateBg] (axis cs:2024,0) rectangle (axis cs:2030.0821,17.4);
+  \fill[cGoldBg]  (axis cs:2030.0821,0) rectangle (axis cs:2036,17.4);
+
+  % Subtle vertical dotted anchor at present year 2026
+  \draw[draw=cSlateAccent!42, line width=0.55pt, dotted] (axis cs:2026,0) -- (axis cs:2026,13.6);
+
+  % Vertical dashed drop-line at Critical Crossover t*
+  \draw[draw=cCrimson, line width=0.88pt, densely dashed]
+    (axis cs:2030.0821,0) -- (axis cs:2030.0821,17.4);
+
+  % Regime Phase Headers cleanly in dedicated top band (y = 14.3..17.2, well above L_AI max 13.61!)
+  \node[anchor=north west, align=left, inner sep=2.2pt] at (axis cs:2024.16,17.18) {%
+    {\fontsize{6.5}{7.3}\selectfont\bfseries\color{cSlateAccent}Regime I：战略冬眠期 (Strategic Hibernation, 2026--$t^*$)}\\[-0.5pt]%
+    {\fontsize{5.6}{6.4}\selectfont\color{vMuted}此刻睡觉边际效率最高，盲目熬夜内卷最低}%
+  };
+
+  \node[anchor=north east, align=right, inner sep=2.2pt] at (axis cs:2035.84,17.18) {%
+    {\fontsize{6.5}{7.3}\selectfont\bfseries\color{cGoldAccent}Regime II：机器杠杆苏醒期 ($t^*$--2036)}\\[-0.5pt]%
+    {\fontsize{5.6}{6.4}\selectfont\color{vMuted}Post-$t^*$ Activation \& UBI/UHI Era}%
+  };
+
+  % ---------------------------------------------------------------------------
+  % 3 REAL VECTOR CURVES FROM sim/data/crossover_curves.json (baseline)
+  % ---------------------------------------------------------------------------
+  % 1. Sleep Preservation Shadow Value R_sleep(t) — Deep Navy solid
+  \addplot[color=cNavy, line width=1.70pt, smooth] coordinates {
+        (2024.000,8.909) (2024.500,8.938) (2025.000,8.966) (2025.500,8.994) (2026.000,9.020)
+        (2026.500,9.051) (2027.000,9.079) (2027.500,9.103) (2028.000,9.121) (2028.500,9.130)
+        (2028.700,9.131) (2029.000,9.128) (2029.500,9.114) (2030.000,9.088) (2030.082,9.082)
+        (2030.500,9.050) (2031.000,9.002) (2031.500,8.947) (2032.000,8.885) (2032.500,8.819)
+        (2033.000,8.749) (2033.500,8.676) (2034.000,8.602) (2034.500,8.527) (2035.000,8.450)
+        (2035.500,8.373) (2036.000,8.295)
+  };
+  \addlegendentry{$R_{\text{sleep}}(t)$ 睡眠影子价值}
+
+  % 2. AI-Amplified Production Leverage L_AI(t) — Crisp Crimson solid
+  \addplot[color=cCrimson, line width=1.70pt, smooth] coordinates {
+        (2024.000,0.226) (2024.500,0.330) (2025.000,0.480) (2025.500,0.696) (2026.000,1.000)
+        (2026.500,1.429) (2027.000,2.013) (2027.500,2.782) (2028.000,3.754) (2028.500,4.915)
+        (2029.000,6.216) (2029.500,7.571) (2030.000,8.879) (2030.082,9.082) (2030.500,10.052)
+        (2031.000,11.035) (2031.500,11.812) (2032.000,12.398) (2032.500,12.821) (2033.000,13.118)
+        (2033.500,13.319) (2034.000,13.450) (2034.500,13.532) (2035.000,13.579) (2035.500,13.602)
+        (2036.000,13.609)
+  };
+  \addlegendentry{$L_{\text{AI}}(t)$ AI 生产杠杆}
+
+  % 3. Manual Sleep-Deprived Overwork ROI M_grind(t) — Muted Gray dashed
+  \addplot[color=cGrindGray, line width=1.35pt, densely dashed, smooth] coordinates {
+        (2024.000,0.259) (2024.500,0.235) (2025.000,0.213) (2025.500,0.194) (2026.000,0.176)
+        (2026.500,0.148) (2027.000,0.125) (2027.500,0.106) (2028.000,0.089) (2028.500,0.075)
+        (2029.000,0.064) (2029.500,0.054) (2030.000,0.046) (2030.500,0.038) (2031.000,0.033)
+        (2031.500,0.028) (2032.000,0.023) (2032.500,0.020) (2033.000,0.017) (2033.500,0.014)
+        (2034.000,0.012) (2034.500,0.010) (2035.000,0.009) (2035.500,0.007) (2036.000,0.006)
+  };
+  \addlegendentry{$M_{\text{grind}}(t)$ 5.5h 熬夜内卷 ROI}
+
+  % Peak dot on R_sleep(t) at 2028.70
+  \fill[cNavy, draw=white, line width=0.6pt] (axis cs:2028.70,9.1308) circle (2.1pt);
+  \node[anchor=south, font=\sffamily\fontsize{5.8}{6.4}\selectfont, text=cNavy,
+        fill=cSlateBg, fill opacity=0.92, text opacity=1, inner sep=1.2pt, rounded corners=1pt]
+    at (axis cs:2027.95,9.75) {Peak $R_{\text{sleep}}$ (2028.7, $9.13\times$)};
+
+  % Highlighted Critical Crossover Dot t* with white halo
+  \fill[cCrimson!20] (axis cs:2030.0821,9.0824) circle (5.8pt);
+  \fill[cCrimson, draw=white, line width=1.1pt] (axis cs:2030.0821,9.0824) circle (3.0pt);
+
+  % Clean white-halo Crossover Callout in open right-middle canvas (crosses ZERO curves!)
+  \node[
+    anchor=west,
+    align=left,
+    fill=white,
+    fill opacity=0.96,
+    text opacity=1,
+    draw=cCrimson!75,
+    line width=0.6pt,
+    rounded corners=2.2pt,
+    inner sep=2.6pt
+  ] (tstarBox) at (axis cs:2031.25,5.35) {%
+    {\fontsize{6.3}{7.1}\selectfont\bfseries\color{cCrimson}Crossover $t^* = 2030.08$ (临界交汇点)}\\[-0.5pt]%
+    {\fontsize{5.7}{6.4}\selectfont\color{vInk}$R_{\text{sleep}}(t^*) = L_{\text{AI}}(t^*) = 9.08\times$}\\[-0.5pt]%
+    {\fontsize{5.4}{6.1}\selectfont\color{vMuted}Optimal sleep: $10.3\,\text{h} \rightarrow 8.4\,\text{h}$}%
+  };
+  \draw[->, draw=cCrimson, line width=0.72pt]
+    (tstarBox.north west) -- (axis cs:2030.1621,8.8324);
+
+  % Clean direct callout on M_grind(t) near bottom right
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=cGrindGray,
+        fill=cGoldBg, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:2030.30,1.65) {$M_{\text{grind}}(t)$ 熬夜内卷 ($51.2\times$ below $R_{\text{sleep}}$ in 2026)};
+  \draw[->, draw=cGrindGray, line width=0.55pt]
+    (axis cs:2033.10,1.15) -- (axis cs:2033.10,0.22);
+
+  % Subtle X-Axis Milestone Markers (cleanly below year tick row)
+  \fill[cSlateAccent] (axis cs:2026,0) circle (1.6pt);
+  \node[anchor=north, font=\sffamily\fontsize{5.5}{6.1}\selectfont, text=cSlateAccent]
+    at (axis cs:2026,-2.05) {2026: 23$\times$5 / Agents};
+
+  \fill[cCrimson] (axis cs:2030.0821,0) circle (1.8pt);
+  \node[anchor=north, font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=cCrimson]
+    at (axis cs:2030.0821,-2.05) {$t^*$: 临界交汇};
+
+  \fill[cGoldAccent] (axis cs:2032.5,0) circle (1.6pt);
+  \draw[draw=cGoldAccent!75, line width=0.45pt] (axis cs:2032.5,0) -- (axis cs:2032.5,-1.92);
+  \node[anchor=north, font=\sffamily\fontsize{5.5}{6.1}\selectfont, text=cGoldAccent]
+    at (axis cs:2033.05,-2.05) {2032.5: UBI/UHI Ramp};
+
+\end{axis}
+
+% =============================================================================
+% PANEL (b): Cumulative Lifetime Leveraged Output & Healthspan Survival (2026-2068)
+% =============================================================================
+\begin{axis}[
+  name=panelB,
+  at={(panelA.below south west)},
+  anchor=above north west,
+  yshift=-0.92cm,
+  width=13.45cm,
+  height=5.12cm,
+  scale only axis=false,
+  axis on top=true,
+  xmin=2026, xmax=2074.5,
+  ymin=0, ymax=1195,
+  xtick={2026,2030,2036,2045,2055,2065},
+  xticklabels={2026,2030,2036,2045,2055,2065},
+  ytick={0,250,500,750,1000},
+  yticklabels={$0$,$250\text{k}$,$500\text{k}$,$750\text{k}$,$1000\text{k}$},
+  xlabel={{\sffamily\fontsize{6.8}{7.6}\selectfont Calendar Year $t$ (Endogenous Healthspan Horizon $T$)}},
+  xlabel style={text=vInk, yshift=2pt},
+  ylabel={{\sffamily\fontsize{6.8}{7.6}\selectfont Cumulative Output $J(t)$ ($\text{U}_{2026}$)}},
+  ylabel style={text=vInk, yshift=-3pt},
+  tick label style={font=\sffamily\fontsize{6.3}{6.9}\selectfont, text=vInk},
+  axis lines=box,
+  axis line style={draw=vInk!65, line width=0.55pt},
+  major tick length=2.4pt,
+  ymajorgrids=true,
+  grid style={draw=cRuleLight, line width=0.35pt, densely dotted},
+  clip=false,
+  legend columns=3,
+  legend style={
+    at={(0.5,1.015)},
+    anchor=south,
+    fill=white,
+    fill opacity=0.95,
+    text opacity=1,
+    draw=cRuleLight,
+    line width=0.4pt,
+    rounded corners=1.8pt,
+    inner sep=1.8pt,
+    column sep=6pt,
+    font=\sffamily\fontsize{5.6}{6.3}\selectfont,
+    text=vInk,
+    cells={anchor=west}
+  },
+  legend image post style={scale=0.58},
+  title={(b) 跨期累计杠杆产出与健康寿命生存曲线 (Cumulative Lifetime Leveraged Output \& Healthspan Survival)},
+  title style={
+    at={(0.0, 1.135)},
+    anchor=south west,
+    font=\sffamily\bfseries\fontsize{7.5}{8.4}\selectfont,
+    text=vInk,
+    inner sep=0pt
+  }
+]
+
+  % Subtle shaded Healthspan Survival Advantage Band (T_grind = 2061.07 -> T_hib = 2067.35)
+  \fill[cGoldBg!85] (axis cs:2061.07,0) rectangle (axis cs:2067.35,1195);
+
+  % Subtle vertical marker linking t* = 2030.08 from Panel (a)
+  \draw[draw=cCrimson!55, line width=0.65pt, densely dashed]
+    (axis cs:2030.0821,0) -- (axis cs:2030.0821,1195);
+  \node[anchor=north, font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=cCrimson,
+        fill=white, inner sep=1.2pt]
+    at (axis cs:2030.0821,1138) {$t^*$};
+
+  \draw[draw=cGrindGray!70, line width=0.55pt, dotted]
+    (axis cs:2061.07,0) -- (axis cs:2061.07,190.31);
+  \draw[draw=cNavy!60, line width=0.55pt, dotted]
+    (axis cs:2067.35,0) -- (axis cs:2067.35,1043.37);
+
+  % Faint post-horizon flatline extension for Grinder so 5.48x gap bracket aligns cleanly
+  \draw[draw=cGrindGray!50, line width=0.7pt, dotted]
+    (axis cs:2061.07,190.31) -- (axis cs:2070.5,190.31);
+
+  % ---------------------------------------------------------------------------
+  % 3 REAL LIFETIME CURVES FROM sim/data/crossover_curves.json
+  % ---------------------------------------------------------------------------
+  % 1. Strategic Hibernator (9.5h -> 8.0h at t*) — Deep Navy thick solid
+  \addplot[color=cNavy, line width=1.75pt, smooth] coordinates {
+        (2026.00,0.00) (2027.00,2.31) (2028.00,6.78) (2029.00,14.68) (2030.00,26.92)
+        (2031.00,47.75) (2032.00,73.19) (2033.00,101.42) (2034.00,131.32) (2035.00,162.06)
+        (2036.00,193.09) (2037.00,224.09) (2038.00,254.90) (2039.00,285.45) (2040.00,315.70)
+        (2041.00,345.65) (2042.00,375.30) (2043.00,404.65) (2044.00,433.71) (2045.00,462.49)
+        (2046.00,490.99) (2047.00,519.22) (2048.00,547.18) (2049.00,574.89) (2050.00,602.34)
+        (2051.00,629.55) (2052.00,656.51) (2053.00,683.24) (2054.00,709.74) (2055.00,736.01)
+        (2056.00,762.06) (2057.00,787.90) (2058.00,813.52) (2059.00,838.93) (2060.00,864.13)
+        (2061.00,889.14) (2062.00,913.94) (2063.00,938.55) (2064.00,962.97) (2065.00,987.20)
+        (2066.00,1011.24) (2067.00,1035.11) (2067.35,1043.37)
+  };
+  \addlegendentry{Strategic Hibernator (9.5h $\rightarrow$ 8.0h)}
+
+  % 2. SleepFormer-base (7.8h steady) — Scholarly Teal solid
+  \addplot[color=cTeal, line width=1.15pt, smooth] coordinates {
+        (2026.00,0.00) (2027.00,3.03) (2028.00,8.87) (2029.00,19.10) (2030.00,34.85)
+        (2031.00,55.95) (2032.00,81.18) (2033.00,109.17) (2034.00,138.78) (2035.00,169.20)
+        (2036.00,199.87) (2037.00,230.50) (2038.00,260.91) (2039.00,291.03) (2040.00,320.83)
+        (2041.00,350.31) (2042.00,379.47) (2043.00,408.30) (2044.00,436.83) (2045.00,465.05)
+        (2046.00,492.97) (2047.00,520.60) (2048.00,547.95) (2049.00,575.02) (2050.00,601.82)
+        (2051.00,628.36) (2052.00,654.64) (2053.00,680.67) (2054.00,706.46) (2055.00,732.00)
+        (2056.00,757.31) (2057.00,782.38) (2058.00,807.23) (2059.00,831.85) (2060.00,856.26)
+        (2061.00,880.45) (2062.00,904.44) (2063.00,928.21) (2064.00,951.79) (2065.00,975.16)
+        (2066.00,998.34) (2066.67,1013.74)
+  };
+  \addlegendentry{SleepFormer-base (7.8h)}
+
+  % 3. Burnout Grinder (5.5h + 400mg Caf + 3AM Phone) — Muted Gray dashed
+  \addplot[color=cGrindGray, line width=1.45pt, densely dashed, smooth] coordinates {
+        (2026.00,0.00) (2027.00,2.37) (2028.00,6.34) (2029.00,12.40) (2030.00,20.58)
+        (2031.00,30.31) (2032.00,40.85) (2033.00,51.64) (2034.00,62.30) (2035.00,72.53)
+        (2036.00,82.13) (2037.00,91.02) (2038.00,99.20) (2039.00,106.71) (2040.00,113.60)
+        (2041.00,119.96) (2042.00,125.83) (2043.00,131.27) (2044.00,136.33) (2045.00,141.05)
+        (2046.00,145.47) (2047.00,149.62) (2048.00,153.53) (2049.00,157.22) (2050.00,160.71)
+        (2051.00,164.03) (2052.00,167.18) (2053.00,170.19) (2054.00,173.06) (2055.00,175.80)
+        (2056.00,178.44) (2057.00,180.96) (2058.00,183.39) (2059.00,185.72) (2060.00,187.98)
+        (2061.00,190.15) (2061.07,190.31)
+  };
+  \addlegendentry{Burnout Grinder (5.5h + Caf/3AM)}
+
+  % Terminal Horizon Markers
+  \fill[cNavy, draw=white, line width=0.8pt] (axis cs:2067.35,1043.37) circle (2.6pt);
+  \fill[cTeal, draw=white, line width=0.7pt] (axis cs:2066.67,1013.74) circle (2.1pt);
+  \node[font=\sffamily\bfseries\fontsize{8.2}{8.2}\selectfont, text=cCrimson]
+    at (axis cs:2061.07,190.31) {$\times$};
+
+  % Clean Direct Endpoint Callouts — ZERO arrow/curve crossings!
+  \node[anchor=east, align=right, font=\sffamily\bfseries\fontsize{5.9}{6.6}\selectfont, text=cNavy,
+        fill=white, fill opacity=0.94, text opacity=1, inner sep=1.4pt, rounded corners=1.2pt]
+    at (axis cs:2066.2,1135) {Hibernator: $1{,}043\text{k}$ ($\Delta T\!=\!+1.35\,\text{yr}$)};
+  \draw[->, draw=cNavy!80, line width=0.52pt] (axis cs:2066.3,1108) -- (axis cs:2067.25,1058);
+
+  % Base 7.8h callout cleanly tucked in open pocket BELOW teal dot & ABOVE 5.48x box (zero crossings!)
+  \node[anchor=east, align=right, font=\sffamily\fontsize{5.6}{6.2}\selectfont, text=cTeal,
+        fill=white, fill opacity=0.95, text opacity=1, inner sep=1.4pt, rounded corners=1.2pt] (baseLbl)
+    at (axis cs:2070.0,800) {Base 7.8h: $1{,}014\text{k}$\\[-0.5pt]($\Delta T\!=\!+0.67\,\text{yr}$)};
+  \draw[->, draw=cTeal!90, line width=0.55pt] (axis cs:2066.67,868) -- (axis cs:2066.67,998);
+
+  % Burnout Grinder callout cleanly in wide-open white space ABOVE the Grinder curve!
+  \node[anchor=south east, align=right, font=\sffamily\fontsize{5.7}{6.4}\selectfont, text=cGrindGray,
+        fill=white, fill opacity=0.94, text opacity=1, inner sep=1.6pt, rounded corners=1.5pt]
+    at (axis cs:2059.8,248) {%
+      {\bfseries Burnout Grinder (5.5h): $190\text{k}$}\\[-0.5pt]%
+      {Early exhaustion $T\!=\!2061.1$ ($\Delta T\!=\!-4.93\,\text{yr}$)}%
+    };
+  \draw[->, draw=cGrindGray, line width=0.55pt]
+    (axis cs:2059.8,255) -- (axis cs:2060.90,200);
+
+  % Vertical 5.48x Lifetime Output Gap Callout — totally clear right channel!
+  \draw[<->, draw=cCrimson, line width=0.90pt]
+    (axis cs:2071.2,208.31) -- (axis cs:2071.2,1025.37);
+  \draw[draw=cNavy!45, line width=0.55pt, dotted]
+    (axis cs:2067.35,1043.37) -- (axis cs:2071.2,1043.37);
+  \node[anchor=east, align=right, fill=white, fill opacity=0.96, text opacity=1,
+        draw=cCrimson!65, line width=0.55pt, rounded corners=2pt, inner sep=2.5pt]
+    at (axis cs:2070.4,515) {%
+      {\fontsize{6.7}{7.3}\selectfont\bfseries\color{cCrimson}5.48$\times$ Lifetime Gap}\\[-0.5pt]%
+      {\fontsize{5.5}{6.2}\selectfont\color{vInk}(already 2.35$\times$ by 2036)}\\[-0.5pt]%
+      {\fontsize{5.5}{6.2}\selectfont\color{cGoldAccent}\bfseries +6.27\,yr Healthspan}%
+    };
+
+  % Bottom Healthspan Survival Bracket between 2061.07 and 2067.35
+  \draw[<->, draw=cGoldAccent, line width=0.80pt]
+    (axis cs:2061.07,65) -- (axis cs:2067.35,65);
+  \node[anchor=south, font=\sffamily\bfseries\fontsize{5.5}{6.1}\selectfont, text=cGoldAccent,
+        fill=cGoldBg, inner sep=1pt]
+    at (axis cs:2064.21,82) {$+6.27\,\text{yr}$};
+
+\end{axis}
+
+% =============================================================================
+% INSET ZOOM INSIDE PANEL (b): Early 2026-2028.5 "Hustle Illusion" Reversal
+% Placed cleanly inside Panel (b) strictly right of t* = 2030.08!
+% =============================================================================
+\begin{axis}[
+  at={($(panelB.north west)+(1.58cm,-0.52cm)$)},
+  anchor=north west,
+  width=4.40cm,
+  height=2.25cm,
+  scale only axis=false,
+  axis background/.style={fill=white, fill opacity=0.98},
+  xmin=2026, xmax=2028.5,
+  ymin=0, ymax=15.0,
+  xtick={2026,2027,2028},
+  xticklabels={2026,2027,2028},
+  ytick={0,5,10},
+  yticklabels={$0$,$5\text{k}$,$10\text{k}$},
+  tick label style={font=\sffamily\fontsize{5.4}{6.0}\selectfont, text=vInk},
+  axis lines=box,
+  axis line style={draw=vInk!65, line width=0.5pt},
+  major tick length=1.8pt,
+  ymajorgrids=true,
+  grid style={draw=cRuleLight, line width=0.3pt, densely dotted},
+  title={Zoom: 2026--2028.5 初期熬夜幻觉},
+  title style={
+    at={(0.5, 0.98)},
+    anchor=south,
+    font=\sffamily\bfseries\fontsize{5.7}{6.4}\selectfont,
+    text=vInk,
+    inner sep=1.2pt
+  }
+]
+  \addplot[color=cTeal, line width=0.95pt, smooth] coordinates {
+        (2026.00,0.00) (2026.25,0.57) (2026.50,1.25) (2026.75,2.07) (2027.00,3.03)
+        (2027.25,4.16) (2027.50,5.50) (2027.75,7.06) (2028.00,8.87) (2028.25,10.95)
+        (2028.50,13.34)
+  };
+  \addplot[color=cNavy, line width=1.40pt, smooth] coordinates {
+        (2026.00,0.00) (2026.25,0.43) (2026.50,0.95) (2026.75,1.57) (2027.00,2.31)
+        (2027.25,3.18) (2027.50,4.20) (2027.75,5.39) (2028.00,6.78) (2028.25,8.39)
+        (2028.50,10.23)
+  };
+  \addplot[color=cGrindGray, line width=1.25pt, densely dashed, smooth] coordinates {
+        (2026.00,0.00) (2026.25,0.48) (2026.50,1.03) (2026.75,1.65) (2027.00,2.37)
+        (2027.25,3.19) (2027.50,4.12) (2027.75,5.17) (2028.00,6.34) (2028.25,7.65)
+        (2028.50,9.09)
+  };
+
+  % Highlight exact reversal dot at 2027.31 where Hibernator overtakes Grinder
+  \fill[cCrimson, draw=white, line width=0.6pt] (axis cs:2027.31,3.42) circle (2.0pt);
+  \node[anchor=west, align=left, font=\sffamily\fontsize{5.3}{6.0}\selectfont, text=cCrimson,
+        fill=white, fill opacity=0.94, text opacity=1, inner sep=1.2pt]
+    at (axis cs:2026.08,10.8) {5.5h Grinder leads\\[-0.5pt]until 2027.31};
+  \draw[->, draw=cCrimson, line width=0.55pt]
+    (axis cs:2026.95,8.6) -- (axis cs:2027.27,3.92);
+\end{axis}
+
+% =============================================================================
+% PROVENANCE FOOTER
+% =============================================================================
+\node[
+  anchor=north west,
+  font=\sffamily\fontsize{5.8}{6.6}\selectfont,
+  text=vMuted
+] at ($(panelB.below south west)+(0,-0.08cm)$)
+  {Computed deterministically via \texttt{sim/sleep\_crossover\_model.py} (baseline calibration: $g_{\text{AI}}=0.78$, $M_{\text{AI}}=14\times$, $t^*=2030.08$).};
+
+\end{tikzpicture}

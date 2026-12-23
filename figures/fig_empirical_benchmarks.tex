@@ -1,10 +1,10 @@
 % figures/fig_empirical_benchmarks.tex
-% Main-Text Empirical Synthesis Chart (Figure 3, 2x2 pure vector TikZ)
-% Plots ONLY 100% primary-verified peer-reviewed numbers:
-%   (a) Insight Rate (Wagner et al. 2004, Nature [37]) & Memory d' (Yoo et al. 2007b [42])
-%   (b) Glymphatic Interstitial alpha & Abeta Clearance (Xie et al. 2013 [40], live mice; human CSF [16])
-%   (c) Amygdala Reactivity (Yoo et al. 2007a [41]) & Risk alpha (Venkatraman et al. 2011 [36])
-%   (d) Meta-Analytic |g| (Lim & Dinges 2010 [25]; Newbury et al. 2021 [27]) & Disruptors (Chang 2015 [10]; Drake 2013 [15])
+% Main-Text Empirical Synthesis Chart (Figure 4, 2x2 pure vector TikZ)
+% Plots ONLY 100% primary-verified peer-reviewed numbers (v2.0 [1]-[66] index):
+%   (a) Insight Rate (Wagner et al. 2004, Nature [61]) & Memory d' (Yoo et al. 2007b [66])
+%   (b) Glymphatic Interstitial alpha_ISF & Abeta Clearance (Xie et al. 2013 [64], live mice; human CSF [24])
+%   (c) Amygdala Reactivity (Yoo et al. 2007a [65]) & Risk alpha_risk (Venkatraman et al. 2011 [59])
+%   (d) Meta-Analytic |g| (Lim & Dinges 2010 [40]; Newbury et al. 2021 [45]) & Disruptors (Chang 2015 [16]; Drake 2013 [22])
 
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -95,12 +95,12 @@
   \fill[vYellow, draw=vYellowBorder, line width=0.6pt, rounded corners=1.2pt]
     (-2.32, -1.25) rectangle (-1.52, -0.286);
   \node[vallbl, fill=white, inner sep=1pt] at (-1.92, -0.07) {14.1\%};
-  \node[barlbl] at (-1.92, -1.56) {清醒态\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Awake $\alpha$}};
+  \node[barlbl] at (-1.92, -1.56) {清醒态\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Awake $\alpha_{\text{ISF}}$}};
 
   \fill[vBlue, draw=vBlueBorder, line width=0.6pt, rounded corners=1.2pt]
     (-1.22, -1.25) rectangle (-0.42, 0.349);
   \node[vallbl] at (-0.82, 0.53) {23.4\%};
-  \node[barlbl] at (-0.82, -1.56) {睡眠态\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Sleep $\alpha$}};
+  \node[barlbl] at (-0.82, -1.56) {睡眠态\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Sleep $\alpha_{\text{ISF}}$}};
 
   \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=vHeadBlue]
     at (-1.35, 1.04) {$>+60\%$ ($p<0.01$)};
@@ -167,15 +167,15 @@
   \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45, -0.25) {1.00};
   \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45,  0.75) {1.20};
 
-  % alpha=0.95 -> y = -0.50 (opaque white halo keeps dashed 1.00 line from striking through label!)
+  % alpha_risk=0.95 -> y = -0.50 (opaque white halo keeps dashed 1.00 line from striking through label!)
   \fill[vBlue, draw=vBlueBorder, line width=0.6pt, rounded corners=1.2pt]
     (0.76, -1.25) rectangle (1.50, -0.50);
-  \node[vallbl, fill=white, inner sep=1.2pt, rounded corners=1pt] at (1.13, -0.30) {$\alpha=0.95$};
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.5}\selectfont, text=vInk, fill=white, inner sep=1.1pt, rounded corners=1pt] at (1.19, -0.30) {$\alpha_{\text{risk}}=0.95$};
   \node[barlbl] at (1.13, -1.56) {防守止损\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}$L_{\min}$}};
 
   \fill[vPeach, draw=vPeachBorder, line width=0.6pt, rounded corners=1.2pt]
     (1.86, -1.25) rectangle (2.60, 0.25);
-  \node[vallbl] at (2.23, 0.44) {$\alpha=1.10$};
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.5}\selectfont, text=vInk] at (2.23, 0.44) {$\alpha_{\text{risk}}=1.10$};
   \node[barlbl] at (2.23, -1.56) {激进追高\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}$G_{\max}$}};
 
   \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=vHeadOrange]

@@ -1,18 +1,21 @@
 % nips_2017_sleep.sty
-% Pixel-faithful NeurIPS 2017 bilingual (Chinese + English) XeLaTeX style file
+% Pixel-faithful NeurIPS 2017 bilingual (Chinese + English) XeLaTeX style file (v2.0)
 % Derived directly from official nips_2017.sty (March 2017) for:
 %   "Sleep Is All You Need" (Tribute to Vaswani et al., 2017, arXiv:1706.03762)
+%   Solo Author: KZG (口罩哥)
 %
-% Preserves exact NeurIPS 2017 geometry, title bars, section hierarchy,
-% author grid, abstract indentation, float spacing, and page-1 conference notice,
+% Preserves exact NeurIPS 2017 geometry, 4pt/1pt title bars, section hierarchy,
+% abstract indentation, float spacing, and page-1 conference notice,
 % while adding:
 %   - XeLaTeX + fontspec + xeCJK Times/Noto Serif CJK SC typography
+%   - Prestigious solo-author centered header layout (with multi-author fallback)
 %   - Vaswani-2017 arXiv page-1 top permission attribution banner
-%   - Vaswani-2017 arXiv page-1 left-margin vertical stamp (page 1 ONLY)
-%   - Shared Vaswani-2017 pastel vector color palette for TikZ/PGF diagrams
+%   - Vaswani-2017 arXiv page-1 left-margin vertical stamp ([q-bio.NC / econ.GN])
+%   - Shared Vaswani-2017 pastel + v2.0 Nobel-grade Crossover PGFPlots/TikZ palette
+%   - Bilingual-safe theorem/proposition/corollary/remark environments
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{nips_2017_sleep}[2026/12/23 NAPS 2026 / NeurIPS 2017 bilingual XeLaTeX style]
+\ProvidesPackage{nips_2017_sleep}[2026/12/23 NAPS 2026 / NeurIPS 2017 bilingual XeLaTeX style v2.0]
 
 % -----------------------------------------------------------------------------
 % Package options
@@ -29,6 +32,8 @@
 \newif\if@permissionbanner\@permissionbannertrue
 \DeclareOption{nobanner}{\@permissionbannerfalse}
 
+\newif\if@soloauthor\@soloauthortrue
+
 \ProcessOptions\relax
 
 % -----------------------------------------------------------------------------
@@ -40,10 +45,11 @@
 \fi
 \RequirePackage{etoolbox}
 
-% Math & typography packages (loaded before fontspec[no-math] where appropriate)
+% Math, theorems & typography packages (loaded before fontspec[no-math])
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{amsfonts}
+\RequirePackage{amsthm}
 \RequirePackage{bm}
 \RequirePackage{booktabs}
 \RequirePackage{multirow}
@@ -53,9 +59,10 @@
 \RequirePackage[table,dvipsnames,svgnames]{xcolor}
 \RequirePackage{eso-pic}
 \RequirePackage{calc}
-\RequirePackage{url}
+\RequirePackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do.}
 
-% TikZ for publication-grade vector diagrams
+% TikZ & PGFPlots for publication-grade vector diagrams and real data plots
 \RequirePackage{tikz}
 \usetikzlibrary{
   arrows.meta,
@@ -65,9 +72,32 @@
   shapes.misc,
   fit,
   backgrounds,
+  intersections,
   decorations.pathreplacing,
   decorations.pathmorphing
 }
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+% Bilingual-safe academic theorem styles (upright body prevents fake-slanted CJK)
+\newtheoremstyle{nipsbilingual}%
+  {6pt plus 2pt minus 2pt}% space above
+  {6pt plus 2pt minus 2pt}% space below
+  {\normalfont}% upright body for clean Chinese + English readability
+  {}% indent
+  {\bfseries}% theorem head font
+  {.}% punctuation after head
+  {0.6em}% space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\bfseries(#3)}}% head spec
+
+\theoremstyle{nipsbilingual}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
 
 % -----------------------------------------------------------------------------
 % Bilingual XeLaTeX Typography: Times (English) + Noto Serif CJK SC (Chinese)
@@ -211,6 +241,17 @@
 \definecolor{nipsCite}{HTML}{1B3B6F}
 \definecolor{nipsUrl}{HTML}{1B3B6F}
 
+% v2.0 Nobel-Grade Sleep-AI Crossover Hero Figure Palette
+\definecolor{cNavy}{HTML}{163A5F}        % Sleep Preservation Shadow Value R_sleep(t) & Hibernator
+\definecolor{cTeal}{HTML}{0E6B74}        % SleepFormer-base (7.8h) trajectory
+\definecolor{cCrimson}{HTML}{B8292F}     % AI-Amplified Production Leverage L_AI(t) & t* marker
+\definecolor{cGrindGray}{HTML}{6E7781}   % Manual Overwork ROI M_grind(t) & 5.5h Grinder
+\definecolor{cSlateBg}{HTML}{EEF3F8}     % Regime I: Strategic Hibernation soft cool shading
+\definecolor{cGoldBg}{HTML}{FDF6E7}      % Regime II: Post-Crossover Activation warm gold shading
+\definecolor{cSlateAccent}{HTML}{274C77} % Regime I crisp header/annotation tone
+\definecolor{cGoldAccent}{HTML}{9A6700}  % Regime II crisp header/annotation tone
+\definecolor{cRuleLight}{HTML}{D8DCE3}   % Ultra-clean archival gridlines & hairlines
+
 % -----------------------------------------------------------------------------
 % Conference notice strings (NAPS 2026 — NeurIPS 2017 mirror)
 % -----------------------------------------------------------------------------
@@ -268,7 +309,7 @@
 \newcommand{\permissiontext}[1]{\renewcommand{\@permissiontext}{#1}}
 
 \newcommand{\@arxivstamptext}{%
-  arXiv:2612.08888v9\hspace{0.55em}[q-bio.NC]\hspace{0.55em}23 Dec 2026%
+  arXiv:2612.08888v20\hspace{0.55em}[q-bio.NC / econ.GN]\hspace{0.55em}23 Dec 2026%
 }
 \newcommand{\arxivstamptext}[1]{\renewcommand{\@arxivstamptext}{#1}}
 
@@ -452,7 +493,7 @@
         \put(\LenToUnit{0.44in},\LenToUnit{5.50in}){%
           \makebox(0,0){%
             \rotatebox{90}{%
-              {\sffamily\fontsize{18.5}{20}\selectfont\color{arxivGray}\@arxivstamptext}%
+              {\sffamily\fontsize{17.5}{19}\selectfont\color{arxivGray}\@arxivstamptext}%
             }%
           }%
         }%
@@ -471,6 +512,38 @@
       }%
     }%
   \fi
+}
+
+% -----------------------------------------------------------------------------
+% Solo-Author Prestige Helpers (v2.0 — KZG (口罩哥))
+% -----------------------------------------------------------------------------
+\newcommand{\nips@solosep}{\hspace{0.55em}{\color{vMuted!75}\textperiodcentered}\hspace{0.55em}}
+\newcommand{\authoraffil}[1]{{\normalfont\fontsize{10.2}{13}\selectfont\color{vInk}#1}}
+\newcommand{\authorlinks}[3]{%
+  {\normalfont\fontsize{9}{11.5}\selectfont%
+    {\color{vInk!88}\texttt{#1}}\nips@solosep\href{#2}{\texttt{#3}}}%
+}
+\newcommand{\soloauthor}[5][]{%
+  \author{%
+    #2\if\relax\detokenize{#1}\relax\else\thanks{#1}\fi\\[4pt]%
+    \authoraffil{#3}\\[2.5pt]%
+    \authorlinks{#4}{https://#5}{#5}%
+  }%
+}
+
+% Canonical v2.0 solo-author default (can be overridden via \soloauthor or \author)
+\soloauthor{KZG (口罩哥)}{KZG Sleep Research}{@KZG6886}{github.com/Kzggzk/sleep-is-all-you-need}
+
+% Safe non-expanding solo-vs-multi author detector (preserves \thanks & UTF-8)
+\newcommand{\nips@detect@solo}{%
+  \@soloauthortrue
+  \edef\nips@auth@str{\detokenize\expandafter{\@author}}%
+  \edef\nips@and@a{\detokenize{\And}}%
+  \edef\nips@and@b{\detokenize{\AND}}%
+  \begingroup\edef\x{\endgroup\noexpand\in@{\nips@and@a}{\nips@auth@str}}\x
+  \ifin@\@soloauthorfalse\fi
+  \begingroup\edef\x{\endgroup\noexpand\in@{\nips@and@b}{\nips@auth@str}}\x
+  \ifin@\@soloauthorfalse\fi
 }
 
 % -----------------------------------------------------------------------------
@@ -494,6 +567,7 @@
     \@thanks
     \@notice
   \endgroup
+  \setcounter{footnote}{0}
   \let\maketitle\relax
   \let\thanks\relax
 }
@@ -522,15 +596,25 @@
     {\LARGE\bfseries \@title\par}
     \@bottomtitlebar
     \if@nipsfinal
-      \def\And{%
-        \end{tabular}\hfil\linebreak[0]\hfil%
-        \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
-      }%
-      \def\AND{%
-        \end{tabular}\hfil\linebreak[4]\hfil%
-        \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
-      }%
-      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\@author\end{tabular}%
+      \nips@detect@solo
+      \if@soloauthor
+        \vskip 0.13in
+        \begin{tabular}[t]{c}%
+          \fontsize{11.8}{14.5}\selectfont\bfseries\@author%
+        \end{tabular}%
+        \vskip 0.24in \@minus 0.06in
+      \else
+        \def\And{%
+          \end{tabular}\hfil\linebreak[0]\hfil%
+          \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+        }%
+        \def\AND{%
+          \end{tabular}\hfil\linebreak[4]\hfil%
+          \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+        }%
+        \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\@author\end{tabular}%
+        \vskip 0.3in \@minus 0.1in
+      \fi
     \else
       \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}
         Anonymous Author(s) \\
@@ -538,8 +622,8 @@
         Address \\
         \texttt{email} \\
       \end{tabular}%
+      \vskip 0.3in \@minus 0.1in
     \fi
-    \vskip 0.3in \@minus 0.1in
   }
 }
 

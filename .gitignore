@@ -13,11 +13,16 @@
 *.nav
 *.snm
 *.vrb
-*.pass*.out
+*.pass*
 *.bibtex.out
 
 # Intermediate build PDF (canonical release is Sleep_Is_All_You_Need.pdf)
 main.pdf
+
+# Python / Pytest cache
+__pycache__/
+.pytest_cache/
+*.pyc
 
 # OS / Editor junk
 .DS_Store

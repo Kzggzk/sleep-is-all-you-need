@@ -1,0 +1,447 @@
+{
+  "schema_version": "2.0.0",
+  "source_model": "sim/sleep_crossover_model.py",
+  "scenarios": {
+    "conservative": {
+      "scenario": {
+        "name": "conservative",
+        "label": "Conservative (Acemoglu)",
+        "P_0": 1.0,
+        "M_AI": 8.5,
+        "g_AI": 0.32,
+        "g_sec": 0.032,
+        "Y_max": 2500.0,
+        "kappa_ubi": 0.5,
+        "t_ubi": 2036.0,
+        "rho": 0.052
+      },
+      "crossover": {
+        "t_star": 2031.6905,
+        "num_crossings": 1,
+        "r_sleep_peak_year": 2029.2,
+        "r_sleep_peak_norm": 3.5782,
+        "s_star_2026": 10.15,
+        "s_star_2036": 8.325,
+        "l_ai_2026": 337.3097,
+        "r_to_l_2026": 3.5426,
+        "m_to_l_2026": 0.1761,
+        "r_to_m_2026": 20.116,
+        "m_grind_net_2026": -1985.15,
+        "m_grind_net_to_l26": -5.8853,
+        "lambda_b": 8771.02,
+        "lambda_h_2026": 298363.38,
+        "t_horizon_optimal": 2067.7,
+        "bau_ref_2026": 2042.11,
+        "is_l_ai_monotonic": true,
+        "is_ratio_monotonic": true
+      },
+      "reversals": {
+        "hibernator_overtakes_grinder_year": 2027.42,
+        "hibernator_overtakes_base_year": 2051.29,
+        "hibernator_vs_grinder_2036_multiple": 2.3675,
+        "hibernator_vs_grinder_lifetime_multiple": 6.1036,
+        "hibernator_delta_t_vs_grinder": 6.37
+      },
+      "archetypes": {
+        "burnout_grinder": {
+          "label": "Burnout Grinder (5.5h)",
+          "j_2027": 1865.71,
+          "j_2030": 8701.56,
+          "j_2036": 26123.41,
+          "j_lifetime": 69267.46,
+          "multiple_vs_grinder_2036": 1.0,
+          "multiple_vs_grinder_lifetime": 1.0,
+          "h_2036": 0.2478,
+          "t_horizon": 2061.07,
+          "delta_t_vs_baseline": -4.93,
+          "s_eff_pre": 3.994,
+          "s_acute_pre": 4.572
+        },
+        "legacy_hustler": {
+          "label": "Legacy Hustler (6.5h)",
+          "j_2027": 2089.05,
+          "j_2030": 10330.56,
+          "j_2036": 34102.84,
+          "j_lifetime": 96689.53,
+          "multiple_vs_grinder_2036": 1.3055,
+          "multiple_vs_grinder_lifetime": 1.3959,
+          "h_2036": 0.3508,
+          "t_horizon": 2062.17,
+          "delta_t_vs_baseline": -3.83,
+          "s_eff_pre": 5.411,
+          "s_acute_pre": 5.78
+        },
+        "sleepformer_base": {
+          "label": "SleepFormer-base (7.8h)",
+          "j_2027": 2377.49,
+          "j_2030": 14161.52,
+          "j_2036": 66751.41,
+          "j_lifetime": 410636.72,
+          "multiple_vs_grinder_2036": 2.5552,
+          "multiple_vs_grinder_lifetime": 5.9283,
+          "h_2036": 1.0038,
+          "t_horizon": 2066.67,
+          "delta_t_vs_baseline": 0.67,
+          "s_eff_pre": 7.8,
+          "s_acute_pre": 7.8
+        },
+        "strategic_hibernator": {
+          "label": "Strategic Hibernator (9.5h -> 8.0h at t*)",
+          "j_2027": 1802.57,
+          "j_2030": 10865.59,
+          "j_2036": 61846.36,
+          "j_lifetime": 422783.79,
+          "multiple_vs_grinder_2036": 2.3675,
+          "multiple_vs_grinder_lifetime": 6.1036,
+          "h_2036": 1.0425,
+          "t_horizon": 2067.44,
+          "delta_t_vs_baseline": 1.44,
+          "s_eff_pre": 9.5,
+          "s_acute_pre": 9.5
+        },
+        "pontryagin_exact": {
+          "label": "Pontryagin Exact s*(t) (10.15h -> 8.33h)",
+          "j_2027": 1549.22,
+          "j_2030": 10599.3,
+          "j_2036": 60292.83,
+          "j_lifetime": 425473.56,
+          "multiple_vs_grinder_2036": 2.308,
+          "multiple_vs_grinder_lifetime": 6.1425,
+          "h_2036": 1.0515,
+          "t_horizon": 2067.6,
+          "delta_t_vs_baseline": 1.6,
+          "s_eff_pre": 10.15,
+          "s_acute_pre": 10.15
+        }
+      }
+    },
+    "baseline": {
+      "scenario": {
+        "name": "baseline",
+        "label": "Baseline (Consensus)",
+        "P_0": 1.0,
+        "M_AI": 14.0,
+        "g_AI": 0.78,
+        "g_sec": 0.045,
+        "Y_max": 6500.0,
+        "kappa_ubi": 0.75,
+        "t_ubi": 2032.5,
+        "rho": 0.052
+      },
+      "crossover": {
+        "t_star": 2030.0821,
+        "num_crossings": 1,
+        "r_sleep_peak_year": 2028.7,
+        "r_sleep_peak_norm": 9.1308,
+        "s_star_2026": 10.325,
+        "s_star_2036": 8.35,
+        "l_ai_2026": 337.3097,
+        "r_to_l_2026": 9.0204,
+        "m_to_l_2026": 0.1761,
+        "r_to_m_2026": 51.2201,
+        "m_grind_net_2026": -4699.59,
+        "m_grind_net_to_l26": -13.9326,
+        "lambda_b": 24905.2,
+        "lambda_h_2026": 725392.09,
+        "t_horizon_optimal": 2067.7,
+        "bau_ref_2026": 2042.11,
+        "is_l_ai_monotonic": true,
+        "is_ratio_monotonic": true
+      },
+      "reversals": {
+        "hibernator_overtakes_grinder_year": 2027.31,
+        "hibernator_overtakes_base_year": 2049.21,
+        "hibernator_vs_grinder_2036_multiple": 2.3509,
+        "hibernator_vs_grinder_lifetime_multiple": 5.4826,
+        "hibernator_delta_t_vs_grinder": 6.27
+      },
+      "archetypes": {
+        "burnout_grinder": {
+          "label": "Burnout Grinder (5.5h)",
+          "j_2027": 2373.86,
+          "j_2030": 20575.03,
+          "j_2036": 82132.75,
+          "j_lifetime": 190307.71,
+          "multiple_vs_grinder_2036": 1.0,
+          "multiple_vs_grinder_lifetime": 1.0,
+          "h_2036": 0.2478,
+          "t_horizon": 2061.07,
+          "delta_t_vs_baseline": -4.93,
+          "s_eff_pre": 3.994,
+          "s_acute_pre": 4.572
+        },
+        "legacy_hustler": {
+          "label": "Legacy Hustler (6.5h)",
+          "j_2027": 2656.3,
+          "j_2030": 24639.89,
+          "j_2036": 105188.01,
+          "j_lifetime": 257448.15,
+          "multiple_vs_grinder_2036": 1.2807,
+          "multiple_vs_grinder_lifetime": 1.3528,
+          "h_2036": 0.3508,
+          "t_horizon": 2062.17,
+          "delta_t_vs_baseline": -3.83,
+          "s_eff_pre": 5.411,
+          "s_acute_pre": 5.78
+        },
+        "sleepformer_base": {
+          "label": "SleepFormer-base (7.8h)",
+          "j_2027": 3028.88,
+          "j_2030": 34852.07,
+          "j_2036": 199874.59,
+          "j_lifetime": 1013737.14,
+          "multiple_vs_grinder_2036": 2.4336,
+          "multiple_vs_grinder_lifetime": 5.3268,
+          "h_2036": 1.0038,
+          "t_horizon": 2066.67,
+          "delta_t_vs_baseline": 0.67,
+          "s_eff_pre": 7.8,
+          "s_acute_pre": 7.8
+        },
+        "strategic_hibernator": {
+          "label": "Strategic Hibernator (9.5h -> 8.0h at t*)",
+          "j_2027": 2307.47,
+          "j_2030": 26922.79,
+          "j_2036": 193087.88,
+          "j_lifetime": 1043374.0,
+          "multiple_vs_grinder_2036": 2.3509,
+          "multiple_vs_grinder_lifetime": 5.4826,
+          "h_2036": 1.0352,
+          "t_horizon": 2067.35,
+          "delta_t_vs_baseline": 1.35,
+          "s_eff_pre": 9.5,
+          "s_acute_pre": 9.5
+        },
+        "pontryagin_exact": {
+          "label": "Pontryagin Exact s*(t) (10.32h -> 8.35h)",
+          "j_2027": 1903.84,
+          "j_2030": 27328.4,
+          "j_2036": 186617.9,
+          "j_lifetime": 1052328.31,
+          "multiple_vs_grinder_2036": 2.2721,
+          "multiple_vs_grinder_lifetime": 5.5296,
+          "h_2036": 1.048,
+          "t_horizon": 2067.65,
+          "delta_t_vs_baseline": 1.65,
+          "s_eff_pre": 10.325,
+          "s_acute_pre": 10.325
+        }
+      }
+    },
+    "hyper": {
+      "scenario": {
+        "name": "hyper",
+        "label": "Hyper-Scaling (Singularity / UHI)",
+        "P_0": 1.0,
+        "M_AI": 20.0,
+        "g_AI": 1.2,
+        "g_sec": 0.05,
+        "Y_max": 16000.0,
+        "kappa_ubi": 0.95,
+        "t_ubi": 2030.5,
+        "rho": 0.052
+      },
+      "crossover": {
+        "t_star": 2029.3656,
+        "num_crossings": 1,
+        "r_sleep_peak_year": 2028.2,
+        "r_sleep_peak_norm": 15.2895,
+        "s_star_2026": 10.375,
+        "s_star_2036": 8.4,
+        "l_ai_2026": 337.3097,
+        "r_to_l_2026": 15.1248,
+        "m_to_l_2026": 0.1761,
+        "r_to_m_2026": 85.8827,
+        "m_grind_net_2026": -7623.58,
+        "m_grind_net_to_l26": -22.6011,
+        "lambda_b": 44505.77,
+        "lambda_h_2026": 1179661.31,
+        "t_horizon_optimal": 2067.7,
+        "bau_ref_2026": 2042.11,
+        "is_l_ai_monotonic": true,
+        "is_ratio_monotonic": true
+      },
+      "reversals": {
+        "hibernator_overtakes_grinder_year": 2027.23,
+        "hibernator_overtakes_base_year": 2049.28,
+        "hibernator_vs_grinder_2036_multiple": 2.0512,
+        "hibernator_vs_grinder_lifetime_multiple": 4.5272,
+        "hibernator_delta_t_vs_grinder": 6.23
+      },
+      "archetypes": {
+        "burnout_grinder": {
+          "label": "Burnout Grinder (5.5h)",
+          "j_2027": 3208.57,
+          "j_2030": 44374.24,
+          "j_2036": 175532.83,
+          "j_lifetime": 394317.23,
+          "multiple_vs_grinder_2036": 1.0,
+          "multiple_vs_grinder_lifetime": 1.0,
+          "h_2036": 0.2478,
+          "t_horizon": 2061.07,
+          "delta_t_vs_baseline": -4.93,
+          "s_eff_pre": 3.994,
+          "s_acute_pre": 4.572
+        },
+        "legacy_hustler": {
+          "label": "Legacy Hustler (6.5h)",
+          "j_2027": 3563.56,
+          "j_2030": 52427.3,
+          "j_2036": 214149.58,
+          "j_lifetime": 503688.3,
+          "multiple_vs_grinder_2036": 1.22,
+          "multiple_vs_grinder_lifetime": 1.2774,
+          "h_2036": 0.3508,
+          "t_horizon": 2062.17,
+          "delta_t_vs_baseline": -3.83,
+          "s_eff_pre": 5.411,
+          "s_acute_pre": 5.78
+        },
+        "sleepformer_base": {
+          "label": "SleepFormer-base (7.8h)",
+          "j_2027": 4040.4,
+          "j_2030": 73066.71,
+          "j_2036": 369166.67,
+          "j_lifetime": 1737295.84,
+          "multiple_vs_grinder_2036": 2.1031,
+          "multiple_vs_grinder_lifetime": 4.4058,
+          "h_2036": 1.0038,
+          "t_horizon": 2066.67,
+          "delta_t_vs_baseline": 0.67,
+          "s_eff_pre": 7.8,
+          "s_acute_pre": 7.8
+        },
+        "strategic_hibernator": {
+          "label": "Strategic Hibernator (9.5h -> 8.0h at t*)",
+          "j_2027": 3139.86,
+          "j_2030": 62230.08,
+          "j_2036": 360049.46,
+          "j_lifetime": 1785152.7,
+          "multiple_vs_grinder_2036": 2.0512,
+          "multiple_vs_grinder_lifetime": 4.5272,
+          "h_2036": 1.032,
+          "t_horizon": 2067.31,
+          "delta_t_vs_baseline": 1.31,
+          "s_eff_pre": 9.5,
+          "s_acute_pre": 9.5
+        },
+        "pontryagin_exact": {
+          "label": "Pontryagin Exact s*(t) (10.37h -> 8.40h)",
+          "j_2027": 2612.5,
+          "j_2030": 61400.66,
+          "j_2036": 347091.01,
+          "j_lifetime": 1803499.71,
+          "multiple_vs_grinder_2036": 1.9774,
+          "multiple_vs_grinder_lifetime": 4.5737,
+          "h_2036": 1.0473,
+          "t_horizon": 2067.69,
+          "delta_t_vs_baseline": 1.69,
+          "s_eff_pre": 10.375,
+          "s_acute_pre": 10.375
+        }
+      }
+    }
+  },
+  "crossover_ordering": {
+    "hyper": 2029.3656,
+    "baseline": 2030.0821,
+    "conservative": 2031.6905,
+    "strict_order_verified": true
+  },
+  "monotonicity_audit": {
+    "grid_range_h": [
+      4.0,
+      9.5
+    ],
+    "grid_points": 551,
+    "eta_cog_strictly_increasing": true,
+    "psi_strictly_increasing": true,
+    "delta_h_strictly_decreasing": true,
+    "gamma_t_strictly_increasing": true,
+    "h_ss_strictly_increasing": true
+  },
+  "biological_and_finance_verifiers": {
+    "drake_400mg_t_minus_6h_mean_5h": {
+      "dose_mg": 400.0,
+      "hours_before_bed": 6.0,
+      "half_life_h": 5.0,
+      "k_d_mg": 225.0,
+      "remaining_fraction": 0.43527528164806206,
+      "residual_mg": 174.11011265922482,
+      "receptor_occupancy": 0.4362458056979543,
+      "objective_tst_loss_h": 1.1560513850995788,
+      "acute_masked_loss_h": 0.5780256925497894,
+      "true_adenosine_pressure": 0.65,
+      "effective_adenosine_pressure": 0.36644022629632966,
+      "masked_pressure_fraction": 0.4362458056979543,
+      "espresso_equivalents_at_bed": 2.7636525818924573
+    },
+    "drake_400mg_t_minus_6h_slow_9p9h": {
+      "dose_mg": 400.0,
+      "hours_before_bed": 6.0,
+      "half_life_h": 9.9,
+      "k_d_mg": 225.0,
+      "remaining_fraction": 0.656988213629638,
+      "residual_mg": 262.7952854518552,
+      "receptor_occupancy": 0.5387409294216985,
+      "objective_tst_loss_h": 1.427663462967501,
+      "acute_masked_loss_h": 0.7138317314837505,
+      "true_adenosine_pressure": 0.65,
+      "effective_adenosine_pressure": 0.299818395875896,
+      "masked_pressure_fraction": 0.5387409294216985,
+      "espresso_equivalents_at_bed": 4.171353737331035
+    },
+    "van_dongen_14d": {
+      "w_c_hours": 15.84,
+      "basal_sleep_hours": 8.16,
+      "excess_wake_6h_14d_h": 30.240000000000002,
+      "excess_wake_8h_14d_h": 2.240000000000002,
+      "excess_wake_9p5h_14d_h": 0.0,
+      "excess_wake_48h_tsd_h": 32.16,
+      "pvt_lapses_6h_day14": 13.500800000000002,
+      "pvt_lapses_9p5h_day14": 0.8
+    },
+    "borbely_equilibrium": {
+      "sleep_5p5h": {
+        "s_wake_residual": 0.19091290481395734,
+        "s_bed_peak": 0.7072195377383795
+      },
+      "sleep_8p0h": {
+        "s_wake_residual": 0.09279451233933471,
+        "s_bed_peak": 0.623375713555867
+      },
+      "sleep_9p5h": {
+        "s_wake_residual": 0.06001687834125438,
+        "s_bed_peak": 0.5762436589479362
+      }
+    },
+    "barber_odean_10yr": {
+      "years": 10,
+      "active_annual_return": 0.114,
+      "market_annual_return": 0.179,
+      "annual_drag": 0.06499999999999999,
+      "active_multiple": 2.94341777613827,
+      "market_multiple": 5.1896497821806395,
+      "terminal_wealth_loss_fraction": 0.4328292081972679,
+      "terminal_wealth_loss_pct": 43.28292081972679
+    },
+    "kamstra_dst": {
+      "us_one_day_loss_usd": 31000000000.0,
+      "shift_minutes": 60.0,
+      "loss_per_minute_usd": 516666666.6666667,
+      "loss_per_minute_millions_usd": 516.6666666666667,
+      "monday_amplification_range_pct": [
+        200.0,
+        500.0
+      ]
+    },
+    "market_noise_budget": {
+      "hours_per_year": 8760.0,
+      "noise_fraction": 0.98,
+      "noise_hours_per_year": 8584.8,
+      "signal_hours_per_year": 175.20000000000073,
+      "signal_hours_per_week": 3.369230769230783
+    }
+  },
+  "sensitivity_row_count": 28
+}

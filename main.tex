@@ -1,338 +1,483 @@
 \documentclass{article}
 \usepackage[final]{nips_2017_sleep}
 \interfootnotelinepenalty=10000
+\allowdisplaybreaks[2]
+\raggedbottom
+\linespread{0.958}
+\setlength{\textfloatsep}{7.6pt plus 1.6pt minus 1.6pt}
+\setlength{\floatsep}{5.5pt plus 1.2pt minus 1.2pt}
+\setlength{\parskip}{2.80pt plus 0.4pt minus 0.3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.0pt plus 1.1pt minus 1.4pt}%
+  \setlength{\belowdisplayskip}{4.0pt plus 1.1pt minus 1.4pt}%
+}
 \AtEndPreamble{%
   \hypersetup{
     pdftitle={Sleep Is All You Need},
-    pdfauthor={KZG (口罩哥) et al.},
-    pdfsubject={NAPS 2026 — A NeurIPS-2017 Tribute to Vaswani et al. (2017)},
-    pdfkeywords={SleepFormer, Sleep Is All You Need, Attention Is All You Need, Circadian Rhythm, Glymphatic System, KZG}
+    pdfauthor={KZG (口罩哥)},
+    pdfsubject={NAPS 2026 --- Intertemporal Sleep--AI Production Crossover and SleepFormer Architecture},
+    pdfkeywords={SleepFormer, Sleep Is All You Need, Strategic Hibernation, Production Crossover, Health Capital, UBI, Circadian Rhythm, Glymphatic System, KZG}
   }%
 }
 
 \title{Sleep Is All You Need}
 
-\author{
-  KZG (口罩哥)\thanks{Equal contribution. Listing order is circadian; whoever fell asleep first gets the pillow. KZG proposed replacing 3\,AM candlestick recurrence and quad-shot iced Americano convolutions with pure Self-Sleep, and formulated the ``Grand Sleep Theory'' (大睡理论) scaling law ($N \ge 5\text{--}6$ cycles). Circadian Oscillator provided the 24-hour sinusoidal positional encoding after losing patience with 23$\times$5 sessions. Glymphatic Flush and Slow-Wave N3 spent countless dark hours expanding cortical interstitial space by $>60\%$ (live mice; human NREM CSF waves) to clear $\beta$-amyloid and market noise. Pineal Melatonin triggered dim-light onset, while Blackout Curtain blocked 452\,nm screen leakage. REM Recombinator drove cross-domain insight, and Airplane Mode maintained our living-room phone-dropout protocol. Correspondence to \texttt{@KZG6886}.}\\
-  KZG Sleep Research\\
-  \texttt{kzg@sleep.research}
-  \And
-  Circadian Oscillator$^{\ast}$\\
-  Suprachiasmatic Nucleus\\
-  \texttt{process.c@brain.bio}
-  \And
-  Glymphatic Flush$^{\ast}$\\
-  Interstitial Space Lab\\
-  \texttt{csf@sleep.research}
-  \AND
-  Pineal Melatonin$^{\ast}$\\
-  Darkness Signaling Group\\
-  \texttt{dimlight@brain.bio}
-  \And
-  Blackout Curtain$^{\ast}$\\
-  Bedroom Photonics\\
-  \texttt{zero.lux@bedroom.home}
-  \And
-  Slow-Wave N3$^{\ast}$\thanks{Work performed while lying horizontally in a dark room ($<3$\,lux).}\\
-  Delta Rhythm Institute\\
-  \texttt{0.5hz@sleep.research}
-  \AND
-  REM Recombinator$^{\ast}$\\
-  Cross-Domain Insight Lab\\
-  \texttt{dream@sleep.research}
-  \And
-  Airplane Mode$^{\ast}$\thanks{Work performed while phone was charging in the living room (screen face down).}\\
-  Anti-3AM-Phone Division\\
-  \texttt{offline@bedroom.home}
-}
+\soloauthor[Solo-author research monograph written from a dark bedroom ($<3\,\text{lux}$, $20\,^\circ\text{C}$) while autonomous agents ran overnight tasks. Reproducible Python solver, LaTeX source, and interactive simulator are open-sourced at \url{https://github.com/Kzggzk/sleep-is-all-you-need} and \url{https://kzggzk.github.io/sleep-is-all-you-need/}. Correspondence: \texttt{@KZG6886}.]{KZG (口罩哥)}{KZG Sleep Research}{@KZG6886}{github.com/Kzggzk/sleep-is-all-you-need}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-当前主流的高强度人类认知与决策架构，基本全靠循环熬夜（Wakeful Recurrence）或高剂量兴奋剂卷积（Stimulant Convolutions）硬撑。但是你算一下，比八小时基准每晚少睡两小时，连撑两周攒下二十八小时睡眠债，警觉度掉帧就已经追平两天通宵不睡，偏偏当事人自己还没感觉~\cite{vandongen2003}。本文提出一种极简纯内源架构 \textbf{SleepFormer}，完全基于连续整块自睡眠（Self-Sleep），彻底砍掉凌晨三点盯盘循环和下午四点冰美式卷积。我们给出基础版 SleepFormer-base 与大睡版 SleepFormer-big 两档配置。汇总 34 篇同行评审神经科学、药理学与行为金融学实证，完整睡眠把隐藏规律顿悟率从 $22.7\%$ 推到 $59.1\%$~\cite{wagner2004}，在活体小鼠中将脑间质空间撑开超过 $60\%$、让 $\beta$-淀粉样蛋白清除提速两倍~\cite{xie2013}，也在人类慢波睡眠里驱动宏观脑脊液冲刷~\cite{fultz2019}。只要把觉睡满，熬夜诱发的杏仁核失控~\cite{yoo2007a}、$-19\%$ 海马体识别记忆 $d'$ 缩水~\cite{yoo2007b}，以及酒驾到醉驾级别的反应衰退~\cite{dawson1997,williamson2000}，统统可以避开。整套方案硬件账单为零，一张 P100 GPU 都不用买，闭眼就能直接泛化到 23$\times$5 美股和 24$\times$7 加密市场。
+当前高强度认知仍靠熬夜与兴奋剂硬扛。但是每晚少睡两小时，两周警觉度就追平通宵两天，困意早麻木~\cite{vandongen2003}。每周工时过 $49$ 小时拐点，额外产出立刻塌方~\cite{pencavel2015}。我提出\textbf{睡眠---AI 生产力交汇理论}与纯内源架构 \textbf{SleepFormer}。过渡期里肉身硬卷回报跌至冰点，睡足保健康资本 $H(t)$ 与寿命 $T$ 才是赔率最高的仓位。美国现金试验也证实，发钱修不好熬坏的体检指标~\cite{miller2024}。最优控制基准解出 $t^* = 2030.08$，将人生切为\textbf{战略冬眠期}与\textbf{机器杠杆苏醒期}，终身产出达熬夜党 $5.48\times$ 且多保 $6.27$ 年健康寿命。汇总 $66$ 篇文献，完整睡眠把顿悟率从 $22.7\%$ 拉到 $59.1\%$~\cite{wagner2004}，在小鼠撑开脑间质超 $60\%$ 并使 $\beta$-淀粉样蛋白清除翻倍~\cite{xie2013}，在人类慢波期驱动脑脊液冲刷~\cite{fultz2019}。它直接避开酒驾衰退~\cite{dawson1997,williamson2000}、杏仁核失控~\cite{yoo2007a}与 $-19\%$ 记忆缩水~\cite{yoo2007b}。全套零硬件成本，今晚关灯就能跑。
 \end{abstract}
 
 \section{Introduction}
+\label{sec:intro}
 
-人脑的出厂硬件，根本扛不住现在的全天候市场。美股已经往 23$\times$5 推进，链上资产早就连轴转了十几年，各种代币化平台恨不得把一天硬补成 28 小时。但问题是，硅基算力的扩张速度跟人脑根本不在一个维度。你算一下，过去两年 Transformer 计算规模扩大了差不多 240 倍，高带宽存储产能才扩大两倍，算力需求把存储供给甩开整整一百二十倍；而人脑这套 20\,W 功耗的碳基处理器，几万年来压根没升过级。我实话说，人脑有效工作内存满打满算也就 20\,MB，语速快点说几句话就能吃掉 19\,MB（九成五带宽），缓存全塞在嘴边，留给操作的只剩 1\,MB，连市价单卖盘都点不清楚。放到今天，人脑就像一台输出 Token 很慢、质量还忽高忽低的老旧解码器。
+人脑的出厂硬件，根本扛不住今天的全天候市场。美股已往 23$\times$5 推进，链上资产早连轴转十几年，代币化平台恨不得把一天硬补成 28 小时。但是硅基算力的扩张速度，跟碳基大脑压根不在一个维度。过去两年 Transformer 算法算力需求涨了 240 倍，高带宽存储产能才扩大 2 倍。深度学习时代训练算力每半年翻倍~\cite{sevilla2022}，前沿智能体独立扛下软件任务的时长每 212 天翻倍~\cite{kwa2025}，硅基算力根本不带喘气的。
 
-拿这样一颗碳基脑袋，去跟彻夜不眨眼的硅基量化机房拼熬夜时长，这笔账从第一分钟就算不过来。
+反观咱们这颗 20\,W 的碳基大脑，算力几万年来没升过级。我实话说，这颗大脑有效内存满打满算也就 20\,MB。语速一快，张嘴说话就吃掉 19\,MB，手里只剩 1\,MB，连市价单卖盘都点不清。放到今天，人脑就像一台输出 Token 很慢、质量还忽高忽低的老旧解码器。
 
-在神经行为学里，硬扛熬夜很像没做梯度裁剪的循环神经网络与长短期记忆网络（LSTM）~\cite{hochreiter1997}。因为清醒的每一小时，都会把没清干净的代谢废物和突触负荷传给下一小时，时间一拉长，隐状态必然发散。Van Dongen 等人~\cite{vandongen2003} 测出了人脑清醒时长的硬红线，每天 $W_c = 15.84$ 小时（标准误 $\pm 0.73$ 小时）。只要连续越线，失神就会按天近乎线性地往上叠；连睡两周六小时，损伤追平两晚通宵，最坑的是主观困意几天后就走平，让你误以为练成了熬夜神功。Dawson 和 Reid~\cite{dawson1997} 以及 Williamson 和 Feyer~\cite{williamson2000} 把这套衰退换算成了生活单位。连续清醒 17 到 19 小时，反应表现已经掉到血液酒精浓度 $0.05\%$ 的酒驾线，部分测试慢了一半；撑满一整天不睡，直接对齐 $0.10\%$ 的醉驾标准。说白了，凌晨三点硬撑着盯美联储声明或者加密盘面，相当于灌了二两白酒坐进交易室下单。
-
-我觉得硬件工程师其实比多数交易员诚实得多，因为在芯片世界里热管理比时间管理还重要。加速卡单卡功耗从 A100 的 400\,W，一路按行业路线图往 Rubin（约 2300\,W）乃至下一代架构（4400\,W）飙升，短短几年热密度干出十一倍，铜底座扛不住，行业开始上导热率是铜五倍的人造金刚石；连企业级固态硬盘都在上液冷，散热成了全域工作。十二层堆叠的 HBM 压不住热，行业二话不说砍掉三分之一退回 8 层，不是需求不行，纯是为了散热，因为过热就必须降频，降频等于少收钱。大型电力变压器交货周期拉到 128 周（将近两年半），并网排队四年起步，一座三吉瓦算力中心等于三台百万千瓦核电机组满发，电接不上、热散不掉，机房再贵也是摆设。硅片都知道过热会烧板子，但是碳基大脑连续超频 20 个小时，很多人还觉得多灌两杯黑咖啡就能扛过去。
-
-沿着 Vaswani 等人~\cite{vaswani2017} 和 Bahdanau 等人~\cite{bahdanau2015} 的序列注意力思路，本文提出 \textbf{SleepFormer} 架构，直接放弃清醒循环与外源刺激补丁，把夜间完整睡眠当成全局并行的类淋巴冲洗与突触重组层。参考美国国家睡眠基金会成年人七到九小时共识~\cite{hirshkowitz2015}，我们把 7.5--8.0 小时（$N=5$ 个周期）定为 SleepFormer-base，把九小时有效睡眠（$N=6$ 个周期、在床九到十小时以上）定为 SleepFormer-big（大睡版），把完整睡眠往「大睡理论」的边界推，先把生命总时间 $T$ 拉长再说。下文先拆各类熬夜补丁怎么失效（第~\ref{sec:bg} 节），再过架构、复杂度与实证账本（第~\ref{sec:arch}--\ref{sec:results} 节）。
-
-\section{Background}
-\label{sec:bg}
-
-想靠少睡觉硬挤时间，人类折腾出来的那四类绕路方案，账本其实全是窟窿。放到序列建模里，这些做法就相当于拿跨步卷积或者局部窗口注意力去凑长程依赖，看着少算了几步，长程记忆早就断了。
-
-第一类叫周末补觉，相当于工作日连欠五天债、周末做一次跨步卷积。工作日每晚少睡三小时，五天白欠十五小时，指望周末两天赖床一把还清？Belenky 等人~\cite{belenky2003} 分了每晚躺床三、五、七、九小时四组，连测一周后再补三晚八小时。结果九小时组稳在基线，五小时和七小时组连补三晚，PVT 照样回不到起点；Dinges 等人~\cite{dinges1997} 也测出连睡一周五小时失神恶化、情绪掉队，压根没「熬习惯」这回事。更惨的是 Depner 等人~\cite{depner2019}，工作日睡五小时、周末随便补、周一再切回去，结果没拦住节律后移和夜宵过量，周一回切限制睡眠后，全身、肝脏和肌肉的胰岛素敏感性反而掉了 $9\%$ 到 $27\%$，比一直熬着还狼狈。
-
-第二类叫下午小睡（Power Nap），对应窗口很窄的局部自睡眠。Brooks 和 Lack~\cite{brooks2006} 让受试者头天晚上只睡五小时，次日下午分组测不同午睡时长。10 分钟小睡能换来最长 155 分钟的警觉度抬升，但是睡满半小时，醒来马上撞上严重睡眠惯性，昏沉半天缓不过神。说白了，短午睡最多买两个半小时的表面清醒，塞不进完整的九十分钟慢波加快速眼动周期。
-
-第三类是咖啡因和处方兴奋剂循环。咖啡因口服吸收率接近 $99\%$，消除半衰期均值大约五小时，个体差异能拉宽到 2.7 到 9.9 小时~\cite{blanchard1983}。它压根不是给你充了电，而是作为 $A_1/A_{2A}$ 腺苷受体拮抗剂，把大脑欠费报警灯拿黑胶带贴住~\cite{landolt2008}。耐受一上来，大晚上喝拿铁毫无波澜、该睡照样睡，重度熬夜党只能把超大杯默认的两份浓缩翻倍点成四份（four shots）。下午四点灌完这杯冰美式，半夜睁眼直接到天亮。Drake 等人~\cite{drake2013} 的双盲实验算清了账，哪怕睡前六小时摄入 400\,mg 咖啡因，客观总睡眠还是被砍掉 1.1 到 1.2 小时，受试者自己浑然不觉，拿下午两小时假清醒换晚上一个多小时真睡眠，这账净亏。CRAVE 试验~\cite{marcus2023} 也确认喝咖啡的日子每晚少睡 36 分钟。至于莫达非尼和右旋苯丙胺，连熬六十四小时后最多也就能拉回两到四小时警觉度~\cite{wesensten2005}，高阶判断根本靠不住~\cite{killgore2010}。
-
-第四类是防蓝光眼镜和褪黑素补剂。Singh 等人~\cite{singh2023} 在 Cochrane 综述里翻了 17 项随机对照试验，结论挺打脸，防蓝光镜片短期内缓解不了眼疲劳，对睡眠质量也拿不出靠谱证据，六项测睡眠的试验里一半跟普通镜片没区别。至于外源性褪黑素，其实是个几十年前的老产品，现实里吃完可能第二天脑子发慢，录节目说到一半突然断片卡壳好几秒，满脑子脑雾。有人熬夜还会把护肝片和褪黑素一块吃，那玩意混着吃到底有没有用？我实话说，我也不知道有没有用。
-
-往前数两三年，凌晨两三点还能精神抖擞地同声传译鲍威尔发布会。真连着几年熬到凌晨四点以后才睡，去医院看大夫，大夫听完只提了一个要求，正常作息，顺口问了一句「你是干夜班的？」我说差不多吧，话刚出口，大夫表情都变了。到了今天，半夜两三点我其实只想静静。补丁打得再花哨，睡眠债还是得自己还，所以 SleepFormer 直接回到完整夜间自睡眠本身。
-
-\section{Model Architecture}
-\label{sec:arch}
-
-下文方程~(\ref{eq:sdps}) 到 (\ref{eq:caf}) 并不是说人脑皮层真在跑 PyTorch 矩阵乘法，而是一套严格的\textbf{形式化架构同构}（Formal Architectural Isomorphism），把 Vaswani 等人~\cite{vaswani2017} 的 Transformer 符号，一一对应到经同行评审验证的睡眠生理机制和实测常数上。整个架构看图~\ref{fig:sleepformer-arch} 就明白，左侧堆叠日间清醒编码器，右侧堆叠夜间多周期睡眠解码器，两端砍掉兴奋剂循环支路。
+拿这台老旧解码器去跟硅基机房拼熬夜，从第一分钟起就赢不了。
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig1_sleeper_arch}
-  \caption{The SleepFormer --- biological model architecture (mirroring Vaswani et al.~\cite{vaswani2017}, Fig.~1). 左侧为日间感官与行情编码器（Waking Encoder），累积情景记忆、突触负荷与腺苷；右侧为夜间解码器（Nocturnal Decoder），由 $N=5$（\texttt{base}，7.5--8.0\,h）或 $N=6$（\texttt{big}，9.0\,h 有效 / 9--10\,h+ 在床）个 90 分钟周期堆叠而成。}
+  \input{figures/fig0_sleep_production_crossover}
+  \caption{The Sleep--AI Production Crossover and Strategic Hibernation Phase Diagram (deterministic optimal-control solution from \texttt{sim/sleep\_crossover\_model.py}, synchronized with Eqs.~\eqref{eq:macro-obj}--\eqref{eq:crossover} and Theorem~\ref{thm:crossover}). \textbf{(a)} 基准共识场景（$g_{\text{AI}}=0.78\,\text{yr}^{-1}$，$M_{\text{AI}}=14\times$）下，睡眠影子价值 $R_{\text{sleep}}(t)$、AI 放大后的清醒杠杆 $L_{\text{AI}}(t)$ 与 5.5\,h 熬夜内卷毛回报 $M_{\text{grind}}(t)$ 在 $t^* = 2030.08$ 处形成唯一临界交汇，2026 年 $R_{\text{sleep}}/M_{\text{grind}} = 51.22\times$。\textbf{(b)} 跨期累计杠杆产出与健康寿命生存轨迹，熬夜内卷者因兴奋剂遮蔽在 2026--2027.31 期间对战略冬眠者产生短暂领先幻觉（内嵌放大图），随后因健康资本 $H(t)$ 塌方被迅速甩开，战略冬眠者在 2036 年已领先 $2.35\times$，终身累计达到 $5.48\times$ 并多保留 $+6.27$ 年健康认知寿命。}
+  \label{fig:crossover-hero}
+\end{figure}
+
+很多人还是不服气，觉得咬牙熬夜总能多挣一份产出。但问题是，这笔勤奋账在劳动经济学里早算崩了。Pencavel~\cite{pencavel2015} 翻出英国军工厂周度记录，测出极陡的工时凹曲线。每周 49 小时以内产出与工时成正比；一跨过这道拐点，边际弹性直接砸到 $0.17$。硬干 70 小时跟干 56 小时总产量几乎没差，多熬那十来个小时纯属白耗电。同工时下剥夺周日休息，总产出还要再掉一成。Pencavel 也写过体力工拐点不能硬套白领。但我觉得叠上脑科学，碳基前额叶崩得其实更早。
+
+把这种前额叶崩塌放大到经济体，缺觉拖垮的远不止黑眼圈。Hafner 等人~\cite{hafner2017} 测算美、日、德、英、加五个 OECD 国家，按 2015 年美元口径，缺觉每年最多拖走 6,800 亿美元 GDP，美国丢 4,110 亿美元，日本蒸发近 $2.92\%$。对比七到九小时，睡不满六小时死亡风险高出 $13\%$。
+
+为什么睡不满六小时会让产出和生命一起失血？放到序列建模里，硬熬就像没做梯度裁剪的 LSTM~\cite{hochreiter1997}。清醒每小时都在向下一小时传代谢废物，久了隐状态必然发散。Van Dongen 等人~\cite{vandongen2003} 测出清醒红线 $W_c = 15.84$ 小时。连睡两周六小时就追平通宵两晚，偏偏主观困意早已走平。Dawson 和 Reid~\cite{dawson1997} 及 Williamson 和 Feyer~\cite{williamson2000} 把衰退换算成酒精，清醒十七到十九小时掉到 $0.05\%$ 酒驾线，连撑 24 小时对齐 $0.10\%$ 醉驾。说白了，凌晨三点硬撑盯盘，相当于灌了二两白酒坐进交易室下单。
+
+灌完二两白酒还不肯关机，我觉得特别反物理常识。硬件工程师比多数交易员诚实得多，因为在芯片世界里热管理比时间管理还重要。加速卡功耗从 A100 的 400\,W 飙到下一代 4,400\,W，铜压不住上金刚石，连固态硬盘都配液冷。十二层 HBM 压不住热，行业二话不说砍回八层，因为过热必须降频，降频等于少收钱。变压器交货排到 128 周，电接不上、热散不掉，机房全是摆设。硅片过热都知道降频，但是碳基大脑超频二十小时，很多人却指望灌黑咖啡扛过去。
+
+更要命的是，碳基大脑硬扛时，时代的时间表已经变了。连前沿实验室联创都在公开劝人「趁假期好好睡觉，因为明年要比今年疯狂十倍」。我看着开源智能体被塞进人形机器人，心里只剩一个念头。发展这么快，不如天天多睡睡觉，过两年再看世界变成啥样。看一眼图~\ref{fig:crossover-hero}，把多睡一小时保命的影子价值和 AI 生产杠杆画在同一条轴上，两条线会在临界交汇点 $t^* = 2030.08$ 相撞。在此之前，肉身内卷回报趴在地板上，手工工时按月贬值。越过 $t^*$ 之后，睡饱后醒着一小时就能撬动十倍以上智能体产出，社会分配也会逐步走向红利托底。
+
+顺着这条交汇线，我把卧室作息升级为跨期最优控制理论与纯内源架构 \textbf{SleepFormer}（致敬 Vaswani 等人~\cite{vaswani2017}）。参照国家睡眠基金会七到九小时共识~\cite{hirshkowitz2015}，我把七个半到八小时（$N=5$ 周期）定为稳态版 SleepFormer-base。九小时有效睡眠（$N=6$ 周期、在床九到十小时以上）则定为大睡版 SleepFormer-big。在 $t^*$ 到来前进入\textbf{战略冬眠期}，先把健康资本和生命总时间 $T$ 存满。
+
+\section{The Sleep--AI Production Crossover and Strategic Hibernation}
+\label{sec:crossover}
+
+听起来像给偷懒找借口是吧？其实真不是。把长寿有多值钱、加班有多亏、AI 跑得多快这三件事摆到桌上，算完你多半会愣一下。偏偏就是眼下这几年，拿肉身往死里卷的终身赔率掉到了谷底。
+
+\subsection{Intertemporal Health Capital, Working-Hours Concavity, and AI Scaling}
+\label{sec:macro-model}
+
+老观念总把睡觉当成不产钱的消费，好像睡越少总产出越高。Grossman~\cite{grossman1972} 半个世纪前就拆穿了这种错觉。他把健康定义为耐用生物资本 $H_i$，按 $H_{i+1}-H_i = I_i - \delta_i H_i$ 逐期演进。花在睡眠上的自有时间，就是最核心的健康投资 $I_i$。不往里投，健康存量一路跌穿死线，后面再大红利也领不到。
+
+而且越往后，这条命越值钱。Hall 和 Jones~\cite{hall2007} 推过一个反直觉结论，社会越富、商品越便宜，多买普通物品的爽感掉得飞快，可多活一年的边际效用几乎不掉。所以长寿才是收入弹性远大于一的终极奢侈品，难怪他们模拟出美国医疗支出迟早冲破三成 GDP。换算成真金白银，Murphy 和 Topel~\cite{murphy2006} 测出 1970--2000 年美国预期寿命延长每年多出 $3.2$ 万亿美元国民财富，接近同期美国一半 GDP。光是永久压低 1\% 癌症死亡率，就值 5,000 亿美元。Scott 等人~\cite{scott2021} 算得更吓人，放缓衰老让美国多延一年预期寿命，社会现值高达 38 万亿美元（精确值 37.6 万亿，延十年达 367 万亿），比美国全年 GDP 还高。多挣一年\textbf{健康寿命（Healthspan）}，永远碾压插管拖出来的病态寿命。
+
+长期缺觉，恰恰是在亲手锯断这根健康寿命支柱。Cappuccio 等人~\cite{cappuccio2010} 汇总八国超百万人的前瞻性元分析（$N=1{,}382{,}999$），测出短睡眠全因死亡风险 $\text{RR}=1.12$。这里我必须把另一半事实也摆出来，那份统计里九小时以上超长睡眠的表观风险也高（$\text{RR}=1.30$）。但作者专门写明，短睡眠有明确的胰岛素抵抗~\cite{depner2019}和炎症因果链。观察性队列里的超长睡眠多半是\textbf{反向因果}，亚临床慢病或抑郁患者本来就起不来床。所以我绝不盲吹睡十四小时治百病。建模时我在十小时以上加了温和饱和衰减，把主动恢复性大睡跟病理嗜睡划清界限。
+
+保住健康大睡还只是一半，真正把熬夜逼进死胡同的，是 AI 生产力曲线 $P_{\text{AI}}(t)$ 陡得离谱的斜率。Sevilla 等人~\cite{sevilla2022} 拆了机器学习三个时代的算力，从每二十个月翻倍冲到深度学习时代每半年翻倍。进入大规模时代又跳空一到两个数量级，保持约十个月翻倍。算力狂飙的同时，推理单价垂直砸盘。Cottier 等人~\cite{cottier2025} 测出同等性能 API 价格每年暴跌 $9\times$ 到 $900\times$。Emberson 和 Roodman~\cite{emberson2026} 把推理模型的思考 Token 全算进去，同难度任务总价依然每季度砍近一半、折算一年便宜 $13\times$。GPQA 这种博士级难题，单题成本一年半跌掉 700 多倍。
+
+推理单价跌成水电煤，AI 干实活的能力也在跨线。Noy 和 Zhang~\cite{noy2023} 的白领随机对照试验测出，早期 ChatGPT 就把写作耗时砍掉 $40\%$，盲评质量反涨 $18\%$。Brynjolfsson 等人~\cite{brynjolfsson2025} 在 5,000 多名客服实地部署里，测出每小时解单率涨 $15\%$，新手暴涨三成。近期 METR 的 Kwa 等人~\cite{kwa2025} 测出前沿智能体以 50\% 成功率独立完成软件任务的时长每 212 天翻倍，顺推几年就能单挑整月工程。我得诚实补一句，METR 也承认封闭基准不等同于混乱职场，早期工具甚至拖慢过资深开源维护者。但这挡不住真实任务正加速往硅基外包。
+
+任务往硅基外包这么猛，学界对宏观奇点却吵得很凶。我觉得必须把保守派硬锚收进方程对冲。Aghion 等人~\cite{aghion2019} 指出，哪怕商品制造全自动化，只要还有弱互补短板（鲍莫尔成本病，$\sigma<1$），增长仍会被拽住。除非连\textbf{创意研发本身}也交给 AI。Nordhaus~\cite{nordhaus2021} 拿替代弹性 $\sigma>1$ 当门槛，翻完历史数据冷面判断奇点还没来。Acemoglu~\cite{acemoglu2025} 更保守，按 Hulten 定理测算，未来十年 AI 对美国全要素生产率累计拉动上限不到 $0.66\%$，扣掉难学任务后不到 $0.53\%$，还会拉大资本与劳动收入鸿沟。
+
+有意思的地方就在这儿，哪怕全按最悲观的保守派来算，今天熬夜还是赢不了。
+
+把保守硬锚和加速斜率放进同一个框架，我觉得答案自己就会浮出来。设个体在日历年份 $t \in [t_0, T]$（$t_0=2026.0$）选择每晚睡眠 $s_t \in [4,12]\,\text{h/day}$。结合 Grossman 健康资本、Pencavel 工时凹性与 AI 生产函数，最大化现值折现的终身杠杆产出与后稀缺红利：
+\begin{subequations}
+\begin{align}
+  J(\{s_t\}) &= \int_{t_0}^{T(\{s_\tau\})} e^{-\rho(t - t_0)} \Big[ H(t)\, W(s_t)\, \eta_{\text{cog}}(s_t)\, P_{\text{AI}}(t) + Y_{\text{UBI/UHI}}(t) \Big]\, dt
+  \label{eq:macro-obj} \\[2pt]
+  \dot{H}(t) &= \psi\!\big(s_{\text{eff}}(t)\big) - \delta_H\!\big(s_{\text{eff}}(t)\big)\, H(t), \qquad H(t_0) = 1
+  \label{eq:macro-H} \\[2pt]
+  \dot{B}(t) &= -\Big(1 - \gamma_T\!\big(s_{\text{eff}}(t)\big)\Big), \qquad B(t_0) = B_0,\;\; B(T) = 0
+  \label{eq:macro-B} \\[2pt]
+  P_{\text{AI}}(t) &= P_0\frac{M_{\text{AI}}\, e^{g_{\text{sec}}(t - t_0)}}{1 + (M_{\text{AI}} - 1)\, e^{-g_{\text{AI}}(t - t_0)}},\;\; Y_{\text{UBI/UHI}}(t) = \frac{Y_{\max}}{1 + e^{-\kappa_{\text{UBI}}(t - t_{\text{UBI}})}}
+  \label{eq:macro-ai-ubi} \\[2pt]
+  W(s_t) &= D_y \cdot w_{\text{eff}}(s_t), \qquad
+  w_{\text{eff}}(s_t) = \begin{cases}
+    a(s_t), & a(s_t) \le a_{\text{kink}} \\
+    a_{\text{kink}} + \dfrac{1 - e^{-\beta_p (a(s_t) - a_{\text{kink}})}}{\beta_p}, & a(s_t) > a_{\text{kink}}
+  \end{cases}
+  \label{eq:macro-pencavel}
+\end{align}
+\end{subequations}
+式~\eqref{eq:macro-obj} 里 $\rho > g_{\text{sec}} > 0$ 是实际折现率。式~\eqref{eq:macro-pencavel} 定义原始日工时 $a(s_t)\equiv\max(0, 24 - s_t - m_0)$（生活维护 $m_0=10.2\,\text{h/day}$），按 Pencavel 拐点 $a_{\text{kink}}=7.0\,\text{h/day}$（每周 $49\,\text{h}$，过线衰减 $\beta_p=0.55\,\text{h}^{-1}$）折算成年化有效工时 $W(s_t)=D_y w_{\text{eff}}(s_t)$（$D_y=365$），$\eta_{\text{cog}}\in(0,1]$ 为清醒与风控乘子。式~\eqref{eq:macro-H}--\eqref{eq:macro-B} 锁入健康投资 $\psi$、折旧 $\delta_H$ 与健康寿命储备 $B(t)$（初值 $B_0=40\,\text{yr}$，参考七个半小时 $\gamma_T(7.5)\approx 0$）。积分即得内生终点 $T(\{s_\tau\})=T_0+\int_{t_0}^T \gamma_T\,d\tau$（$T_0=t_0+B_0=2066$）。实证常数跨场景锁定，宏观情景参数则放进保守、基准、超加速三档做完整敏感性检验。
+
+\subsection{Theorem 1: The Production Crossover and the UBI/UHI Bridge}
+\label{sec:theorem}
+
+有了上面这组方程，就能用庞特里亚金极大值原理把熬夜和冬眠彻底分出高下。令年化清醒度加权劳动 $\Omega(s) \equiv W(s)\eta_{\text{cog}}(s)$，再引入生物资本与寿命储备的影子价格 $\Lambda_H(t), \Lambda_B(t)$。由此写出系统的现值哈密顿量与三条同量纲边际曲线：
+\begin{subequations}
+\begin{align}
+  \mathcal{H}^{\text{PV}} &= e^{-\rho(t-t_0)}\Big[H\,\Omega(s)\,P_{\text{AI}}(t) + Y_{\text{UBI/UHI}}(t)\Big] \nonumber \\*
+  &\quad + \Lambda_H(t)\Big[\psi(s_{\text{eff}}) - \delta_H(s_{\text{eff}})\,H\Big] - \Lambda_B(t)\Big[1 - \gamma_T(s_{\text{eff}})\Big]
+  \label{eq:hamiltonian} \\[4pt]
+  \begin{split}
+    R_{\text{sleep}}(t) &\equiv \Lambda_H(t)\Big(\psi'(s_b) - \delta_H'(s_b)\,H^*(t)\Big) + \Lambda_B\,\gamma_T'(s_b) \\
+    L_{\text{AI}}(t) &\equiv e^{-\rho(t-t_0)}\,H^*(t)\,P_{\text{AI}}(t)\,\big|\Omega'(s_b)\big| \\
+    M_{\text{grind}}(t) &\equiv e^{-\rho(t-t_0)}\,H_{\text{grind}}(t)\,P_0\,e^{-\beta_{\text{auto}}(t-t_0)}\,D_y\,\big(-w'_{\text{eff}}(s_g)\big)\,\eta_{\text{cog}}(s_g)\,(1 - \theta_{\text{risk}})
+  \end{split}
+  \label{eq:margins} \\[4pt]
+  R_{\text{sleep}}(t^*) &= L_{\text{AI}}(t^*) \quad \Longleftrightarrow \quad s^*(t^*) = s_b
+  \label{eq:crossover}
+\end{align}
+\end{subequations}
+式~\eqref{eq:margins} 在冬眠边界 $s_b=8.75\,\text{h/day} > s_{\text{myopic}}=6.74\,\text{h/day}$（此时 $\Omega'(s_b)<0$，故 $|\Omega'(s_b)|=-\Omega'(s_b)>0$）上，直接对比多睡一小时的跨期影子回报 $R_{\text{sleep}}(t)$ 与 AI 清醒杠杆 $L_{\text{AI}}(t)$。同时把熬夜内卷原型 $s_g=5.5\,\text{h/day}$（含 400\,mg 晚间咖啡因与睡前刷屏 $P_{\text{drop}}=0$，叠加手工贬值 $\beta_{\text{auto}}$ 与风控损耗 $\theta_{\text{risk}}$~\cite{barber2000,venkatraman2011}）的毛回报 $M_{\text{grind}}(t)$ 拉到同量纲对比。伴随方程给出 $\dot{\Lambda}_B=-\partial\mathcal{H}^{\text{PV}}/\partial B=0$，故 $\Lambda_B$ 恒定，由横截条件 $\mathcal{H}^{\text{PV}}(T)=0$ 定出 $\Lambda_B=e^{-\rho(T-t_0)}[H(T)\Omega(s_T^*)P_{\text{AI}}(T)+Y_{\text{UBI/UHI}}(T)]/(1-\gamma_T(s_{\text{eff},T}^*))>0$；未来杠杆或红利越高，今天保命的影子价格就越贵~\cite{hall2007,murphy2006}。生物资本影子价格则满足 $\dot{\Lambda}_H=\delta_H(s_{\text{eff}}^*)\Lambda_H - e^{-\rho(t-t_0)}\Omega(s_t^*)P_{\text{AI}}(t)$（终点 $\Lambda_H(T)=0$），回推得 $\Lambda_H(t)=\int_t^T e^{-\int_t^\tau \delta_H du}e^{-\rho(\tau-t_0)}\Omega(s_\tau^*)P_{\text{AI}}(\tau)\,d\tau>0$。注意 $M_{\text{grind}}(t)$ 仅计毛流量；扣除清醒度连带损失与健康折旧后，熬夜内卷的净跨期边际回报深度为负（首年基准 $M_{\text{grind}}^{\text{net}}=-\partial\mathcal{H}^{\text{PV}}/\partial s|_{s_g}=-13.93\times L_{\text{AI}}(2026)$）。把这几条边界条件拧在一起，下面这条核心定理就跑不掉了。
+
+\begin{theorem}[The Strategic Hibernation and Production Crossover Theorem]
+\label{thm:crossover}
+设在 $[4.0, 9.5]\,\text{h}$ 上 $\eta_{\text{cog}}(s)$、$\psi(s)$、$\gamma_T(s)$ 严格递增且 $\delta_H(s)$ 严格递减，$W(s)$ 在 $[4.0,12.0]\,\text{h}$ 上严格递减且凹，使 $\Omega(s)$ 单峰于 $s_{\text{myopic}}=6.74\,\text{h/day}$。若 $g_{\text{AI}}+g_{\text{sec}} > \rho > g_{\text{sec}} > 0$，且初始 $R_{\text{sleep}}(t_0) > L_{\text{AI}}(t_0)$、成熟期 $L_{\text{AI}}(t_{\text{sat}}) > R_{\text{sleep}}(t_{\text{sat}})$，则下列四条同时成立。
+\begin{enumerate}
+  \item \textbf{严格占优于慢性熬夜。}任意时刻均有 $s^*(t) > s_{\text{myopic}}$。慢性短睡眠（$s \le 6.5\,\text{h/day}$）被严格占优，因为砍睡眠会同时拉低当期产出、加速 $H(t)$ 折旧并缩短寿命 $T$。
+  \item \textbf{唯一临界交汇点 $t^*$ 存在性。}令交汇比 $\mathcal{R}(t) \equiv L_{\text{AI}}(t)/R_{\text{sleep}}(t)$。扩散窗口内 $g_{\text{AI}}$ 远大于健康稳态折旧漂移，$\frac{d}{dt}\ln\mathcal{R}(t) > 0$ 严格成立，由介值定理存在唯一 $t^* \in (t_0, t_{\text{sat}})$ 使 $R_{\text{sleep}}(t^*) = L_{\text{AI}}(t^*)$。
+  \item \textbf{两阶段最优路径。}$t \in [t_0, t^*)$（\textbf{Regime I，战略冬眠期}）时 $R_{\text{sleep}} > L_{\text{AI}} \gg M_{\text{grind}}$，最优睡眠升入 $9.0$--$10.5\,\text{h/day}$ 主冬眠带（临近 $t^*$ 平滑下穿至 $8.75\,\text{h}$）。越过 $t^*$ 进入 \textbf{Regime II（机器杠杆苏醒期）}，$L_{\text{AI}} \ge R_{\text{sleep}} \gg M_{\text{grind}}$，最优睡眠回落至 $8.0$--$8.75\,\text{h/day}$ 高清醒激活态（终期随 $\Lambda_H\to 0$ 缓降至 $7.6\,\text{h}$），绝不跌回熬夜。
+  \item \textbf{AI 加速比较静态。}锚定当前技术 $P_{\text{AI}}(t_0)=P_0$，提高 AI 扩散率 $g_{\text{AI}}$ 会同时推高今天睡觉的相对回报并提前苏醒拐点 $t^*$：
+  \[
+    \frac{\partial}{\partial g_{\text{AI}}}\!\left(\frac{R_{\text{sleep}}(t_0)}{M_{\text{grind}}(t_0)}\right) > 0, \qquad
+    \frac{\partial s^*(t_0)}{\partial g_{\text{AI}}} \ge 0, \qquad
+    \frac{\partial t^*}{\partial g_{\text{AI}}} < 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+翻译成大白话，定理~\ref{thm:crossover} 第四条特别反直觉。AI 跑得越快，今天熬夜内卷就越亏，越该先睡大觉保命，而且醒来收割的那天来得越早。基准场景精确交汇点落在 $t^* = 2030.08$（全套情景见表~\ref{tab:crossover-sim}），切到 Acemoglu~\cite{acemoglu2025} 保守情景顺延到 $t^* = 2031.69$，超加速情景提前到 $t^* = 2029.37$。在当下，基准场景多睡一小时的影子回报已是熬夜内卷毛回报的 $51.22\times$。
+
+为什么熬夜内卷的回报在过渡期里会跌这么惨？我觉得因为咱们正踩在马斯克口中的 \textbf{Brutal Time（残酷过渡期）} 里。AI 最终带来\textbf{物质极大丰富}没错，但在那之前，企业都在疯狂「砍人养 AI」。净赚几千亿日元的传统巨头说裁就裁上万人。有科技公司宣布裁员四成，盘后股价反涨两成五，省下的人力预算全砸进显卡和 Token。每月 39 美元就能雇全能 AI Agent，没有五险一金也不闹情绪；每月十万块算力顶几十上百号人。前沿研究员甚至直言，普通白领岗位在 2027 年逼近 \emph{permanently unemployable}（彻底无法被雇佣），而这些白领偏偏撑着发达经济体近 75\% 的消费底座。
+
+白领扛不住，别以为躲去干体力活就能逃过一劫。物理 AI 也在同步击穿肉身极限。人形机器人半马跑出 50 分 26 秒干碎人类世界纪录、一年提速三倍多，跳高冲上 3.4 米，群脑机器人把九九六一起卷穿。按产业推算，未来可能冒出百亿台物理 AI 机器人超越人类总数，单台就要吃掉 200\,GB 内存。我实话说，以后真没多少老板愿意雇慢腾腾的肉身打工，because they are too slow。
+
+这种肉身替代还叠加了极狠的 K 型撕裂，我管它叫\textbf{硅基通胀、碳基通缩}。云厂商抢 HBM、DRAM 和 NAND 吃光最先进的存储和电力，基建强度压过十九世纪铁路热潮。反过来，白领岗位一轮轮被砍，人工劳动和消费电子价格持续承压。所以早在 2025 年初我就劝年轻人，别去硬接单休九九六、月薪六千的活。硬扛几年身体没了、自信也磨光，往后更没机会翻身。不如干脆切进\textbf{低能耗冬眠状态}，把寿命总长度（Longevity）和深度用 AI 的本事养起来，先把这几年扛过去。
+
+扛过去等什么？等两个拐点落地。第一个是我一直盯着的 \textbf{2029 年年龄逃逸速度}。这早就不只是科幻。AI 辅助靶向药和抗衰干预正重金狂奔，比如小鼠实验里测出中位剩余寿命拉长 33\%、衰老压慢七成的抗衰候选药 SRN901。连脑机接口都从意念控机械手，走到了国内医院医保定价 6,583 元、2030 年冲刺十万人次的临床门槛。只要健健康康活到那个拐点前后，往后每多活一年，科技帮你赚回来的寿命可能不止一年。照着 120 岁甚至 150 岁活，真不是天方夜谭。我觉得现在最硬的本事就是活得久，\textbf{活得久才是真赢了，其他都是虚无}。活得短，后边再厉害的科技也跟你没关系。第二个拐点，就是后稀缺时代的社会分配重构 $Y_{\text{UBI/UHI}}(t)$。
+
+聊到社会分配与 UBI（全民基本收入），我得把科技愿景和现实约束拆开。早在 2023 年我就说过，Sam Altman 推 Worldcoin 和《万物摩尔定律》~\cite{altman2021}（对大公司市值和土地年征 $2.5\%$ 税派发红利）压根不是做慈善。他是怕 AI 替代海量岗位后冒出庞大的「无用阶级」，得发一份跨国界「人类最基础低保」。讽刺的是，高喊 UBI 的闭源巨头转头卖起天价贵族 API，反倒是开源生态用科技平权替普通人发了第一笔隐性红利。
+
+至于 Elon Musk，他在伦敦 AI 安全峰会和巴黎 VivaTech 上喊得更激进~\cite{musk2024}。他预言工作沦为业余爱好，人类进入他原话里的 \textbf{Universal High Income（UHI，全民高收入）}，只是公开表态里压根没给配套税制方案。他背后押的不是印钞机，而是\textbf{「瓦特是终极货币」的斯克环（Musk Loop）}。机器人造光伏发电，电力喂 AI 设计更强芯片，芯片再让机器人扩产能源。闭环跑通就会与传统货币脱钩，物质极大丰富后真正稀缺的只剩土地和能源。国内机器人界顺势喊出「机器人税」，让地里干得冒烟的铁皮自己交税；海外也在争论由 AI 巨头派发「无差别收入」。
+
+但是把这些宏大愿景讲完，我必须先踩几脚刹车。头一脚是\textbf{时间轴折扣}。马斯克看大方向几乎每次都对，但是时间表得乘两到三倍。当年说 2017 年满大街全自动驾驶，快十年也没彻底落地。从 Brutal Time 熬到极大丰富动辄三到八年，光靠打鸡血扛不到终点，低能耗冬眠才更划算。
+
+就算时间熬得住，钱从哪来又是一道财政硬坎。Banerjee 等人~\cite{banerjee2019} 总结发展中国家证据，证实温饱线上发钱不养懒汉、还压低烟酒消费。但到了已有福利网的发达国家，Hoynes 和 Rothstein~\cite{hoynes2019} 算清了财政账，没有 AI 爆发后的资本税基，靠工资税硬发高额 UBI 根本兜不住。Korinek 和 Stiglitz~\cite{korinek2019} 证明只有对垄断租金和固定要素做无扭曲再分配，奇点才可能变成帕累托改进。Korinek 和 Juelfs~\cite{korinek2022} 更挑明，得等机器抬高非劳动产出与保留工资后，退出低效内卷去休息才算福利最优。
+
+比财政更冷酷的一刀，直接把「等以后发钱再养身体」的幻想敲碎了。刊登在《经济学季刊》上的美国最大无条件现金试验（OpenResearch，3,000 名低收入成人，处理组三年每月领 1,000 美元）交了实底~\cite{vivalt2026}。领钱的人年非转移收入少约 1,900 美元，劳动参与率降 4.2 个百分点，每周少干一两小时。空出的最大块时间都流向了闲暇和休息，主观幸福感头一年涨完就跌回原点。同批作者的健康追踪更绝~\cite{miller2024}。发钱只在头一年缓解压力，往后每月照发这笔现金，对自评健康、心理健康和\textbf{客观临床体检指标的改善在统计上全是零}。
+
+这组实证说透了一句冷酷的话，钱买不回熬夜熬坏的血管和前额叶。更何况狭义递归自我改进（无人参与的模型自迭代）时间表已被排到 2027 年夏天。九位数美元的定向前沿合同更宣告持续四年的「智力平权」正滑向\textbf{智力分层}。所以我给未来算的人生三件套极其朴素，\textbf{活得久、语言表达精准、拐点前保住买得起顶级 Token 的底气}。就算 $t^*$ 后真有机器人税发无差别收入，前几年把身体和筹码一起熬垮了，后面发再多钱也修不回来。
+
+\subsection{Why Legacy Patches Fail Before \texorpdfstring{$t^*$}{t*}}
+\label{sec:legacy-patches}
+
+道理听完，多数人第一反应压根不在上床，而是琢磨折中补丁。我翻完几十篇睡眠药理和代谢研究，发现大家为了少睡觉折腾出的绕路法子，每一步都在把自己往更深的坑里推。
+
+多数人最先打的算盘，是工作日硬熬、指望周末赖床一把补回来，这相当于拿跨步卷积凑长程依赖。Belenky 等人~\cite{belenky2003} 把受试者分三、五、七、九小时四组连测一周，再给三晚八小时补觉。结果九小时组稳在基线，五小时和七小时组连补三晚，警觉度还是回不到起点。Dinges 等人~\cite{dinges1997} 证实连睡一周四到五小时失神恶化，根本没「熬习惯」这回事。更惨的是 Depner 等人~\cite{depner2019} 的代谢反噬，工作日五小时、周末随便补，周一回切后全身、肝脏和肌肉胰岛素敏感性反跌 $9\%$ 到 $27\%$。
+
+周末补不回来，白天眼皮打架怎么办？很多人干脆切到下午趴桌小睡（Power Nap）。Brooks 和 Lack~\cite{brooks2006} 测出十分钟短睡换来最长 155 分钟警觉抬升。但是睡满半小时，醒来立刻撞上严重睡眠惯性，昏沉半天缓不过神。短午睡最多买两个半小时清醒，塞不进完整 90 分钟慢波加快速眼动周期。
+
+小睡醒来反而发懵，干脆上化学外挂，靠咖啡因和兴奋剂硬顶。咖啡因口服吸收率近九成九，平均半衰期五小时，个体差异却能拉宽到 2.7 到 9.9 小时~\cite{blanchard1983}。它压根没充电，只是拮抗 $A_1/A_{2A}$ 腺苷受体，拿黑胶带贴住欠费报警灯~\cite{landolt2008}。耐受上来后晚上喝拿铁毫无波澜，重度熬夜党只能把超大杯两份浓缩翻倍点成四份（four shots）。下午四点喝完这杯冰美式，半夜睁眼到天亮。
+
+这种午后猛灌高剂量咖啡的暗亏，Drake 等人~\cite{drake2013} 在双盲实验里测得清清楚楚。哪怕睡前六小时摄入 400\,mg 咖啡因，客观总睡眠还是会少一个多小时，偏偏当事人毫无察觉。CRAVE 试验~\cite{marcus2023} 也确认喝咖啡的日子每晚少睡 36 分钟。至于莫达非尼和右旋苯丙胺，Wesensten 等人~\cite{wesensten2005} 测出连熬 64 小时后最多拉回两到四小时警觉，高阶判断一样救不回来~\cite{killgore2010}。
+
+咖啡因灌到半夜睡不着，循环就滑进最后一步，买防蓝光眼镜、吞褪黑素配护肝片。Singh 等人~\cite{singh2023} 在 Cochrane 综述里翻遍十七项试验，防蓝光镜片既缓解不了眼疲劳，也拿不出改善睡眠的可靠证据。外源性褪黑素是个几十年前的老产品，吃完经常第二天脑子发慢，录节目说到一半断片卡壳，满脑子脑雾。还有人把护肝片和褪黑素一块吞，混着吃有没有用？我实话说，我也不知道有没有用。
+
+我把这些补丁摸得这么透，是因为前几年我自己全踩过一遍。两三年前凌晨两三点我还能精神抖擞地同声传译鲍威尔发布会。连熬几年凌晨四点睡，去看大夫，大夫只提了一个要求，正常作息，顺口问我「你是干夜班的？」我说差不多吧，大夫表情当场变了。折腾到今天我算是服了，半夜两三点我只想静静。既然外挂全在给健康加高利贷，不如把睡眠当成正经架构重写一遍。
+
+\section{Model Architecture: SleepFormer}
+\label{sec:arch}
+
+把睡眠当正经架构重写，别误会，下面方程~\eqref{eq:bridge-seff} 到 \eqref{eq:caf} 不是说我脑子里插了显卡跑 PyTorch，而是一套严格的\textbf{形式化架构同构}。我做的事挺直白，把 Vaswani 等人~\cite{vaswani2017} 的符号一格一格对到神经科学实测常数上，再接回第~\ref{sec:crossover} 节的宏观方程。
+
+为了让神经科学和宏观经济学咬成一体，我先给出\textbf{微宏观生物桥方程}。计划躺床时间 $s_t$ 扣除睡前残留咖啡因 $C_{\text{bed}}$（式~\eqref{eq:caf}）与蓝光暴露 $(1-P_{\text{drop}})$（式~\eqref{eq:proc-c}），拆成决定长期修复的 $s_{\text{eff}}$ 与次日体感的 $s_{\text{acute}}$，再映射进 $\eta_{\text{cog}}$、$\psi$、$\delta_H$ 与 $\gamma_T$：
+\begin{subequations}
+\begin{align}
+  &\begin{aligned}
+    s_{\text{eff}} &= \max\!\Big(2.0,\; s_t - \Delta_{\text{caf}}^{\max}\frac{C_{\text{bed}}}{K_d + C_{\text{bed}}} - \Delta_{\text{screen}}^{\max}(1 - P_{\text{drop}})\Big) \\
+    s_{\text{acute}} &= \max\!\Big(2.0,\; s_t - (1 - \kappa_{\text{mask}})\Delta_{\text{caf}}^{\max}\frac{C_{\text{bed}}}{K_d + C_{\text{bed}}} - \Delta_{\text{screen}}^{\max}(1 - P_{\text{drop}})\Big)
+  \end{aligned}
+  \label{eq:bridge-seff} \\[3pt]
+  &\begin{aligned}
+    \eta_{\text{cog}}(s_t) &= \exp\!\Big(-\lambda_{\text{debt}}\,\mathrm{softplus}_{\varepsilon}\!\big((24 - s_{\text{acute}}) - W_c\big)\Big) \\
+    &\quad \cdot \left[(1 - w_{\text{REM}}) + \frac{w_{\text{REM}}}{1 + e^{-k_{\text{stage}}(s_{\text{acute}} - s_{\text{stage}})}}\right] \cdot \frac{1}{1 + k_{\text{in}}\max(0, s_t - s_{\text{in}})^2}
+  \end{aligned}
+  \label{eq:bridge-eta} \\[3pt]
+  &\begin{aligned}
+    \psi(s_{\text{eff}}, s_t) &= \psi_{\min} + \frac{\psi_{\max} - \psi_{\min}}{1 + e^{-k_\psi(s_{\text{eff}} - s_\psi)}} - k_{\psi,\text{hi}}\max(0, s_t - s_{\psi,\text{hi}})^2 \\
+    \delta_H(s_{\text{eff}}) &= \delta_0 + \frac{\delta_{\text{sd}}^{\max}}{1 + e^{k_{\text{deg}}(s_{\text{eff}} - s_{\text{deg}})}}
+  \end{aligned}
+  \label{eq:bridge-psi} \\[3pt]
+  &\;\gamma_T(s_{\text{eff}}, s_t) = \gamma_{T,\min} + \frac{\gamma_{T,\max} - \gamma_{T,\min}}{1 + e^{-k_T(s_{\text{eff}} - s_T)}} - k_{T,\text{hi}}\max(0, s_t - s_{T,\text{hi}})^2
+  \label{eq:bridge-gamma}
+\end{align}
+\end{subequations}
+这套桥接方程藏着极阴险的\textbf{咖啡因遮蔽陷阱}。遮蔽系数 $\kappa_{\text{mask}}=0.50$ 说明，兴奋剂头两天能遮住一半主观困意~\cite{wesensten2005}，制造熬夜短期领先假象。但是决定类淋巴清洗和寿命的 $s_{\text{eff}}$ 吃满了全部客观损失。睡前残余咖啡因~\cite{drake2013}与蓝光屏扣减~\cite{chang2015}叠在一起，会把 5.5\,h 熬夜党的真实修复压到四小时不到，在后台推高 $\delta_H$、拉低 $\gamma_T$~\cite{cappuccio2010,depner2019}。无咖啡因、无蓝光暗室路径下 $s_{\text{eff}}=s_{\text{acute}}=s_t$，与式~\eqref{eq:macro-H}--\eqref{eq:macro-B} 单参简写完全一致。其中 $10.1$--$10.5\,\text{h}$ 以上生理饱和衰减仅作用于 $s_t$，$\mathrm{softplus}_{\varepsilon}(x)\equiv\varepsilon\ln(1+e^{x/\varepsilon})$（$\varepsilon=0.25\,\text{h}$），标定常数公开于 \texttt{sim/sleep\_crossover\_model.py}。
+
+把这套微宏观耦合拉成完整数据流，就是图~\ref{fig:sleepformer-arch} 的 SleepFormer 全景骨架。左边白天编码、右边夜里解码，兴奋剂支路全部清空。
+
+\begin{figure}[t]
+  \centering
+  \scalebox{0.83}{\input{figures/fig1_sleeper_arch}}
+  \caption{The SleepFormer --- biological model architecture (mirroring Vaswani et al.~\cite{vaswani2017}, Fig.~1). 左侧为日间感官与行情编码器（Waking Encoder），累积情景记忆、突触负荷与胞外腺苷；右侧为夜间解码器（Nocturnal Decoder），由 $N=5$（\texttt{base}，7.5--8.0\,h）或 $N=6$（\texttt{big}，9.0\,h 有效 / 9--10\,h+ 在床）个 90 分钟周期堆叠而成，其微观类淋巴修复与 REM 稳态输出直接通过 Eqs.~\eqref{eq:bridge-seff}--\eqref{eq:bridge-gamma} 驱动宏观健康资本 $H(t)$ 与生存年限 $T$。}
   \label{fig:sleepformer-arch}
 \end{figure}
 
 \subsection{Encoder and Decoder Stacks}
+\label{sec:stacks}
 
 \paragraph{Encoder:}
-日间编码器由 $N$ 个清醒块堆叠，把白天的感官、研报、盘面和对话编进海马体情景记忆，叠加昼夜节律正弦位置编码（Process C）后，依次走过多头日间注意和工作记忆前馈子层。每层外侧都挂着残差累积路径~\cite{he2016}，但清醒时没有类淋巴冲洗，每次前向传播都在净增突触负荷与胞外腺苷。一旦清醒拉过 16 小时，输出端基本就被代谢垃圾堵满了。
+日间编码器沿袭序列对齐注意力思路~\cite{bahdanau2015,vaswani2017}，把白天感官、研报、对话和盘面编进海马体情景记忆。叠加昼夜节律正弦位置编码后，输入顺次走过多头日间注意与工作记忆前馈子层。外侧挂着残差累积路径~\cite{he2016}。但白天类淋巴冲洗关闭，每次前向传播都在净增腺苷与突触负荷，清醒越过 16 小时输出端基本堵死。
 
 \paragraph{Decoder:}
-夜间解码器由 $N$ 个相同的 90 分钟超昼夜周期组成。SleepFormer-base 取 5 个周期，SleepFormer-big（大睡版）取 6 个周期。每个周期含三个子层，分别是防凌晨三点刷手机掩码自睡眠、海马体---新皮层跨层夜间重放，以及突触稳态下调前馈网络（SHY-FFN），外侧包裹残差连接~\cite{he2016} 和类淋巴层归一化 \texttt{GlymphNorm}（致敬 Layer Normalization~\cite{ba2016}），即 $\mathrm{GlymphNorm}(\bm{x} + \mathrm{Sublayer}(\bm{x}))$。最底层强制套上因果掩码，物理隔绝凌晨三点的手机蓝光与盘后推送，免得夜里整理到一半的记忆权重被假新闻污染。
+夜间解码器接过白天的乱摊子，由 $N$ 个九十分钟超昼夜周期堆叠而成（稳态版五个周期，冬眠大睡版六个周期）。每个周期包含防凌晨刷手机掩码自睡眠、海马体---新皮层跨层重放和突触稳态前馈网络（SHY-FFN）。外侧包着残差连接~\cite{he2016}与类淋巴层归一化 \texttt{GlymphNorm}（对标 Layer Normalization~\cite{ba2016}），即 $\mathrm{GlymphNorm}(\bm{x}+\mathrm{Sublayer}(\bm{x}))$。底层硬因果掩码物理隔绝凌晨屏幕推送，免得长期权重被假新闻污染。
 
 \subsection{Sleep}
+\label{sec:sleep-attn}
 
-把睡眠当成广义注意力看，输入是日间待解问题 Query（$\bm{Q}_{\text{wake}}$）、海马体尖波涟漪索引 Key（$\bm{K}_{\text{hipp}}$），以及新皮层长期知识库权重 Value（$\bm{V}_{\text{cort}}$）。
+把睡眠当成广义注意力看，输入特别干净。Query 是白天留下的待解问题（$\bm{Q}_{\text{wake}}$），Key 是海马体尖波涟漪重放索引（$\bm{K}_{\text{hipp}}$），Value 是新皮层长期权重（$\bm{V}_{\text{cort}}$）。
 
 \subsubsection{Scaled Glymphatic Dot-Product Sleep}
 
-我们把核心计算单元命名为\textbf{缩放类淋巴点积睡眠机制}（如图~\ref{fig:sleep-mechanisms} 左图）：
+我把夜间最核心的计算单元叫做\textbf{缩放类淋巴点积睡眠机制}（图~\ref{fig:sleep-mechanisms} 左图）：
 \begin{equation}
   \mathrm{Sleep}(\bm{Q}_{\text{wake}}, \bm{K}_{\text{hipp}}, \bm{V}_{\text{cort}})
   = \mathrm{softmax}\!\left(\frac{\bm{Q}_{\text{wake}}\bm{K}_{\text{hipp}}^{\top}}{\sqrt{d_{\text{SWS}}}} + \bm{M}_{\text{3AM}}\right)\bm{V}_{\text{cort}}
   \label{eq:sdps}
 \end{equation}
-其中 $\bm{Q}_{\text{wake}} \in \mathbb{R}^{n \times d_k}$ 是清醒 $n$ 小时攒下的情景经历，$\bm{K}_{\text{hipp}} \in \mathbb{R}^{n \times d_k}$ 是海马体标记的重放索引~\cite{diekelmann2010,rasch2013}，$\bm{V}_{\text{cort}} \in \mathbb{R}^{n \times d_v}$ 是新皮层长期表征，$d_{\text{SWS}}$ 是慢波睡眠开启的有效类淋巴缩放维度。
+其中 $\bm{Q}_{\text{wake}}, \bm{K}_{\text{hipp}} \in \mathbb{R}^{n\times d_k}$ 分别装载清醒 $n$ 小时经历与海马体重放索引~\cite{diekelmann2010,rasch2013}，$\bm{V}_{\text{cort}}\in\mathbb{R}^{n\times d_v}$ 为皮层表征，分母 $d_{\text{SWS}}$ 是慢波睡眠撑开的类淋巴缩放维度。
 
-为什么分子必须除以 $\sqrt{d_{\text{SWS}}}$\footnote{呼应 Vaswani 等人~\cite{vaswani2017} 同号缩放脚注：设 $\bm{q},\bm{k}$ 分量独立、零均值、方差 $\sigma^2$，则内积 $\bm{q}\cdot\bm{k}=\sum_{j=1}^{d_k} q_j k_j$ 零均值、方差 $d_k\sigma^4$；清醒越久噪声推高 $\sigma^2$，把 softmax 压进零梯度死区，需慢波扩张间质维度 $d_{\text{SWS}}$ 并除以 $\sqrt{d_{\text{SWS}}}$ 恢复有效梯度。}？因为清醒一整天，代谢废物和饱和突触会把点积越推越高，直接把 softmax 顶进梯度死区，这时候半夜随便一条噪音，权重都能被拉满。慢波睡眠（SWS）干的活，就是把分母撑大。Xie 等人~\cite{xie2013} 在活体小鼠皮层实测发现，自然睡眠让脑间质体积分数 $\alpha$ 从清醒时的 $14.1\%$ 涨到睡眠时的 $23.4\%$，扩张超过 $60\%$，清醒态被压掉九成五的脑脊液对流瞬间放开，$\beta$-淀粉样蛋白清除提速两倍。换成生活单位，脑间质撑开这么多，相当于夜里把堵死的六车道拓宽成十车道，清运车快了一倍。小鼠实验不能原样硬套人身上，但 Fultz 等人~\cite{fultz2019} 的人类高速 EEG--fMRI 已经接上了，人一进深度 NREM 慢波，脑血流周期性回撤，把脑脊液一波波抽进脑室冲刷。砍掉慢波缩放，海马体第二天立刻饱和，Yoo 等人~\cite{yoo2007b} 证实，整夜不睡会让情景识别记忆辨别力 $d'$ 下降 $19\%$（对照组 $2.58$ 跌至剥夺组 $2.17$），双侧后海马体明显熄火。
+为什么分子必须除以 $\sqrt{d_{\text{SWS}}}$\footnote{对标 Vaswani 等人~\cite{vaswani2017} 缩放脚注。设 $\bm{q},\bm{k}$ 分量独立、零均值、方差 $\sigma^2$，则内积 $\bm{q}\cdot\bm{k}=\sum_{j=1}^{d_k} q_j k_j$ 均值为零、方差 $d_k\sigma^4$；清醒越久噪声推高 $\sigma^2$ 把 softmax 压进零梯度死区，须靠慢波扩张 $d_{\text{SWS}}$ 并除以 $\sqrt{d_{\text{SWS}}}$ 拉回梯度。}？因为熬完一整天，代谢废物和饱和突触把内积方差越推越高。softmax 被顶进梯度死区后，半夜随便来条噪音权重都能拉满。慢波睡眠干的活就是撑大分母。Xie 等人~\cite{xie2013} 在活体小鼠皮层测出，自然睡眠把脑间质体积分数 $\alpha_{\text{ISF}}$ 从清醒的 $14.1\%$ 撑到 $23.4\%$，扩张超 $60\%$，$\beta$-淀粉样蛋白清除提速两倍。换成生活单位，相当于夜里把堵死的六车道拓宽成十车道，清运车快了一倍。
 
-公式里的 $\bm{M}_{\text{3AM}} \in \{0, -\infty\}^{n \times n}$ 是\textbf{防凌晨三点刷手机掩码}。躺下以后偷看发光屏、凌晨两点半摸手机刷 K 线或弹窗推送，这些非法 token 在 softmax 之前一律赋值为 $-\infty$~\cite{chang2015}，权重直接清零，连进夜间重放的门票都不给。
+小鼠数据不能原样套给人类，但是人类实证早就接上棒了。Fultz 等人~\cite{fultz2019} 用高速 EEG--fMRI 拍到，人沉进深度 NREM 慢波后，脑血流周期性回撤，把脑脊液一波波抽进脑室冲刷。要是硬砍掉慢波缩放，海马体第二天立刻堵死。Yoo 等人~\cite{yoo2007b} 测出整夜不睡让情景记忆编码缩水 $19\%$（识别辨别力 $d'$ 从 $2.58$ 跌到 $2.17$）。式~\eqref{eq:sdps} 的 $\bm{M}_{\text{3AM}} \in \{0,-\infty\}^{n\times n}$ 就是\textbf{防凌晨三点刷手机掩码}，半夜偷看屏幕推送一律赋成 $-\infty$~\cite{chang2015}，连入场门票都不给。
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig2_sleep_mechanisms}
-  \caption{(left) Scaled Glymphatic Dot-Product Sleep (Eq.~\ref{eq:sdps}). (right) Multi-Stage Ultradian Sleep (Eq.~\ref{eq:multistage}) runs $h=4$ orthogonal biological stages (N1, N2, N3 SWS, REM) in parallel subspaces across $N=5\text{--}6$ cycles.}
+  \scalebox{0.84}{\input{figures/fig2_sleep_mechanisms}}
+  \caption{(left) Scaled Glymphatic Dot-Product Sleep (Eq.~\eqref{eq:sdps}). (right) Multi-Stage Ultradian Sleep (Eq.~\eqref{eq:multistage}) runs $h=4$ orthogonal biological stages (N1, N2, N3 SWS, REM) in parallel subspaces across $N=5\text{--}6$ cycles.}
   \label{fig:sleep-mechanisms}
 \end{figure}
 
 \subsubsection{Multi-Stage Ultradian Sleep}
 
-只跑单一深度的昏睡不够，大脑需要把表征投射到 $h=4$ 个正交生理子空间里协同作业（图~\ref{fig:sleep-mechanisms} 右图）：
+光靠单一深度昏睡救不了大脑，皮层必须把表征投射到 $h=4$ 个正交生理子空间协同作业（图~\ref{fig:sleep-mechanisms} 右图）：
 \begin{align}
-  \mathrm{MultiStage}(\bm{Q}, \bm{K}, \bm{V}) &= \mathrm{Concat}(\mathrm{stage}_1, \dots, \mathrm{stage}_h)\bm{W}^{O} \nonumber \\
+  \mathrm{MultiStage}(\bm{Q}, \bm{K}, \bm{V}) &= \mathrm{Concat}(\mathrm{stage}_1, \dots, \mathrm{stage}_h)\bm{W}^{O} \nonumber \\*
   \text{where}\quad \mathrm{stage}_i &= \mathrm{Sleep}(\bm{Q}\bm{W}_i^{Q},\, \bm{K}\bm{W}_i^{K},\, \bm{V}\bm{W}_i^{V})
   \label{eq:multistage}
 \end{align}
-其中参数矩阵满足 $\bm{W}_i^{Q}, \bm{W}_i^{K} \in \mathbb{R}^{d_{\text{model}} \times d_k}$、$\bm{W}_i^{V} \in \mathbb{R}^{d_{\text{model}} \times d_v}$ 及 $\bm{W}^{O} \in \mathbb{R}^{h d_v \times d_{\text{model}}}$（取 $d_k = d_v = d_{\text{model}}/h$，总开销与单头全维相当）。这四个头分工很清楚。$\mathrm{stage}_1$（N1）负责感官门控和皮层脱耦；$\mathrm{stage}_2$（N2）发射睡眠纺锤波和 K 复合波，巩固程序性技能并挡住杂音；$\mathrm{stage}_3$（N3 / SWS）在低胆碱能环境下用高幅慢波驱动类淋巴冲刷~\cite{xie2013,fultz2019}，配合尖波涟漪把短期海马体记忆搬运到新皮层~\cite{diekelmann2010,rasch2013}；$\mathrm{stage}_4$（REM）在高胆碱能 $\theta$ 节律、蓝斑去甲肾上腺素静默的窗口里，负责修好内侧前额叶（mPFC）对杏仁核的刹车线~\cite{yoo2007a,krause2017}，顺手把白天八竿子打不着的线索揉成跨界顿悟~\cite{wagner2004}。
+其中投影矩阵满足 $\bm{W}_i^{Q},\bm{W}_i^{K}\in\mathbb{R}^{d_{\text{model}}\times d_k}$、$\bm{W}_i^{V}\in\mathbb{R}^{d_{\text{model}}\times d_v}$ 与 $\bm{W}^{O}\in\mathbb{R}^{h d_v\times d_{\text{model}}}$，取 $d_k=d_v=d_{\text{model}}/h$。这四个头各干各的活，缺一个都不行。前半程的 $\mathrm{stage}_1$（N1）先切断感官杂音，$\mathrm{stage}_2$（N2）靠纺锤波巩固技能、挡住外界干扰。真正干重活的是后两头。$\mathrm{stage}_3$（N3 / SWS）驱动类淋巴冲刷~\cite{fultz2019,xie2013}，把海马体临时记忆搬进皮层~\cite{diekelmann2010,rasch2013}。$\mathrm{stage}_4$（REM）则趁去甲肾上腺素静默窗口，把前额叶对杏仁核的刹车接牢~\cite{krause2017,yoo2007a}，顺手把八竿子打不着的线索揉成跨界顿悟~\cite{wagner2004}。
 
-很多人觉得每晚从 8 小时砍到 5.5 小时，账面上少了两个半小时、顶多算三成出头。不是，说错了，根本不是按比例少三成。因为 N3 慢波扎堆在前半夜，REM 大头全排在最后两个周期。早上提前 2.5 小时硬爬起来，等于把第四个情绪与顿悟头直接拔掉了一大半。
+很多人算睡眠有个致命错觉，觉得八小时砍到五个半小时顶多丢三成。不是，说错了，根本不是按比例少三成。因为 N3 慢波扎堆在前半夜，REM 大头全排在后半夜最后两个周期。早上提前两个半小时硬爬起来，等于把负责情绪刹车和顿悟的第四个头直接拔掉大半。
 
-\subsubsection{Applications of Sleep in our Model}
+\subsubsection{Applications of Sleep in the Architecture}
 
-照着 Vaswani 等人~\cite{vaswani2017} 的三处调用方式，SleepFormer 也把睡眠注意力放在三个位置。
+那这套睡眠注意力在一天里到底插在哪三个位置？刚好对上 Vaswani 等人~\cite{vaswani2017} 的三处调用。
 \begin{itemize}
-  \item 在\textbf{海马体---新皮层跨层重放}中，Query 来自夜间解码器当前状态，Key 和 Value 来自白天编码器打包的情景记忆，让每个周期都能把白天经历重新对齐到长期知识网~\cite{diekelmann2010,rasch2013}。
-  \item 在\textbf{日间自编码层}中，Query、Key、Value 全来自当天实时输入，受限于前文说的那点碳基工作内存，同时塞进多路新闻、语音对话和盘面跳动时，注意力权重很容易互相打架。
-  \item 在\textbf{夜间掩码自睡眠层}中，自注意力通过 $\bm{M}_{\text{3AM}}$ 屏蔽一切夜间外部屏幕信号，保证内源振荡闭环完整跑通~\cite{chang2015}（见图~\ref{fig:sleep-mechanisms} 左图）。
+  \item 在\textbf{海马体---新皮层跨层重放}中，Query 来自夜间解码器当前周期，Key 和 Value 来自白天编码器。它把零碎经历对齐进长期知识网，这才是睡一觉突然想明白的真正原因~\cite{diekelmann2010,rasch2013}。
+  \item 在\textbf{日间自编码层}中，Query、Key、Value 全来自实时输入。受限于 20\,MB 内存，脑子同时塞进语音、快讯和行情时权重全在打架，清醒态根本理不顺。
+  \item 在\textbf{夜间掩码自睡眠层}中，通过 $\bm{M}_{\text{3AM}}$ 挡掉一切凌晨屏幕推送~\cite{chang2015}，让内源慢波和 REM 闭环完整跑完（图~\ref{fig:sleep-mechanisms} 左图）。
 \end{itemize}
 
 \subsection{Position-wise Synaptic Homeostasis Feed-Forward Networks}
+\label{sec:shy-ffn}
 
-在每个周期的注意力子层之上，SleepFormer 运行一层逐位置突触稳态前馈网络，直接对应 Tononi 和 Cirelli~\cite{tononi2014} 提出的\textbf{突触稳态假说（SHY）}：
+每个周期的注意力子层之上，SleepFormer 还挂着一层突触稳态前馈网络，对应 Tononi 和 Cirelli~\cite{tononi2014} 的\textbf{突触稳态假说（SHY）}：
 \begin{equation}
-  \mathrm{SHY\text{-}FFN}(\bm{x}) = \max\!\left(0,\; \bm{x}\bm{W}_{\text{pot}} - \bm{\theta}_{\text{down}}\right)\bm{W}_{\text{cort}} + \bm{b}_{\text{base}}
+\begin{aligned}
+  \mathrm{SHY\text{-}FFN}(\bm{x}) &= \max\!\left(0,\; \bm{x}\bm{W}_{\text{pot}} - \bm{\theta}_{\text{down}}\right)\bm{W}_{\text{cort}} + \bm{b}_{\text{base}} \\
+  \bm{x}_{\ell+1} &= \mathrm{GlymphNorm}\!\left(\bm{x}_\ell + \mathrm{Dropout}_{\text{phone}}\!\left(\mathrm{Sublayer}(\bm{x}_\ell)\right)\right)
+\end{aligned}
   \label{eq:shy-ffn}
 \end{equation}
-配合周期 $\ell$ 残差更新 $\bm{x}_{\ell+1} = \mathrm{GlymphNorm}\!\left(\bm{x}_\ell + \mathrm{Dropout}_{\text{phone}}(\mathrm{Sublayer}(\bm{x}_\ell))\right)$，其中皮层状态 $\bm{x}_\ell \in \mathbb{R}^{d_{\text{model}}}$，$\bm{W}_{\text{pot}} \in \mathbb{R}^{d_{\text{model}} \times d_{\text{ff}}}$ 刻画白天突触增强，$\bm{\theta}_{\text{down}} \in \mathbb{R}^{d_{\text{ff}}}$ 为下调阈值，$\bm{W}_{\text{cort}} \in \mathbb{R}^{d_{\text{ff}} \times d_{\text{model}}}$ 与 $\bm{b}_{\text{base}} \in \mathbb{R}^{d_{\text{model}}}$ 将高信噪比记忆回写至皮层基线。白天学习和情绪波动会抬高代谢账单、压塌信噪比。哪怕平时自诩脑子里只有先进生产力和 Token 流速，晚上手欠点开一个抵押车微短剧，心里想着「就再看一集」，结果一不小心连刷 50 集，开倍速都烧掉半小时，真就 suck into this。夜间 SHY-FFN 就像带阈值 $\bm{\theta}_{\text{down}}$ 的 ReLU 闸门，高权重关键判断稳稳过线，微短剧和一分钟 K 线毛刺之类的弱噪音减完阈值直接归零。醒来脑子轻快，就是因为垃圾权重被剪干净了。
+皮层状态 $\bm{x}_\ell\in\mathbb{R}^{d_{\text{model}}}$ 经日间突触增强 $\bm{W}_{\text{pot}}$、下调阈值 $\bm{\theta}_{\text{down}}$ 与皮层回写 $(\bm{W}_{\text{cort}},\bm{b}_{\text{base}})$ 完成稳态修剪。白天只要醒着，各种刺激就会疯狂推高突触能耗。我平时自诩脑子里只琢磨先进生产力和 Token 流速，结果有天手欠点开一个抵押车微短剧。想着「就再多看一集」，一不小心连刷五十多集，开倍速都烧掉半小时，真就 suck into this。夜里的 SHY-FFN 就像带阈值的 ReLU 闸门，核心判断稳稳过线，微短剧和分钟线毛刺减完阈值直接归零，醒来脑子才轻快。
 
 \subsection{Hippocampal Embeddings and Morning Clarity Softmax}
+\label{sec:emb}
 
-编码器底部用海马体情景嵌入把白天体验映射进皮层维度，解码器顶部用线性层加早晨清醒度 Softmax 输出次日认知状态概率。很多人习惯通宵赶工完第二天再学新东西，但是 Newbury 等人~\cite{newbury2021} 总结五十年文献的双重元分析直接泼了冷水。学习\emph{之前}整夜缺觉，对记忆编码的破坏效应量高达 Hedges' $g = 0.621$，而学习\emph{之后}缺觉是 $g = 0.277$。也就是说，前一晚没睡好，海马体嵌入层本身就是堵死的，第二天就算把研报翻烂，真正写进脑子的也比睡饱的人少一大块，跟 Yoo 等人~\cite{yoo2007b} 测出来的记忆编码缩水完全对得上。
+剪完垃圾权重还得看第二天能不能写进新东西。编码器底部靠海马体嵌入映射白天体验，解码器顶部靠早晨清醒度 Softmax 输出次日认知状态。很多人习惯通宵赶活第二天硬啃研报，但是 Newbury 等人~\cite{newbury2021} 总结五十年的双重元分析泼了冷水。学习\emph{之前}整夜缺觉，对记忆编码的破坏高达 Hedges' $g = 0.621$，而学习\emph{之后}缺觉只有 $g = 0.277$。也就是说，前一晚没睡好，海马体嵌入层本身就是堵死的，跟 Yoo 等人~\cite{yoo2007b} 的缩水完全对得上。
 
 \subsection{Circadian Positional Encoding}
+\label{sec:circadian}
 
-纯自睡眠架构本身没有内置时钟，必须往输入里注入昼夜节律位置编码。我们把 Borb\'ely 经典的\textbf{双过程睡眠调节模型}~\cite{borbely1982,borbely2016}，写成正弦位置编码 Process $C$ 与稳态睡眠压力 Process $S$ 的耦合方程：
+纯自睡眠架构没有内置挂钟，必须注入昼夜节律位置编码。我把 Borb\'ely 的\textbf{双过程模型}~\cite{borbely1982,borbely2016}写成正弦 Process $C$ 与稳态睡眠压力 Process $S$ 的耦合方程（用 $\tilde{t}_c, \Delta\tilde{t}, \Pi_i$ 区分于宏观年份 $t, T$）：
 \begin{subequations}
 \begin{align}
-  C(t, 2i) &= \sin\!\left(\frac{2\pi(t - \phi_{\text{DLMO}})}{T_i}\right), \qquad
-  C(t, 2i+1) = \cos\!\left(\frac{2\pi(t - \phi_{\text{DLMO}})}{T_i}\right)
-  \label{eq:proc-c} \\
-  S(\Delta t) &= \begin{cases}
-    S_{\max} - (S_{\max} - S_0)\, e^{-\Delta t/\tau_w}, & \text{清醒期（腺苷累积）} \\
-    S_{\min} + (S_{\text{onset}} - S_{\min})\, e^{-\Delta t/\tau_s}, & \text{整块 NREM 睡眠期（慢波耗散）}
+  C(\tilde{t}_c, 2i) &= \sin\!\left(\frac{2\pi(\tilde{t}_c - \phi_{\text{DLMO}})}{\Pi_i}\right), \qquad
+  C(\tilde{t}_c, 2i+1) = \cos\!\left(\frac{2\pi(\tilde{t}_c - \phi_{\text{DLMO}})}{\Pi_i}\right)
+  \label{eq:proc-c} \\[2pt]
+  S(\Delta\tilde{t}) &= \begin{cases}
+    S_{\max} - (S_{\max} - S_0)\, e^{-\Delta\tilde{t}/\tau_w}, & \text{清醒期（腺苷累积，}\tau_w \approx 18.2\,\text{h）} \\
+    S_{\min} + (S_{\text{onset}} - S_{\min})\, e^{-\Delta\tilde{t}/\tau_s}, & \text{整块 NREM（慢波耗散，}\tau_s \approx 4.2\,\text{h）}
   \end{cases}
   \label{eq:proc-s}
 \end{align}
 \end{subequations}
-其中 $t$ 为时钟时刻，$i$ 为频带索引，视交叉上核（SCN）基频 $T_0 = 24.0\,\text{h}$，超昼夜谐波 $T_1 = 1.5\,\text{h}$，相位锚点为暗光褪黑素起点 $\phi_{\text{DLMO}}$；式~(\ref{eq:proc-s}) 中 $\Delta t \ge 0$ 为当前状态持续小时数，$S_{\max}, S_{\min}$ 为稳态上下渐近线，$S_0, S_{\text{onset}}$ 为晨醒与入睡初值，$\tau_w, \tau_s$ 为清醒累积与慢波耗散时间常数。睡前拿发光屏糊脸或强行夏令时拨表（见表~\ref{tab:ablations} 第 (E) 行），都会让位置编码直接漂移。Chang 等人~\cite{chang2015} 在两周住院交叉试验中测出，睡前看四小时 452\,nm 蓝光电子屏，对比纸质书把褪黑素压低 $55.12\%$，把 $\phi_{\text{DLMO}}$ 推迟超过 $1.5$ 小时，入睡多拖十分钟，REM 也跟着缩水。硅谷顶级 AI 实验室高管嘴上说「睁着一只眼睛睡觉」盯产能，真关了灯把屏幕贴在眼前熬，视交叉上核该推迟照样推迟。
+其中视交叉上核基频周期 $\Pi_0 = 24.0\,\text{h}$，超昼夜谐波 $\Pi_1 = 1.5\,\text{h}$，相位锚点为暗光褪黑素起点 $\phi_{\text{DLMO}}$。$S_{\max},S_{\min}$ 为稳态睡眠压力上下限，$S_0,S_{\text{onset}}$ 分别为清醒与入睡初值。睡前拿发光屏糊脸，位置编码立刻漂移。Chang 等人~\cite{chang2015} 测出睡前看四小时 452\,nm 蓝光屏，对比纸质书把褪黑素压低 $55.12\%$、$\phi_{\text{DLMO}}$ 推迟超一个半小时、REM 砍掉近十二分钟。硅谷高管嘴上说「睁着一只眼睛睡觉」，真关灯贴屏熬夜，生物钟该漂移照样漂移。
 
 \section{Why Self-Sleep}
 \label{sec:why}
 
-为什么非得整块自睡眠不可？把四种护脑方案拉到白板上算三笔账就清楚了，一晚花多少代谢和钱、中间要手动折腾几回，以及从白天编码到夜里清完代谢垃圾要走多长的路径（表~\ref{tab:complexity}，对比维度照搬 Vaswani 等人~\cite{vaswani2017} 第四节）。
+微观机制讲透了，把四种护脑方案按 Vaswani 等人~\cite{vaswani2017} 第四节的三个维度拉到白板上算账，差距才真正吓人（表~\ref{tab:complexity}）。
 
 \begin{table}[t]
   \caption{Maximum consolidation path lengths, per-night metabolic/pharmacological complexity, and minimum sequential intervention operations for cognitive maintenance layers (mirroring Vaswani et al.~\cite{vaswani2017}, Table~1). $n$ denotes waking duration (h), $d$ cortical representation load, $k$ weekend catch-up stride (days), and $r$ restricted nap window (10--20\,min).}
   \label{tab:complexity}
   \centering
   \footnotesize
-  \renewcommand{\arraystretch}{1.08}
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.50cm} c c c >{\raggedright\arraybackslash}X}
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.45cm} c c c >{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Layer Type} & \textbf{Cost / Night} & \textbf{Seq. Ops} & \textbf{Max Path} & \textbf{Verified Empirical Limit} \\
     \midrule
     Self-Sleep (NREM+REM) & $O(1)$ (\$0) & $O(1)$ & $O(1)$ & 需 7--9\,h 暗室依从性~\cite{hirshkowitz2015} \\
-    \addlinespace[2.5pt]
-    Caffeine / Stimulant Loop & $O(n \cdot d^2)$ & $O(n)$ & $O(n)$ & 仅遮蔽 $A_{2A}$~\cite{landolt2008}；T$-$6\,h 砍 1.1--1.2\,h~\cite{drake2013} \\
-    \addlinespace[2.5pt]
-    Weekend Catch-Up Conv & $O(k \cdot n \cdot d^2)$ & $O(1)$ & $O(\log_k n)$ & 胰岛素敏感性 $-9\%$\,--\,$-27\%$~\cite{depner2019}；3 晚难复原~\cite{belenky2003} \\
-    \addlinespace[2.5pt]
+    \addlinespace[1.8pt]
+    Caffeine / Stimulant Loop & $O(n \cdot d^2)$ & $O(n)$ & $O(n)$ & 仅遮蔽 $A_1/A_{2A}$~\cite{landolt2008}；T$-$6\,h 砍 1.1--1.2\,h~\cite{drake2013} \\
+    \addlinespace[1.8pt]
+    Weekend Catch-Up Conv & $O(k \cdot n \cdot d^2)$ & $O(1)$ & $O(\log_k n)$ & 胰岛素敏感性 $-9\%$ 至 $-27\%$~\cite{depner2019}；3 晚难复原~\cite{belenky2003} \\
+    \addlinespace[1.8pt]
     Power Nap (Restricted) & $O(r \cdot n \cdot d)$ & $O(1)$ & $O(n/r)$ & 10\,min 撑 155\,min；30\,min 致惯性~\cite{brooks2006} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-表~\ref{tab:complexity} 一眼就能看明白，全表只有完整自睡眠把三项复杂度同时压到 $O(1)$，而且每晚标价零美元。咖啡因循环隔三四个小时就得续杯，顺序操作越叠越多，最大路径跑到 $O(n)$，照样清不掉 $\beta$-淀粉样蛋白；周末跨步补觉的代谢账单白白乘上节律错位因子 $k$；短午睡连深层突触重排的门都够不着。顺带一提，纯自睡眠还有个副产物是更可解释，我们在附录（图~\ref{fig:viz-longrange}--\ref{fig:viz-rem-insight}）里，画出了跨夜因果链路、指代修复和双头分工的示意权重分布。
+扫一眼表~\ref{tab:complexity}，只有完整自睡眠把三项复杂度同时压到 $O(1)$，而且每晚标价零美元。咖啡因循环隔几小时续杯，顺序操作叠成 $O(n)$ 照样清不掉 $\beta$-淀粉样蛋白。周末补觉乘上节律错位因子 $k$，短午睡连深层突触重排都够不着。纯自睡眠还特别好解释，我在附录（图~\ref{fig:viz-longrange}--\ref{fig:viz-rem-insight}）画出了跨夜因果链路、指代修复和双头分工的示意权重图。
 
-你算一下现实的时间账。一年总共 8,760 小时，金融市场里其实九成甚至 $98\%$ 都是垃圾时间，策略就一句，No work, nothing to do。乘出来有 8,585 小时全是噪音，真正决定大方向的窗口一年算下来才 175 小时，摊到每周也就三小时出头。美股下半夜本来用不着硬盯，定方向往往就在开盘头一两小时。直播里最爱说四个字，别太微观，方向定了就别趴在分钟线上计较一时得失。但是新手最受不了没事干，半夜刷各种分析看得热血沸腾，因为人都在看自己想看的东西。
+别光看大 $O$ 符号，咱们放到现实里算一笔时间账。一年 8,760 小时，市场里九成甚至 $98\%$ 都是垃圾时间，碰到这种日子我就一句策略，No work, nothing to do。真正定大方向的窗口一年才 175 小时，摊到每周三小时出头。美股下半夜本来不用硬盯，波动全在开盘头一两小时。我直播最爱说别太微观，方向定了别趴分钟线上折腾。但是初学者受不了没事干，半夜刷分析看得热血沸腾，因为人都在看自己想看的东西。
 
-你记住，算了你记不住，反正不睡够就是拿 $O(n^2)$ 的夜间焦虑去换 $O(1)$ 的垃圾噪音。
+你记住，算了你记不住，反正不睡够就是拿 $O(n^2)$ 的夜间焦虑去换 $O(1)$ 的无用噪音。
 
-为什么很多人明知绝大部分时间是噪音还是闭不上眼？我觉得原因往往不在行情，在仓位结构。拿着无杠杆宽基或核心现货，盘面怎么抖都能踏实睡大觉，用上「早睡战法」，free your hand，不参加乱战；可一旦开了不休市的杠杆合约，或者去碰带 12 小时时差的三倍杠杆产品，夜里随时担心插针爆仓，或者半夜接券商追保电话，那确实一秒不敢睡。仓位自己就把你绑在盘面上了，真要半夜盯着爆仓线，卧室遮得再黑、床垫买得再贵，该睁眼照样睁眼。
+既然绝大部分时间都是噪音，为什么那么多人还是闭不上眼？我觉得原因往往不在行情，在仓位结构。拿着无杠杆宽基或核心现货，盘面怎么抖都能用「早睡战法」踏实睡觉，free your hand，不参加乱战。但是一旦开了杠杆合约，或者碰十二小时时差的三倍杠杆产品，夜里怕插针清算或接追保电话，确实一秒不敢睡。说到这儿其实不光盘面这样。就像马斯克那句大实话，眼前已经扑过来百米高的 AI 海啸。这时还弯腰在海滩捡塑料瓶、靠熬夜拼手工工时，放进全生命周期里同样是最亏的买卖。
 
-\section{Training}
+\section{Training: From Hibernation to Machine-Leveraged Activation}
 \label{sec:train}
 
-\subsection{Training Data and Sleep Debt Batching}
+道理全通了，真正卡住多数人的地方是怎么把 SleepFormer 搬进自己卧室，再从冬眠期平滑切进 $t^*$ 之后的苏醒期。
 
-SleepFormer 没法拆成碎片训，最关键的超参就是\textbf{整块批处理}（Consolidated Batching）。白天喂进来的训练样本很普通，无非是清醒十四到十六小时里的感官、研报和盘面输入。按美国国家睡眠基金会共识~\cite{hirshkowitz2015}，成年人每晚需要七到九小时连续睡眠；把 8 小时拆成 4 段 2 小时打盹不行，刚要往下钻到慢波或后半夜 REM，闹钟就把你拽醒了。
+\subsection{Training Data, Consolidated Batching, and Regime Transition}
+\label{sec:batching}
 
-还有穿戴设备实测出来的坑。有人给手腕上的 Apple Watch 定了死规矩，认证睡眠不到 8 小时就不下床；可真要凑够认证满八小时零几分，扣掉入睡等待和夜里微觉醒，在床上往往得躺足十几个小时。所以我们把大睡版在床时间窗定到九到十小时以上。
+SleepFormer 最忌讳拆成碎片训，核心超参叫\textbf{整块批处理}（Consolidated Batching）。白天喂进来的样本就是清醒十四到十六小时的感官、研报和盘面。按国家睡眠基金会共识~\cite{hirshkowitz2015}，成年人每晚需七到九小时连续睡眠。把八小时切成四段两小时打盹绝对不行，大脑刚钻进慢波或 REM，闹钟就把你拽醒了。
 
-\subsection{Bedroom Hardware and Schedule}
+就算铁了心睡满整块八小时，戴上手表测一遍还有个大坑。我给自己定过死规矩，Apple Watch 认证睡眠不到八小时不下床。真按表卡下来，扣掉入睡等待和微觉醒，想认证满八小时零几分，在床上往往得躺足十几个小时。结合模型求解，我把战略冬眠期（Regime I）的在床窗定到九个半到十个半小时。越过 $t^*$ 进入苏醒期（Regime II）再回落到八到八个半小时，绝不跌回六小时缺觉坑里。
 
-Vaswani 等人~\cite{vaswani2017} 训 Transformer 用了八张 P100 GPU 跑三天半。相比之下，SleepFormer 的机房配置省事得多，一张卡不用买，也不用排队四年等并网和变压器，硬件账单直接归零。唯一门槛是一间光照低于 $3\,\text{lux}$ 的暗室、一张安静的床，再把空调压到二十摄氏度上下，相当于给肉身配一套简易液冷。基础版每晚跑 5 个周期，大睡版跑 6 个周期，大睡理论的激进派干脆照 12 小时睡。
+\subsection{Bedroom Hardware and Sleeping-Boss Machine Delegation}
+\label{sec:hardware}
 
-那夜里的活谁干？交给 AI 啊。睡前给 Codex 或后台 Agent 下好 50 个调研和代码任务，人关灯进被窝。醒来一看每月 20 美元的套餐只交出 48 个，还能笑着骂一句「生产队的驴都不能这么休息」，总比自己通宵熬成驴强。以前天天熬夜折腾模型工具到天亮，现在反过来让硅基干通宵、碳基睡大觉，我觉得这才叫正常分工。
+Vaswani 等人~\cite{vaswani2017} 训 Transformer 用了八张 P100 GPU 跑三天半。轮到 SleepFormer，机房开销直接归零，不用买卡也不用等并网。唯一门槛是低于 $3\,\text{lux}$ 的暗室、安静的床，空调压到 $20\,^\circ\text{C}$ 上下，相当于给肉身配简易液冷。
+
+那问题立刻来了，我关灯睡十个小时，夜里的活谁干？答案就俩字，硅基。人睡大觉、机器当驴早不是科幻，在 Codex 里敲个 \texttt{go}、Claude Code 里敲个 \texttt{loop}，一宿就能吐出完整项目。睡前给后台代理丢五十个任务，设好 R 级提醒，除非前沿模型午夜发布否则别吵我。第二天醒来，哪怕二十美元套餐只干完四十八个，还能笑着骂一句「生产队的驴都不能这么休息」。扎克伯格都把自己做成 AI Skill 了，他在睡觉时，智能体替他给全球高管回邮件指路。
+
+往深了看，这种「人当老板、机器当驴」的分工正在改写生产关系。你就想想，硅基以后会是碳基多少倍？未来智能体要吃掉全球九成九以上的 Token，体量是人类上千倍，圈里甚至热议过上万智能体数十小时围攻陈年数学猜想的实验。以前咱们住的房子叫房地产，以后硅基员工住的房子就叫存储。顶级硅基住 HBM 和高带宽闪存，次一点住 DRAM 大平层，穷一点挤 HDD 两室一厅，还有九成思考过程里的 thinking budget 连进缓存的资格都没有。
+
+落到我自己的日常里，键盘前的组织方式早变了。我现在不想招一堆 HR 管人，一周 168 小时对应 168 份 Token Usage，这就是总 Salary Budget。我觉得这叫「AI 在手，古法在心」，脏活重活全扔给 AI 跑百倍，我只管保住身体和头脑灵光。
+
+不过这话我先收回一半，免得把外包吹成无脑躺平。最近我用 AI 越顺手越发现一个真问题，AI 把思考全替我做了，我本人好像有点变傻了。AI 做事够快了，往后唯一的天花板，是你那颗清醒的脑袋还敢不敢想、能不能把宏大目标精准说出来。我多睡两小时压根不图躺成植物人，只图把 20\,MB 内存从杂活里腾出来。先把身体和这份头脑灵光留住，剩下的执行反正 AI 之后会帮你填平。
 
 \subsection{Optimizer}
+\label{sec:optimizer}
 
-致敬 Vaswani 等人~\cite{vaswani2017} 基于 Adam~\cite{kingma2015} 设计的预热学习率曲线，我们用两个方程刻画次日认知学习率 $\eta_{\text{cog}}(t_{\text{wake}})$ 随清醒时间 $t_{\text{wake}}$、累积清醒债的衰减，以及睡前咖啡因对腺苷信号的遮蔽：
+睡饱醒来，大脑也不会在睁眼第一秒满血。就像 Vaswani 等人~\cite{vaswani2017} 给 Adam~\cite{kingma2015} 配四千步线性预热，人刚起床头二十分钟也有睡眠惯性。我用两个方程刻画次日无量纲学习率 $\eta_{\text{day}}(\tilde{t}_{\text{wake}})$ 随清醒债的衰减，以及睡前咖啡因对腺苷信号的遮蔽：
 \begin{subequations}
 \begin{align}
-  \eta_{\text{cog}}(t_{\text{wake}}) &= d_{\text{model}}^{-0.5} \cdot \min\!\left(t_{\text{wake}}^{-0.5},\; t_{\text{wake}} \cdot \tau_{\text{inertia}}^{-1.5}\right) \cdot \exp\!\left(-\lambda_{\text{debt}} \sum_{k=1}^{D} \max\!\left(0,\, W_k - W_c\right)\right)
-  \label{eq:lr} \\[4pt]
-  A_{\text{eff}}(t_{\text{bed}}) &= A_{\text{true}}(t_{\text{bed}}) \cdot \left(1 - \frac{C_0 \cdot 2^{-(t_{\text{bed}} - t_{\text{caf}})/t_{1/2}}}{K_d + C_0 \cdot 2^{-(t_{\text{bed}} - t_{\text{caf}})/t_{1/2}}}\right)
+  \eta_{\text{day}}(\tilde{t}_{\text{wake}}) &= \tau_{\text{inertia}}^{0.5}\,\min\!\left(\tilde{t}_{\text{wake}}^{-0.5},\; \tilde{t}_{\text{wake}}\,\tau_{\text{inertia}}^{-1.5}\right) \cdot \exp\!\left(-\lambda_{\text{debt}}^{\text{day}} \sum_{k=1}^{D} \max\!\left(0,\, u_k - W_c\right)\right)
+  \label{eq:lr} \\[2pt]
+  A_{\text{eff}}(\tilde{t}_{\text{bed}}) &= A_{\text{true}}(\tilde{t}_{\text{bed}})\cdot\left(1 - \frac{C_{\text{bed}}}{K_d + C_{\text{bed}}}\right), \qquad
+  C_{\text{bed}} = C_0 \cdot 2^{-(\tilde{t}_{\text{bed}} - \tilde{t}_{\text{caf}})/t_{1/2}}
   \label{eq:caf}
 \end{align}
 \end{subequations}
-式~(\ref{eq:lr}) 里，$d_{\text{model}}$ 为皮层维度，$\tau_{\text{inertia}}$ 是晨起睡眠惯性预热期，刚睁眼头 20 分钟别急着做重大决策，等前额叶线性预热完再上阵；$W_k$ 为第 $k$ 天清醒时长，$W_c$ 是 Van Dongen 等人~\cite{vandongen2003} 拟合的临界阈值，正衰减系数 $\lambda_{\text{debt}}$ 决定连续 $D$ 天越线时学习率跌得多狠。
+式~\eqref{eq:lr} 里 $\tau_{\text{inertia}}$ 约二十分钟是晨起预热期，零欠债时见顶于一，刚醒别急着点重仓单。第 $k$ 天实际清醒时长 $u_k=24-s_{\text{acute},k}$ 只要连日跨过 Van Dongen~\cite{vandongen2003} 的 $W_c = 15.84\,\text{h}$ 红线，衰减率 $\lambda_{\text{debt}}^{\text{day}}>0$ 就会按天扣光学习率。
 
-式~(\ref{eq:caf}) 中，$A_{\text{true}}, A_{\text{eff}}$ 分别是上床时刻 $t_{\text{bed}}$ 的真实与体感腺苷压力，咖啡因剂量 $C_0$ 于 $t_{\text{caf}} \le t_{\text{bed}}$ 摄入，半衰期为 $t_{1/2}$，$K_d$ 为同量纲受体半饱和常数（括号内占位比无量纲）。拿 Drake 等人实验的高剂量（大致相当于大杯高浓度美式或大杯滴滤）来算，按平均五小时半衰期~\cite{blanchard1983,landolt2008}，下午四点喝完到晚上十点上床，隔了六小时，血液里还剩约 $43.5\%$（约 174\,mg）占着受体，相当于临睡前又往血管里白灌了超过两份标准浓缩。大脑以为自己还不困，实际客观睡眠当场少掉一个多小时~\cite{drake2013}。
+再拿式~\eqref{eq:caf} 算一遍药代动力学，其中 $A_{\text{true}},A_{\text{eff}}$ 为真实与体感睡前腺苷压力，$K_d=225\,\text{mg}$ 为受体半饱和常数。拿 Drake 等人~\cite{drake2013} 实验里的 $C_0=400\,\text{mg}$ 按平均五小时半衰期~\cite{blanchard1983,landolt2008}一算，六小时后上床血液里还剩四成多（约 174\,mg），相当于临睡前又往血管里白灌两份多浓缩。慢代谢体质上床时近三分之二还在转悠，你以为自己精神着呢，夜里那一个多小时真睡眠已经在后台被扣掉了。
 
 \subsection{Regularization}
+\label{sec:reg}
 
-光把觉睡够还不够，夜里还得防着大脑去过拟合白天的盘面噪音，我们加了两道正则化。
+就算卧室够暗、下午也没喝咖啡，大脑夜里还是容易过拟合白天的盘面噪音，所以我又加了两道正则化护栏。
 
 \paragraph{Residual Phone Dropout}
-借鉴 Srivastava 等人~\cite{srivastava2014} 的 Dropout 思想，我们在卧室门口加一道残差手机丢弃，设丢弃率 $P_{\text{drop}} = 1.0$，手机晚上放客厅充电，从源头切断屏幕蓝光对褪黑素和 $\phi_{\text{DLMO}}$ 的冲击~\cite{chang2015}。但是我也得讲句大实话，把手机扔客厅只防外部漏电，如果仓位过重或精神绷得太紧，照样可能凌晨五点睁眼单纯睡不着。至于怎么让精神紧张一秒清零，我也不知道什么特效药，只能白天少折腾、把杠杆降下来。
+思路跟 Srivastava 等人~\cite{srivastava2014} 的 Dropout 差不多。我在卧室门口硬设一道手机丢弃，$P_{\text{drop}} = 1.0$，手机放客厅充电，切断 452\,nm 蓝光对褪黑素和 $\phi_{\text{DLMO}}$ 的冲击~\cite{chang2015}。但是我也得讲句大实话，扔手机只防外部漏电。我自己卧室从不放手机，前阵子精神绷太紧，还是会凌晨五点睁眼单纯睡不着。怎么让焦虑一秒清零，我也不知道什么特效药，只能白天降杠杆。
 
 \paragraph{Caffeine Cutoff and Conviction Smoothing}
-对应 Szegedy 等人~\cite{szegedy2016} 的 Label Smoothing。午后提前截断咖啡因，同时记住深夜缺觉时杏仁核会大幅放大~\cite{yoo2007a}、经济偏好滑向冒进~\cite{venkatraman2011}，晚上十点之后突然冒出来的「绝佳重仓灵感」，强行把置信度先往下压一成。虽然深夜自我感觉没那么笃定，但第二天睡满一觉再复核准得多，绝大多数冲动亏损其实就挡在门外了。
+这一道对标 Szegedy 等人~\cite{szegedy2016} 的标签平滑。除了午后停咖啡，更要防深夜自我感动。我半夜躁动时脑子里能冒出七八个创业项目，觉得每个都值好几亿，天亮一想还是睡觉睡少了。加上熬夜会放大杏仁核反应~\cite{yoo2007a}、把偏好推向冒进~\cite{venkatraman2011}，所以晚上十点后冒出的「绝佳重仓灵感」，我强行先把置信度打一折。留到第二天睡饱再复核，十个里头九个你都会觉得昨晚自己疯了。
 
-\section{Results}
+\section{Results, Crossover Sensitivity, and Market Generalization}
 \label{sec:results}
 
-先说清楚，这一节所有表和图里的实证数（表~\ref{tab:main-results}--\ref{tab:finance} 与图~\ref{fig:empirical-benchmarks}），全都是已发表同行评审论文里真实测出来的，一个没编。
+这一节的四张表和一张图（连同前文图~\ref{fig:crossover-hero}），我先把口径划死。表~\ref{tab:main-results}、表~\ref{tab:ablations}、表~\ref{tab:finance} 与图~\ref{fig:empirical-benchmarks} 的实证指标全部直接取自同行评审文献，一个没编。表~\ref{tab:crossover-sim} 与图~\ref{fig:crossover-hero} 则是开源求解器 \texttt{sim/sleep\_crossover\_model.py} 跑出的确定性最优控制结果，实证和模拟绝不混为一谈。
 
 \subsection{Cognitive, Affective, and Insight Benchmarks}
+\label{sec:res-cog}
 
-把完整自睡眠跟熬夜、兴奋剂还有各种生物黑客方案摆在一张表里对账（表~\ref{tab:main-results} 和图~\ref{fig:empirical-benchmarks}），差距一眼就能看穿。
-
-\begin{table}[t]
-  \caption{SleepFormer vs.\ legacy cognitive maintenance baselines across verified peer-reviewed neurocognitive, affective, metabolic, and glymphatic benchmarks (mirroring Vaswani et al.~\cite{vaswani2017}, Table~2). Every figure is drawn directly from its cited primary study.}
+\begin{table}[htb]
+  \caption{SleepFormer vs.\ legacy cognitive maintenance baselines across verified peer-reviewed neurocognitive, affective, metabolic, and glymphatic benchmarks (mirroring Vaswani et al.~\cite{vaswani2017}, Table~2). Every empirical endpoint is drawn directly from its cited primary study; direct monetary costs reflect illustrative US retail ranges.}
   \label{tab:main-results}
   \centering
   \fontsize{7.4}{8.6}\selectfont
   \renewcommand{\arraystretch}{0.98}
   \setlength{\tabcolsep}{2.6pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X c c}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.72cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X c c}
     \toprule
     \textbf{Model / Baseline} & \textbf{Cognitive \& Memory} & \textbf{Affective / Physiological} & \textbf{Cost} & \textbf{Ref.} \\
     \midrule
-    All-Nighter (24--35\,h TSD) & $\approx 0.10\%$ BAC; $-19\%$ $d'$ ($2.17$ vs.\ $2.58$); PVT $\bar{g}=-0.776$ & $+60\%$ amygdala ($3\times$ vol.); risk $\alpha: 0.95 \to 1.10$ ($L_{\min}\!\to\!G_{\max}$) & \$0 & \cite{dawson1997,lim2010,venkatraman2011,yoo2007a,yoo2007b} \\
-    \addlinespace[1.3pt]
+    All-Nighter (24--35\,h TSD) & $\approx 0.10\%$ BAC; $-19\%$ mem.\ ($d'$: $2.17$ vs.\ $2.58$); PVT $\bar{g}=-0.776$ & $+60\%$ amygdala ($3\times$ vol.); risk $\alpha_{\text{risk}}: 0.95\!\to\!1.10$ ($L_{\min}\!\to\!G_{\max}$) & \$0 & \cite{dawson1997,lim2010,venkatraman2011,yoo2007a,yoo2007b} \\
+    \addlinespace[1.2pt]
     Extended Wake (17--19\,h) & $\ge 0.05\%$ BAC equiv.; up to $50\%$ slower RT & Speed \& accuracy at legal intoxication threshold & \$0 & \cite{dawson1997,williamson2000} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     Chronic 6\,h $\times$ 14\,d & Cumulative PVT/DSST deficit $\approx 48\,\text{h}$ TSD & Subjective sleepiness plateaus (blind to debt) & \$0 & \cite{vandongen2003} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     Chronic 5\,h $\times$ 7\,d & PVT lapses ($p \le 0.018$, $r=-0.95$ w/\ MSLT) & POMS mood decline ($p \le 0.009$); no 3-night recovery & \$0 & \cite{belenky2003,dinges1997} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     Caffeine 400\,mg (T$-$6\,h) & Blocks $A_1/A_{2A}$ only; zero debt clearance & $-1.1$ to $-1.2\,\text{h}$ TST (T$-$6\,h); $-36\,\text{min}$/night (daily) & \$150--300/mo & \cite{drake2013,landolt2008,marcus2023} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     Modafinil / d-Amp (64\,h) & 2--4\,h PVT rescue; mixed executive recovery & Fails to erase sleep debt or risk-bias shift & \$200--600/mo & \cite{killgore2010,wesensten2005} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     Weekend Catch-Up & 5\,h \& 7\,h arms fail full PVT return in $3 \times 8\,\text{h}$ & Circadian delay; $-9\%$ to $-27\%$ insulin sensitivity & \$0 & \cite{belenky2003,depner2019} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     10-min Power Nap & Alertness \& cognition gain up to 155\,min & No 90-min SWS+REM; 30-min causes inertia & \$0 & \cite{brooks2006} \\
-    \addlinespace[1.3pt]
+    \addlinespace[1.2pt]
     Blue-Light Glasses & No short-term eye-strain benefit (17 RCTs) & Indeterminate sleep quality (3/6 RCTs null) & \$50--150 & \cite{singh2023} \\
     \midrule
-    \textbf{SleepFormer (base)} (7.5--8.0\,h, $N=5$) & \textbf{59.1\% insight vs.\ 22.7\% wake ($2.6\times$, $p=0.014$)} & \textbf{Intact mPFC--amygdala brake; $\alpha=0.95$ defense} & \textbf{\$0/mo} & \cite{hirshkowitz2015,venkatraman2011,wagner2004,yoo2007a} \\
-    \addlinespace[1.3pt]
+    \textbf{SleepFormer (base)} (7.5--8.0\,h, $N=5$) & \textbf{59.1\% insight vs.\ 22.7\% wake ($2.6\times$, $p=0.014$)} & \textbf{Intact mPFC--amygdala brake; $\alpha_{\text{risk}}=0.95$ defense} & \textbf{\$0/mo} & \cite{hirshkowitz2015,venkatraman2011,wagner2004,yoo2007a} \\
+    \addlinespace[1.2pt]
     \textbf{SleepFormer (big)} ($N=6$, 9--10\,h+ TIB) & \textbf{Zero PVT decay across 7\,d (9\,h TIB arm)} & \textbf{$>60\%$ interstitial, $2\times$ A$\beta$ (mice); human CSF waves} & \textbf{\$0/mo} & \cite{belenky2003,fultz2019,hirshkowitz2015,xie2013} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
+缺觉第一刀，先砍掉最值钱的跨界顿悟（表~\ref{tab:main-results} 与图~\ref{fig:empirical-benchmarks}）。Wagner 等人~\cite{wagner2004} 在《自然》的数字缩减任务里藏了条捷径。睡满八小时的组有 $59.1\%$ 识破规律，熬夜和白天清醒组都只有 $22.7\%$，整整拉出 2.6 倍差距。我好几次晚上盯着存储周期理不清头绪，索性洗个澡睡大觉，梦里推演一遍，第二天睁眼反而全通了。
+
+很多人读到这儿还会嘴硬，说通宵照样能算数。没错，这才是最阴险的陷阱。Lim 和 Dinges~\cite{lim2010} 汇总七十篇论文的元分析发现，短期缺觉打得最狠的是注意力失神（$\bar{g} = -0.776$）。纯逻辑准确率却掉得最少、统计上不显著（$\bar{g} = -0.125$）。你就想想这多坑人，熬夜做逻辑题答得上来，以为没降智，盘面上三秒失神直接点错方向。服务器过载顶多响应变慢、逻辑不崩，人脑缺觉却毒得多，嘴上还能算数，后台风控早穿仓了。Yoo 等人~\cite{yoo2007a} 则直接测出情绪失控幅度，三十五小时不睡后杏仁核激活暴涨 $+60\%$、体积放大三倍，前额叶刹车彻底失灵。
+
 \begin{figure}[t]
   \centering
-  \input{figures/fig_empirical_benchmarks}
+  \scalebox{0.87}{\input{figures/fig_empirical_benchmarks}}
   \caption{Empirical literature synthesis across four verified domains: (a) hidden-rule insight~\cite{wagner2004} and recognition memory $d'$~\cite{yoo2007b}, (b) glymphatic interstitial expansion and A$\beta$ clearance in live mice~\cite{xie2013} (human CSF oscillations in~\cite{fultz2019}), (c) amygdala hyper-reactivity~\cite{yoo2007a} and economic risk shift~\cite{venkatraman2011}, and (d) nocturnal disruptors~\cite{chang2015,drake2013} alongside meta-analytic effect sizes~\cite{lim2010,newbury2021}.}
   \label{fig:empirical-benchmarks}
 \end{figure}
 
-先看创造性顿悟。Wagner 等人~\cite{wagner2004} 在《自然》的数字缩减任务（NRT）里藏了一条捷径，能把解题时间从近九秒压到两秒多。睡满 8 小时的受试者有 $59.1\%$ 悟出了隐藏规律，熬夜和白天清醒组都只有 $22.7\%$，差距拉到 2.6 倍。很多人晚上想破头理不清的产业周期，洗个澡睡一觉，甚至梦里推演一遍，第二天睁眼反而全通了。
+\subsection{SleepFormer Ablations and Intertemporal Crossover Sensitivity}
+\label{sec:res-ablation}
 
-比顿悟更隐蔽的，是警觉度和逻辑推理不同步。Lim 和 Dinges~\cite{lim2010} 汇总 70 篇论文、1500 多人的元分析，发现短期全睡眠剥夺打得最狠的是简单注意力失神（$\bar{g} = -0.776$），反倒是纯逻辑推理准确率掉得最少，统计上甚至不显著（$\bar{g} = -0.125$）。你就想想这事有多阴险，熬了一夜的人做两道短逻辑题照样答得上来，自信觉得自己没降智，结果实盘盯盘时一个三秒失神直接漏掉异动或点错方向。就像服务器卡顿只是过载还没降智，人脑缺觉恰恰反过来，表面还能算账，警觉度和情绪风控其实早就穿仓了。Yoo 等人~\cite{yoo2007a} 补上了另一半拼图，35 小时不睡后杏仁核激活暴涨 $+60\%$、激活体积扩大三倍，左侧内侧前额叶对杏仁核的功能连接断得干干净净，刹车线彻底松了。
-
-\subsection{Model Variations}
-
-把 SleepFormer 的零件一块块拆掉看消融结果（表~\ref{tab:ablations}，体例对照 Vaswani 等人~\cite{vaswani2017} 表 3）。真把数据拉出来才发现，最坑人的往往还轮不到整夜通宵，反倒是那些看着只少睡一两小时的缩水版。
+把 SleepFormer 零件拆开跑消融（表~\ref{tab:ablations}，体例对标 Vaswani 等人~\cite{vaswani2017} 表 3）。我觉得把绝大多数人悄悄熬废的往往还轮不到通宵，而是看着只少睡一两小时的缩水日常。
 
 \begin{table}[t]
-  \caption{Variations on the SleepFormer architecture (mirroring Vaswani et al.~\cite{vaswani2017}, Table~3). Unlisted values are identical to those of \texttt{base} ($N=5$, 7.5--8.0\,h TIB, $h=4$ intact stages, $P_{\text{drop}}=1.0$, $\tau_{\text{caf}} \ge 8\,\text{h}$, fixed sinusoidal PE). Every outcome is sourced directly from peer-reviewed studies.}
+  \caption{Variations on the SleepFormer architecture (mirroring Vaswani et al.~\cite{vaswani2017}, Table~3). Unlisted values are identical to those of \texttt{base} ($N=5$, 7.5--8.0\,h TIB, $h=4$ intact stages, $P_{\text{drop}}=1.0$, $\Delta\tilde{t}_{\text{caf}} \ge 8\,\text{h}$, fixed sinusoidal PE). Every outcome is sourced directly from peer-reviewed studies.}
   \label{tab:ablations}
   \centering
-  \fontsize{7.4}{8.8}\selectfont
-  \renewcommand{\arraystretch}{1.05}
+  \fontsize{7.3}{8.6}\selectfont
+  \renewcommand{\arraystretch}{1.03}
   \setlength{\tabcolsep}{2.4pt}
   \begin{tabularx}{\textwidth}{l r c c c c c >{\raggedright\arraybackslash}X}
     \toprule
-    & $N$ & \textbf{TIB (h)} & \textbf{Stages} & $P_{\text{drop}}$ & $\tau_{\text{caf}}$ & \textbf{PE} & \textbf{Verified Empirical Consequence} \\
+    & $N$ & \textbf{TIB (h)} & \textbf{Stages} & $P_{\text{drop}}$ & $\Delta\tilde{t}_{\text{caf}}$ & \textbf{PE} & \textbf{Verified Empirical Consequence} \\
     \midrule
     \texttt{base} & 5 & 7.5--8.0 & 4 (all) & 1.0 & $\ge 8\,\text{h}$ & Sin & $59.1\%$ NRT insight ($2.6\times$); $d'=2.58$; intact mPFC brake~\cite{wagner2004,yoo2007a,yoo2007b} \\
     \midrule
-    \multirow{5}{*}{(A)} & 0 & 0.0 & 0 & --- & --- & --- & 24--35\,h TSD: $0.10\%$ BAC; $+60\%$ amygdala; $-19\%$ $d'$; $g=0.621$~\cite{dawson1997,newbury2021,yoo2007a,yoo2007b} \\
+    \multirow{4}{*}{(A)} & 0 & 0.0 & 0 & --- & --- & --- & 24--35\,h TSD: $0.10\%$ BAC; $+60\%$ amygdala; $-19\%$ mem.; $g=0.621$~\cite{dawson1997,newbury2021,yoo2007a,yoo2007b} \\
     & 2 & 3.0 & part. & --- & --- & --- & 7\,d: steep PVT speed drop \& lapse spike; incomplete 3-night recovery~\cite{belenky2003} \\
     & 3 & 4.0--5.0 & part. & --- & --- & --- & 7--14\,d: cumulative PVT lapses \& POMS decline; no 3-night recovery~\cite{belenky2003,dinges1997,vandongen2003} \\
     & 4 & 6.0 & part. & --- & --- & --- & 14\,d: deficits equal 48\,h TSD while subjective sleepiness plateaus~\cite{vandongen2003} \\
     \midrule
     (B) & 5 & 8.0 & REM$\downarrow$ & 0.0 & --- & Lag & Evening LE-eBook cuts REM ($109.0$ vs.\ $120.9\,\text{min}$, $p=0.03$)~\cite{chang2015} \\
     \midrule
-    (C) & 5 & 8.0 & --- & 0.0 & --- & $+1.5\,\text{h}$ & 4\,h screen cuts melatonin $55.12\%$ ($p<0.001$); $+10\,\text{min}$ latency~\cite{chang2015} \\
+    (C) & 5 & 8.0 & --- & 0.0 & --- & $+1.5\,\text{h}$ & 4\,h screen cuts melatonin $55.12\%$ ($p<0.001$); $+9.9\,\text{min}$ latency~\cite{chang2015} \\
     \midrule
     \multirow{2}{*}{(D)} & 5 & 8.0 & SWS$\downarrow$ & --- & 6\,h & --- & 400\,mg caffeine @ T$-$6\,h cuts TST $1.1$--$1.2\,\text{h}$; subjectively blind~\cite{drake2013} \\
     & 5 & 8.0 & SWS$\downarrow$ & --- & 0--3\,h & --- & 400\,mg @ T$-$3/0\,h cuts TST $1.1$--$1.2\,\text{h}$; latency $+17.2$--$22.4\,\text{min}$~\cite{drake2013} \\
@@ -344,62 +489,113 @@ Vaswani 等人~\cite{vaswani2017} 训 Transformer 用了八张 P100 GPU 跑三�
   \end{tabularx}
 \end{table}
 
-在表~\ref{tab:ablations} 第 (A) 组的时长消融里，最骗人的是每晚 6 小时这一行。你觉得只比 8 小时少两小时，挺两周可能没事，结果两周后大脑状态跟通宵两天打平~\cite{vandongen2003}。在第 (B) 和第 (C) 行里取消残差手机丢弃，哪怕躺足整晚，蓝光照样把褪黑素砍掉一大半、把生物钟节律明显拨慢，REM 削掉近 12 分钟~\cite{chang2015}。
+把表~\ref{tab:ablations} 五组消融放一起看，最吓人的不是哪条单项犯规，而是极端的非线性叠伤。每晚少睡两小时、睡前刷发光屏、午后灌浓美式，单看哪项都像「挺一挺就过去」。但现实里熬夜党往往把 (A) 到 (D) 全叠在同一个晚上，再遇上夏令时错位。每项偷走半小时到一小时，把账面五个半小时生生压穿 $s_{\text{eff}} < 4\,\text{h}$ 塌方线。后半夜 REM 情绪刹车和代谢防线一起断掉，睡眠架构压根没有「打八折凑合用」的偷懒解。
 
-第 (D) 组的咖啡因截断更反直觉。很多人以为下午四点喝完那杯高浓度美式，隔六小时到十点早代谢干净了。真算下来压根不是这样，按平均五小时半衰期算还剩四成多，代谢慢的体质（上限接近十小时~\cite{blanchard1983}），上床时三分之二还在血管里转悠。所以睡前六小时喝咖啡砍掉的睡眠跟睡前现喝几乎一样狠，只是入睡没拖那么久，更容易让人误以为咖啡不耽误睡觉~\cite{drake2013}。至于第 (E) 行，哪怕只是全市场拨表错位一小时，周一收益和非专业预测精度也会一起跳水~\cite{kamstra2000,bazley2025}。
+把这套叠伤后的 $s_{\text{eff}}$ 装进方程~\eqref{eq:macro-obj}--\eqref{eq:bridge-gamma} 跑跨期最优控制求解，胜负剧本就彻底写死了（表~\ref{tab:crossover-sim}，数据来自 \texttt{sim/data/sim\_summary.json} 与 \texttt{sensitivity\_grid.csv}）。
 
-\subsection{Generalization to 23\texorpdfstring{$\times$}{×}5 Equities and 24\texorpdfstring{$\times$}{×}7 Crypto Markets}
-
-实验室里的掉帧放到真金白银的盘面上，亏得更直接。表~\ref{tab:finance} 整理了金融市场、盈利预测和经济风险偏好的六组研究，每一组都在给熬夜交易开罚单。
-
-\begin{table}[b]
-  \caption{Generalization of SleepFormer beyond laboratory vigilance to real-world financial markets, earnings forecasting, and risky economic preferences (mirroring Vaswani et al.~\cite{vaswani2017}, Table~4).}
-  \label{tab:finance}
+\begin{table}[t]
+  \caption{Deterministic Intertemporal Crossover \& 5-Archetype Simulation Summary (output of \texttt{sim/sleep\_crossover\_model.py}, calibrated to~\cite{acemoglu2025,cappuccio2010,chang2015,depner2019,drake2013,grossman1972,pencavel2015,vandongen2003}; transparently labeled as structural optimal-control model outputs rather than clinical trials). Fixed $\rho=0.052\,\text{yr}^{-1}$, $g_{\text{sec}}\in\{0.032,0.045,0.050\}\,\text{yr}^{-1}$ across Conservative/Baseline/Hyper, $1\,\text{BAU}=2{,}042\,\text{U/yr}$, $(R_{\text{s}}/M_{\text{g}})_{26}\equiv R_{\text{sleep}}(2026)/M_{\text{grind}}(2026)$; exact unrounded healthspan gap $\Delta T_{\text{hib}}-\Delta T_{\text{grind}}=1.348-(-4.925)=+6.27\,\text{yr}$ matching \texttt{sim\_summary.json} (rounded column subtraction yields $+6.28\,\text{yr}$).}
+  \label{tab:crossover-sim}
   \centering
-  \fontsize{7.5}{8.9}\selectfont
-  \renewcommand{\arraystretch}{1.05}
-  \setlength{\tabcolsep}{3.0pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.05cm}}
+  \fontsize{7.1}{8.3}\selectfont
+  \renewcommand{\arraystretch}{1.02}
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r r}
     \toprule
-    \textbf{Domain} & \textbf{Dataset / Design} & \textbf{Primary Finding Under Sleep Loss} & \textbf{23$\times$5 \& 24$\times$7 Implication} \\
+    \textbf{Panel A: 5 Archetypes (Baseline $t^*=2030.08$)} & $J(2027)$ & $J(2030)$ & $J(2036)$ & $J_{\text{life}}$ & \textbf{vs.\ Grind} & $H(2036)$ & $\Delta T$ \\
     \midrule
-    Aggregate Equity Markets~\cite{kamstra2000} & US, CA, UK, DE indices around DST shifts & DST Monday losses $200\%$--$500\%$ of regular Mondays (est.\ $\sim$\$31B 1-day US; aggregate effect debated) & 全市场拨表错位 1 小时就足以扭曲定价 \\
-    \addlinespace[2.0pt]
-    Earnings Forecasting~\cite{bazley2025} & Estimize \& sell-side analysts post-DST & Nonprofessional \& less-experienced analysts suffer sharp accuracy drops vs.\ pros & 熬夜散户面对休息充足的机构与算法天然掉阿尔法 \\
-    \addlinespace[2.0pt]
-    Risky Economic Choice~\cite{venkatraman2011} & $n=29$, 120 5-outcome gambles (1-night TSD) & Flips strategy $L_{\min}\!\to\!G_{\max}$ ($\alpha: 0.95 \to 1.10$, $p<0.05$); uncorrelated w/\ PVT & 哪怕主观清醒，缺觉也会让你放弃止损去盲目追高 \\
-    \addlinespace[2.0pt]
-    Outcome Valuation~\cite{venkatraman2007} & $n=26+13$ fMRI (24\,h TSD) & Higher right NAcc gain anticipation + muted insula/OFC loss pain & 回撤痛感钝化，极易诱发报复性加仓与过量杠杆 \\
-    \addlinespace[2.0pt]
-    Retail Overtrading~\cite{barber2000} & $N=66{,}465$ US households (1991--1996) & Most active traders earned $11.4\%$/yr vs.\ $17.9\%$ market ($-6.5\%$/yr drag) & 24 小时高频盯盘折腾持续吞噬长期复利 \\
-    \addlinespace[2.0pt]
-    Executive Judgment~\cite{killgore2010,yoo2007a} & fMRI \& cognitive review synthesis & $+60\%$ amygdala reactivity; convergent tasks hide divergent failure & 兴奋剂只救得了点击速度，救不了组合风控 \\
+    1.\ Burnout Grinder (5.5\,h, 400\,mg, 3\,AM) & \textbf{2,374} & 20,575 & 82,133 & 190,308 & $1.00\times$ & 0.248 & $-$4.93\,yr \\
+    2.\ Legacy Hustler (6.5\,h, 200\,mg, phone) & 2,656 & 24,640 & 105,188 & 257,448 & $1.35\times$ & 0.351 & $-$3.83\,yr \\
+    3.\ SleepFormer-base (7.8\,h, dark room) & 3,029 & 34,852 & 199,875 & 1,013,737 & $5.33\times$ & 1.004 & $+$0.67\,yr \\
+    4.\ \textbf{Strategic Hibernator (9.5\,h $\to$ 8.0\,h)} & \textbf{2,307} & 26,923 & \textbf{193,088} & \textbf{1,043,374} & \textbf{5.48$\times$} & \textbf{1.035} & \textbf{$+$1.35\,yr} \\
+    5.\ Pontryagin Exact $s^*(t)$ (10.32\,h $\to$ 8.35\,h) & 1,904 & 27,328 & 186,618 & \textbf{1,052,328} & \textbf{5.53$\times$} & \textbf{1.048} & \textbf{$+$1.65\,yr} \\
+    \midrule
+    \textbf{Panel B: Macro Scenario \& $g_{\text{AI}}$ Sweep} & $g_{\text{AI}}$ & $M_{\text{AI}}$ & $Y_{\max}$ & $t_{\text{UBI}}$ & \textbf{$t^*$} & $(R_{\text{s}}/M_{\text{g}})_{26}$ & \textbf{Hib/Grind} \\
+    \midrule
+    Conservative (Acemoglu~\cite{acemoglu2025}) & 0.32 & $8.5\times$ & 2,500 & 2036.0 & \textbf{2031.69} & $20.12\times$ & $6.10\times$ \\
+    \textbf{Baseline (Consensus calibration)} & \textbf{0.78} & \textbf{14.0$\times$} & \textbf{6,500} & \textbf{2032.5} & \textbf{2030.08} & \textbf{51.22$\times$} & \textbf{5.48$\times$} \\
+    Hyper-Scaling (Singularity / UHI) & 1.20 & $20.0\times$ & 16,000 & 2030.5 & \textbf{2029.37} & $85.88\times$ & $4.53\times$ \\
+    \midrule
+    Slow-AI sweep ($g_{\text{AI}}=0.35$, 1.98\,yr dbl.) & 0.35 & $14.0\times$ & 6,500 & 2032.5 & 2034.43 & $46.44\times$ & $6.14\times$ \\
+    Fast-AI sweep ($g_{\text{AI}}=1.25$, 0.55\,yr dbl.) & 1.25 & $14.0\times$ & 6,500 & 2032.5 & 2028.61 & $52.77\times$ & $5.16\times$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-先算宏观账。Kamstra、Kramer 和 Levi~\cite{kamstra2000} 统计了美、加、英、德四国夏令时拨表后的首个交易日，仅仅是全社会拨表打乱一小时节律，周一负收益就飙到平时的两到五倍，美国三大交易所单日估算蒸发约 310 亿美元，折下来全市场每错位一分钟白扔五亿多美元。学界对夏令时全市场异象是否稳健一直有争论，但 Bazley、Cuculiza 和 Pisciotta~\cite{bazley2025} 把分歧拆明白了，他们对比 Estimize 和卖方数据后发现，春季拨表少睡一小时后，预测精度跳水的，主要是\emph{非专业和经验较浅的预测者}，资深机构反倒扛得住。半夜两点揉着眼睛去跟轮班机构和量化程序拼手速，还没下单就已经吃亏了。
+表~\ref{tab:crossover-sim} 里最有意思的一幕，是头 16 个月的\textbf{初期熬夜幻觉}。看第一行和第四行，到次年初熬夜党累计产出居然略高于战略冬眠者，这一小段领先撑到 $2027.31$（图~\ref{fig:crossover-hero}b 放大图）。我觉得这就是朋友圈「熬夜党」永远嗓门最大的原因。AI 杠杆还没起飞、咖啡因又能遮住一半困意时，硬熬表面上真像多抢了两步。
 
-更致命的是风险偏好翻车。Venkatraman 等人~\cite{venkatraman2011} 和早期脑成像实验~\cite{venkatraman2007} 证明，通宵一晚后腹内侧前额叶与右侧伏隔核对收益预期亢奋，前脑岛和眶额皮层对亏损痛觉却钝化了。受试者策略从守住亏损下限（$L_{\min}$，$\alpha = 0.95$）翻成追逐最大涨幅（$G_{\max}$，$\alpha = 1.10$），且跟 PVT 警觉度下降\textbf{完全不相关}。At that very moment，你觉得自己清醒得很，大脑的风控开关其实早就啪一下拨到了赌徒档。
+但是过了那个春天，健康资本折旧的复利就开始反噬。熬夜党健康资本十年跌掉四分之三，认知寿命提前锯掉近五年。战略冬眠者十年累计产出就已反超 $2.35\times$，最终带着 $5.48\times$ 的终身产出和 $+6.27$ 年额外健康寿命冲线（精准解 $5.53\times$）。敏感性扫描也确认，不管折现率怎么调、UBI 推迟还是提前，唯一交汇点 $t^*$ 始终存在。至于超加速场景下 Hib/Grind 比值从保守场景的 6.10 倍降到 4.53 倍，是因为高额无条件 UHI 地板抬高了熬夜党分母。真算绝对终身领先，战略冬眠者反而暴增近四倍。
 
-还有 Barber 和 Odean~\cite{barber2000} 对 6.6 万多户美国散户的六年追踪，交易最频的那批年化只赚 $11.4\%$，同期大盘 $17.9\%$，光折腾一年少赚六个半点。拿这个年化差按十年复利外推算一下，同样本金跟着大盘能滚成五倍多，高频手贱连三倍都不到，凭空把四成多终值资产折腾没了。花旗、富达这些传统大买方对美股夜盘谨慎得很，不少公开宣布不参与，因为他们心里门儿清，半夜流动性薄、噪音大，团队真扛不住。真在加密盘面泡过的早就懂了，连轴转几天下来，脑子全是嗡嗡的。所以连配着轮班团队的大机构都不愿半夜进场挨插针，普通人后半夜多按那几下鼠标，大概率全在给自己的年化拖后腿。
+\subsection{Generalization to 23\texorpdfstring{$\times$}{x}5 Equities, 24\texorpdfstring{$\times$}{x}7 Crypto, and Post-\texorpdfstring{$t^*$}{t*} Wealth Compounding}
+\label{sec:res-finance}
+
+表~\ref{tab:crossover-sim} 算的是拉长到一辈子的慢性损耗。如果把刹车断了的缺觉脑袋直接扔进全天候美股和加密盘面，市场当场就会开罚单（表~\ref{tab:finance}，对标 Vaswani 等人~\cite{vaswani2017} 表 4）。
+
+\begin{table}[t]
+  \caption{Generalization of SleepFormer beyond laboratory vigilance to real-world financial markets, earnings forecasting, risky economic preferences, and post-$t^*$ wealth compounding (mirroring Vaswani et al.~\cite{vaswani2017}, Table~4).}
+  \label{tab:finance}
+  \centering
+  \fontsize{7.4}{8.7}\selectfont
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{2.9pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.08cm}}
+    \toprule
+    \textbf{Domain} & \textbf{Dataset / Design} & \textbf{Primary Finding Under Sleep Loss} & \textbf{23$\times$5 \& Post-$t^*$ Implication} \\
+    \midrule
+    Aggregate Equity Markets~\cite{kamstra2000} & US, CA, UK, DE indices around DST shifts & DST Monday losses $200\%$--$500\%$ of regular Mondays (est.\ $\sim$\$31B 1-day US; aggregate effect debated) & 全市场拨表错位 1 小时就足以扭曲定价 \\
+    \addlinespace[1.6pt]
+    Earnings Forecasting~\cite{bazley2025} & Estimize \& sell-side analysts post-DST & Nonprofessional \& less-experienced analysts suffer sharp accuracy drops vs.\ pros & 熬夜散户面对轮班机构与算法天然掉阿尔法 \\
+    \addlinespace[1.6pt]
+    Risky Economic Choice~\cite{venkatraman2011} & $n=29$, 120 5-outcome gambles (1-night TSD) & Flips strategy $L_{\min}\!\to\!G_{\max}$ ($\alpha_{\text{risk}}: 0.95 \to 1.10$, $p<0.05$); uncorrelated w/\ PVT & 哪怕主观清醒，缺觉也会让你放弃止损盲目追高 \\
+    \addlinespace[1.6pt]
+    Outcome Valuation~\cite{venkatraman2007} & $n=26+13$ fMRI (24\,h TSD) & Higher right NAcc gain anticipation + muted insula/OFC loss pain & 回撤痛感钝化，极易诱发报复性加仓与过量杠杆 \\
+    \addlinespace[1.6pt]
+    Retail Overtrading~\cite{barber2000} & $N=66{,}465$ US households (1991--1996) & Most active traders earned $11.4\%$/yr vs.\ $17.9\%$ market ($-6.5\%$/yr drag; $43.3\%$ 10-yr loss) & 全天候高频折腾持续吞噬跨期复利底仓 \\
+    \addlinespace[1.6pt]
+    Executive Judgment~\cite{killgore2010,yoo2007a} & fMRI \& cognitive review synthesis & $+60\%$ amygdala reactivity; convergent tasks hide divergent failure & 兴奋剂只救得了手速，救不了组合风控 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+哪怕全市场拨表只错开一小时，盘面就已经吃不消了。Kamstra 等人~\cite{kamstra2000} 统计美、加、英、德四国夏令时后的首个交易日，周一负收益放大两到五倍。美股单日估算蒸发约 310 亿美元，折合全市场每少睡一分钟就白扔五个多亿美元。学界对异象稳健性有争议，但是 Bazley 等人~\cite{bazley2025} 把差距拆明白了。少睡一小时里精度跳水的主要是\emph{非专业和经验较浅的预测者}，资深机构扛得住。半夜两点揉眼睛跟轮班机构拼手速，还没下单就吃亏了。
+
+比反应慢更要命的，是缺觉直接把风险偏好整个翻面。Venkatraman 等人~\cite{venkatraman2011} 和早期 fMRI 实验~\cite{venkatraman2007} 证明，通宵后大脑对收益预期亢奋、对亏损痛感钝化。策略从守亏损下限（$L_{\min}$，$\alpha_{\text{risk}}=0.95$）啪一下翻成追最大涨幅（$G_{\max}$，$\alpha_{\text{risk}}=1.10$），且跟 PVT 警觉度下降\textbf{完全不相关}。At that very moment，你觉得自己清醒得很，风控开关早拨进了赌徒档。
+
+把这种高频躁动拉长到十年复利，结局就写在 Barber 和 Odean~\cite{barber2000} 对 6.6 万多户美国散户的六年追踪里。交易最勤快那批年化只赚 $11.4\%$，同期大盘 $17.9\%$，一年少赚六个半点。按十年复利算，大盘滚成五倍多，高频手贱连三倍不到，凭空把超过 $40\%$ 的终值财富折腾没了。所以花旗、富达对美股夜盘谨慎得很，不少直接不参与，半夜流动性薄、团队真扛不住。
+
+真在加密盘面泡过的人早懂了，连轴转几天脑子全是嗡嗡的。咱们把尺子拉到一百年回头看，眼前闹翻天的几个季度波动，不就是一个月的小事儿吗？连大机构都不愿半夜挨插针，普通人后半夜多点那几下鼠标，大概率全在给百年复利挖坑。
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-本文提出 SleepFormer，砍掉熬夜循环和兴奋剂补丁，让完整整块的内源睡眠回到架构正中间。不管是基础版还是大睡版，同行评审的数据指的都是同一个方向。睡够了，脑脊液宏观冲刷跑通、海马体不堵，前额叶拉得住杏仁核，顿悟率翻到 2.6 倍；硬熬的话，就算嘴上觉得自己清醒，酒驾级别的反应衰退和赌徒式风险偏移也已经在后台扣费了。
+66 篇文献、八组方程，兜了一大圈其实就为一句话。眼下这几年过渡期，AI 推理与任务执行正以每年十倍以上降本速度狂奔，并加速向智能体蜂群与物理 AI 外溢。拿肉身熬夜拼九九六，边际产出已跌到冰点。与其在交汇点 $t^*$ 到来前拿咖啡因和健康换头一年多虚假领先，不如认清硬件上限先切进战略冬眠。用零成本的 SleepFormer 保住类淋巴清洗、前额叶刹车和健康寿命 $T$，越过 $t^*$ 再带着灵光脑袋调度机器杠杆。别等红利真落袋了，才发现现金修不回早年熬垮的身体底座~\cite{miller2024}。
 
-往后多看十年甚至往一百年想，我觉得「大睡理论」的账其实最直白。现在 AI 写的代码连很多大神都看不懂了，未来物理 AI 也会用人类想不到的方式干活，满屏幕点来点去的复杂 UI 迟早过时。每天睡够 10 小时甚至往 12 小时探、饮食干净（eat good, sleep well），把生命总时间 $T$ 拉长，复利叠到后面，你才可能活到下一代前沿模型上线，甚至熬到脑机接口直接往脑子上一安的那天，拼命熬夜的人可能压根没撑到。把尺度拉长几十年回头看，今天闹翻天的行情波动，连一个月的事儿都算不上。只要睡足了，以后这些工具肯定越来越简单。当然生活可能会更难，具体难在哪我现在也不知道，到时候再看。
+把尺度拉长到十年、几十年来看，我觉得我在镜头前讲的「大睡理论」越来越站得住脚。现在 AI 写的代码连顶级程序员都看不懂了，物理 AI 也会用人类想不到的方式干活，复杂 UI 迟早过时。过渡期里每天照着九到十小时在床睡足、饮食干净（eat good, sleep well），先把生命总时间 $T$ 拉长。复利叠到后面，你才可能活到年龄逃逸速度、活到下一代模型与脑机接口普及的那天。熬夜卷死在黎明前的人压根没活到开奖时刻。只要睡足了，以后工具肯定越来越简单。当然生活可能会更难，具体难在哪、UBI 到底怎么落、哪一年彻底过线，我现在也不知道，到时候再看。
 
-下一步我们打算把 SleepFormer 扩到 FOMC 议息夜、财报季和暗室声学调制，继续测全天候市场里的依从性。本文排版源码、实证清单与卧室执行协议公开在 \url{https://github.com/Kzggzk/sleep-is-all-you-need}。真要复现这套架构，其实不用克隆仓库，也不用排队申请算力配额，今晚十点半前把手机放客厅，给后台 AI 排好活，拉上窗帘，踏踏实实睡满 8 到 10 小时就行。
+本文完整 LaTeX 源码、Python 求解器与文献索引公开在 \url{https://github.com/Kzggzk/sleep-is-all-you-need}，交互式模拟器可直接访问 \url{https://kzggzk.github.io/sleep-is-all-you-need/} 实时拖动参数验证你的 $t^*$。真要复现这套架构，其实不用克隆仓库，也不用等显卡和变压器。今晚十点半前把手机扔出卧室，在终端敲完 \texttt{go} 或 \texttt{loop} 把夜班交给蜂群。拉上遮光窗帘，踏踏实实睡满八到十小时就行。
 
 \section*{Acknowledgements}
 
-感谢 Ashish Vaswani 及 Google Brain / Google Research 团队在 2017 年写下这篇架构蓝图~\cite{vaswani2017}，让全球研究者有了这套优雅得令人发指的排版与公式模板。感谢过去四十年在睡眠实验室里替人类熬夜记录脑电波和脑脊液的神经科学家，也感谢遮光窗帘、静音耳塞和客厅里够不到床头的充电线。顺便提醒一句，兄弟们今晚早点睡，别真把 23$\times$5 过成 28 小时了，over。
+感谢 Ashish Vaswani 及 Google Brain / Google Research 团队当年写下那篇优雅得离谱的架构蓝图~\cite{vaswani2017}，让我能借这套经典排版骨架把睡眠和 AI 跨期经济学焊在一起。感谢过去半个世纪在睡眠实验室替人类熬夜记录脑电波和脑脊液的神经科学家。也感谢把健康资本、工时凹性和 UBI 算清楚的经济学家们。顺手谢谢我卧室的遮光窗帘，还有客厅里够不到床头的充电线。最后提醒一句，兄弟们今晚早点睡，别真把全天候盘面过成 28 小时了，over。
 
-{\fontsize{8.4}{9.8}\selectfont
-\setlength{\bibsep}{1.4pt plus 0.3pt minus 0.2pt}
-\begin{thebibliography}{42}
+{\fontsize{6.95}{7.60}\selectfont
+\setlength{\bibsep}{0pt plus 0.04pt minus 0.02pt}
+\begin{thebibliography}{66}
+
+\bibitem[Acemoglu(2025)]{acemoglu2025}
+Daron Acemoglu.
+\newblock The simple macroeconomics of AI.
+\newblock \emph{Economic Policy}, 40(121):13--58, 2025. (NBER Working Paper 32487, 2024.)
+
+\bibitem[Aghion et al.(2019)]{aghion2019}
+Philippe Aghion, Benjamin F. Jones, and Charles I. Jones.
+\newblock Artificial intelligence and economic growth.
+\newblock In Ajay Agrawal, Joshua Gans, and Avi Goldfarb, editors, \emph{The Economics of Artificial Intelligence: An Agenda}, pages 237--282. University of Chicago Press, 2019. (NBER Working Paper 23928, 2017.)
+
+\bibitem[Altman(2021)]{altman2021}
+Sam Altman.
+\newblock Moore's Law for Everything.
+\newblock Essay, March 16, 2021. \url{https://moores.samaltman.com/}.
 
 \bibitem[Ba et al.(2016)]{ba2016}
 Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E. Hinton.
@@ -410,6 +606,11 @@ Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E. Hinton.
 Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.
 \newblock Neural machine translation by jointly learning to align and translate.
 \newblock In \emph{3rd International Conference on Learning Representations (ICLR)}, 2015.
+
+\bibitem[Banerjee et al.(2019)]{banerjee2019}
+Abhijit Banerjee, Paul Niehaus, and Tavneet Suri.
+\newblock Universal basic income in the developing world.
+\newblock \emph{Annual Review of Economics}, 11:959--983, 2019.
 
 \bibitem[Barber and Odean(2000)]{barber2000}
 Brad M. Barber and Terrance Odean.
@@ -446,10 +647,25 @@ Amber Brooks and Leon Lack.
 \newblock A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative?
 \newblock \emph{Sleep}, 29(6):831--840, 2006.
 
+\bibitem[Brynjolfsson et al.(2025)]{brynjolfsson2025}
+Erik Brynjolfsson, Danielle Li, and Lindsey R. Raymond.
+\newblock Generative AI at work.
+\newblock \emph{The Quarterly Journal of Economics}, 140(2):889--942, 2025.
+
+\bibitem[Cappuccio et al.(2010)]{cappuccio2010}
+Francesco P. Cappuccio, Lanfranco D'Elia, Pasquale Strazzullo, and Michelle A. Miller.
+\newblock Sleep duration and all-cause mortality: a systematic review and meta-analysis of prospective studies.
+\newblock \emph{Sleep}, 33(5):585--592, 2010.
+
 \bibitem[Chang et al.(2015)]{chang2015}
 Anne-Marie Chang, Daniel Aeschbach, Jeanne F. Duffy, and Charles A. Czeisler.
 \newblock Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness.
 \newblock \emph{Proceedings of the National Academy of Sciences (PNAS)}, 112(4):1232--1237, 2015.
+
+\bibitem[Cottier et al.(2025)]{cottier2025}
+Ben Cottier, Ben Snodin, David Owen, and Tom Adamczewski.
+\newblock LLM inference prices have fallen rapidly but unequally across tasks.
+\newblock \emph{Epoch AI Data Insights}, March 12, 2025. \url{https://epoch.ai/data-insights/llm-inference-price-trends}.
 
 \bibitem[Dawson and Reid(1997)]{dawson1997}
 Drew Dawson and Kathryn Reid.
@@ -476,10 +692,30 @@ Christopher Drake, Timothy Roehrs, John Shambroom, and Thomas Roth.
 \newblock Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed.
 \newblock \emph{Journal of Clinical Sleep Medicine}, 9(11):1195--1200, 2013.
 
+\bibitem[Emberson and Roodman(2026)]{emberson2026}
+Luke Emberson and David Roodman.
+\newblock The plunging price of thought.
+\newblock \emph{Epoch AI Report}, September 22, 2026. \url{https://epoch.ai/publications/the-plunging-price-of-thought}.
+
 \bibitem[Fultz et al.(2019)]{fultz2019}
 Nina E. Fultz, Giorgio Bonmassar, Kawin Setsompop, et al.
 \newblock Coupled electrophysiological, hemodynamic, and cerebrospinal fluid oscillations in human sleep.
 \newblock \emph{Science}, 366(6465):628--631, 2019.
+
+\bibitem[Grossman(1972)]{grossman1972}
+Michael Grossman.
+\newblock On the concept of health capital and the demand for health.
+\newblock \emph{Journal of Political Economy}, 80(2):223--255, 1972.
+
+\bibitem[Hafner et al.(2017)]{hafner2017}
+Marco Hafner, Martin Stepanek, Jirka Taylor, Wendy M. Troxel, and Christian van Stolk.
+\newblock Why sleep matters---the economic costs of insufficient sleep: a cross-country comparative analysis.
+\newblock \emph{RAND Health Quarterly}, 6(4):11, 2017.
+
+\bibitem[Hall and Jones(2007)]{hall2007}
+Robert E. Hall and Charles I. Jones.
+\newblock The value of life and the rise in health spending.
+\newblock \emph{The Quarterly Journal of Economics}, 122(1):39--72, 2007.
 
 \bibitem[He et al.(2016)]{he2016}
 Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
@@ -496,6 +732,11 @@ Sepp Hochreiter and J\"urgen Schmidhuber.
 \newblock Long short-term memory.
 \newblock \emph{Neural Computation}, 9(8):1735--1780, 1997.
 
+\bibitem[Hoynes and Rothstein(2019)]{hoynes2019}
+Hilary Hoynes and Jesse Rothstein.
+\newblock Universal basic income in the United States and advanced countries.
+\newblock \emph{Annual Review of Economics}, 11:929--958, 2019.
+
 \bibitem[Kamstra et al.(2000)]{kamstra2000}
 Mark J. Kamstra, Lisa A. Kramer, and Maurice D. Levi.
 \newblock Losing sleep at the market: The daylight saving anomaly.
@@ -511,10 +752,25 @@ Diederik P. Kingma and Jimmy Ba.
 \newblock Adam: A method for stochastic optimization.
 \newblock In \emph{3rd International Conference on Learning Representations (ICLR)}, 2015.
 
+\bibitem[Korinek and Juelfs(2022)]{korinek2022}
+Anton Korinek and Megan Juelfs.
+\newblock Preparing for the (non-existent?) future of work.
+\newblock \emph{NBER Working Paper No. 30172}, 2022.
+
+\bibitem[Korinek and Stiglitz(2019)]{korinek2019}
+Anton Korinek and Joseph E. Stiglitz.
+\newblock Artificial intelligence and its implications for income distribution and unemployment.
+\newblock In Ajay Agrawal, Joshua Gans, and Avi Goldfarb, editors, \emph{The Economics of Artificial Intelligence: An Agenda}, pages 349--390. University of Chicago Press, 2019. (NBER Working Paper 24174, 2017.)
+
 \bibitem[Krause et al.(2017)]{krause2017}
 Adam J. Krause, Eti Ben Simon, Bryce A. Mander, et al.
 \newblock The sleep-deprived human brain.
 \newblock \emph{Nature Reviews Neuroscience}, 18(7):404--418, 2017.
+
+\bibitem[Kwa et al.(2025)]{kwa2025}
+Thomas Kwa, Ben West, Joel Becker, et al.
+\newblock Measuring AI ability to complete long software tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025. \emph{arXiv:2503.14499}.
 
 \bibitem[Landolt(2008)]{landolt2008}
 Hans-Peter Landolt.
@@ -531,15 +787,55 @@ Gregory M. Marcus, David G. Rosenthal, Gregory Nah, et al.
 \newblock Acute effects of coffee consumption on health among ambulatory adults.
 \newblock \emph{New England Journal of Medicine}, 388(12):1092--1100, 2023.
 
+\bibitem[Miller et al.(2024)]{miller2024}
+Sarah Miller, Elizabeth Rhodes, Alexander W. Bartik, David E. Broockman, Patrick K. Krause, and Eva Vivalt.
+\newblock Does income affect health? Evidence from a randomized controlled trial of a guaranteed income.
+\newblock \emph{NBER Working Paper No. 32711}, 2024 (revised August 2026).
+
+\bibitem[Murphy and Topel(2006)]{murphy2006}
+Kevin M. Murphy and Robert H. Topel.
+\newblock The value of health and longevity.
+\newblock \emph{Journal of Political Economy}, 114(5):871--904, 2006.
+
+\bibitem[Musk(2023/2024)]{musk2024}
+Elon Musk.
+\newblock Public remarks on AI abundance and ``universal high income.''
+\newblock In-conversation with UK Prime Minister Rishi Sunak (UK AI Safety Summit, Lancaster House, London, November 2, 2023) and remote address at Viva Technology (VivaTech, Paris, May 23, 2024).
+
 \bibitem[Newbury et al.(2021)]{newbury2021}
 Chloe R. Newbury, Rebecca Crowley, Kathleen Rastle, and Jakke Tamminen.
 \newblock Sleep deprivation and memory: Meta-analytic reviews of studies on sleep deprivation before and after learning.
 \newblock \emph{Psychological Bulletin}, 147(11):1215--1240, 2021.
 
+\bibitem[Nordhaus(2021)]{nordhaus2021}
+William D. Nordhaus.
+\newblock Are we approaching an economic singularity? Information technology and the future of economic growth.
+\newblock \emph{American Economic Journal: Macroeconomics}, 13(1):299--332, 2021.
+
+\bibitem[Noy and Zhang(2023)]{noy2023}
+Shakked Noy and Whitney Zhang.
+\newblock Experimental evidence on the productivity effects of generative artificial intelligence.
+\newblock \emph{Science}, 381(6654):187--192, 2023.
+
+\bibitem[Pencavel(2015)]{pencavel2015}
+John Pencavel.
+\newblock The productivity of working hours.
+\newblock \emph{The Economic Journal}, 125(589):2052--2076, 2015.
+
 \bibitem[Rasch and Born(2013)]{rasch2013}
 Bj\"orn Rasch and Jan Born.
 \newblock About sleep's role in memory.
 \newblock \emph{Physiological Reviews}, 93(2):681--766, 2013.
+
+\bibitem[Scott et al.(2021)]{scott2021}
+Andrew J. Scott, Martin Ellison, and David A. Sinclair.
+\newblock The economic value of targeting aging.
+\newblock \emph{Nature Aging}, 1(7):616--623, 2021.
+
+\bibitem[Sevilla et al.(2022)]{sevilla2022}
+Jaime Sevilla, Lennart Heim, Anson Ho, Tamay Besiroglu, Marius Hobbhahn, and Pablo Villalobos.
+\newblock Compute trends across three eras of machine learning.
+\newblock In \emph{2022 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. IEEE, 2022.
 
 \bibitem[Singh et al.(2023)]{singh2023}
 Sumeer Singh, Peter R. Keller, Ljoudmila Busija, et al.
@@ -580,6 +876,11 @@ Vinod Venkatraman, Y. M. Lisa Chuah, Scott A. Huettel, and Michael W. L. Chee.
 Vinod Venkatraman, Scott A. Huettel, Lisa Y. M. Chuah, John W. Payne, and Michael W. L. Chee.
 \newblock Sleep deprivation biases the neural mechanisms underlying economic preferences.
 \newblock \emph{Journal of Neuroscience}, 31(10):3712--3718, 2011.
+
+\bibitem[Vivalt et al.(2026)]{vivalt2026}
+Eva Vivalt, Elizabeth Rhodes, Alexander W. Bartik, David E. Broockman, Patrick Krause, and Sarah Miller.
+\newblock The employment effects of a guaranteed income: experimental evidence from two U.S. states.
+\newblock \emph{The Quarterly Journal of Economics}, 141(4):2675--2734, 2026. (NBER Working Paper 32719, 2024.)
 
 \bibitem[Wagner et al.(2004)]{wagner2004}
 Ullrich Wagner, Steffen Gais, Hilde Haider, Rolf Verleger, and Jan Born.
