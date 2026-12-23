@@ -1,0 +1,134 @@
+% figures/fig4_viz_glymphatic.tex
+% Appendix Dual-Panel Causal & Affective Coreference Visualization (mirrors Vaswani Fig. 4, p. 14)
+% Synchronized with PAPER_BLUEPRINT_AND_CITATIONS.md §4 Item 5:
+%   "大脑 永远 不会 铁打不坏 ， 但 它的 次日 判断 应该 清醒 — 这 正是 凌晨三点 最缺失的 。"
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily,
+  tokL/.style={anchor=east, font=\sffamily\fontsize{6.7}{7.5}\selectfont, text=vInk, inner sep=1.5pt},
+  tokR/.style={anchor=west, font=\sffamily\fontsize{6.7}{7.5}\selectfont, text=vInk, inner sep=1.5pt}
+]
+
+\def\dy{0.36}
+
+% Panel 1 (Left): Full Multi-Stage Self-Sleep Overview (Heads 3 & 4 overlaid)
+\begin{scope}[shift={(-3.35, 0)}]
+  \draw[draw=vGrayBorder, line width=0.52pt, rounded corners=4pt]
+    (-3.05, -6.28) rectangle (3.05, 0.78);
+  \fill[vHeadPurple, opacity=0.88] (-2.85, 0.34) rectangle (-2.65, 0.54);
+  \fill[vHeadGreen, opacity=0.88]  (-2.58, 0.34) rectangle (-2.38, 0.54);
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{7.1}{8}\selectfont, text=vInk]
+    at (-2.30, 0.44) {Cycle 5 --- 全句多头睡眠映射};
+  \node[anchor=west, font=\sffamily\fontsize{5.9}{6.7}\selectfont\color{vMuted}]
+    at (-2.85, 0.14) {(All Tokens: Heads 3 \& 4 Causal/Affective Routing)};
+
+  \foreach \i/\txt in {
+    1/{大脑},
+    2/{永远},
+    3/{不会},
+    4/{铁打不坏},
+    5/{，},
+    6/{但},
+    7/{它的},
+    8/{次日},
+    9/{判断},
+    10/{应该},
+    11/{清醒},
+    12/{—},
+    13/{这},
+    14/{正是},
+    15/{凌晨三点},
+    16/{最缺失的},
+    17/{。}
+  } {
+    \pgfmathsetmacro{\yy}{-(\i-1)*\dy - 0.24}
+    \node[tokL] (AL\i) at (-1.15, \yy) {\txt};
+    \node[tokR] (AR\i) at ( 1.15, \yy) {\txt};
+  }
+
+  % Background distributed structural weights across full sentence
+  \foreach \l/\r/\col/\w in {
+    1/1/vHeadPurple/0.45,
+    1/4/vHeadPurple/0.55,
+    4/1/vHeadPurple/0.48,
+    7/1/vHeadPurple/0.85,
+    7/9/vHeadGreen/0.62,
+    9/11/vHeadGreen/0.78,
+    11/1/vHeadPurple/0.52,
+    11/9/vHeadGreen/0.66,
+    13/11/vHeadPurple/0.74,
+    15/4/vHeadGreen/0.50,
+    15/16/vHeadGreen/0.82,
+    16/11/vHeadPurple/0.80,
+    16/15/vHeadGreen/0.88,
+    8/9/vHeadPurple/0.40,
+    10/11/vHeadGreen/0.42
+  } {
+    \pgfmathsetmacro{\lw}{0.28 + 1.95*\w}
+    \pgfmathsetmacro{\op}{0.10 + 0.65*\w}
+    \draw[\col, line width=\lw pt, opacity=\op]
+      (AL\l.east) .. controls (-0.25, {-(\l-1)*\dy - 0.24}) and (0.25, {-(\r-1)*\dy - 0.24}) .. (AR\r.west);
+  }
+\end{scope}
+
+% Panel 2 (Right): Isolated Sharp Coreference from "它的" (its) & "最缺失的" (missing)
+\begin{scope}[shift={(3.35, 0)}]
+  \draw[draw=vGrayBorder, line width=0.52pt, rounded corners=4pt]
+    (-3.05, -6.28) rectangle (3.05, 0.78);
+  \fill[vHeadPurple, opacity=0.88] (-2.85, 0.34) rectangle (-2.65, 0.54);
+  \fill[vHeadGreen, opacity=0.88]  (-2.58, 0.34) rectangle (-2.38, 0.54);
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{7.1}{8}\selectfont, text=vInk]
+    at (-2.30, 0.44) {隔离焦点：「它的」与「最缺失的」};
+  \node[anchor=west, font=\sffamily\fontsize{5.9}{6.7}\selectfont\color{vMuted}]
+    at (-2.85, 0.14) {(Isolated Sharp Anaphora: ``its'' $\rightarrow$ ``The Brain'' / ``3 AM'')};
+
+  \foreach \i/\txt in {
+    1/{大脑},
+    2/{永远},
+    3/{不会},
+    4/{铁打不坏},
+    5/{，},
+    6/{但},
+    7/{它的},
+    8/{次日},
+    9/{判断},
+    10/{应该},
+    11/{清醒},
+    12/{—},
+    13/{这},
+    14/{正是},
+    15/{凌晨三点},
+    16/{最缺失的},
+    17/{。}
+  } {
+    \pgfmathsetmacro{\yy}{-(\i-1)*\dy - 0.24}
+    \node[tokL] (BL\i) at (-1.15, \yy) {\txt};
+    \node[tokR] (BR\i) at ( 1.15, \yy) {\txt};
+  }
+
+  % Custom-fitted highlight pills hugging "它的" (7) & "最缺失的" (16)
+  \fill[vHeadPurple!16, rounded corners=1.2pt] (-1.86, {-6*\dy - 0.37})  rectangle (-1.12, {-6*\dy - 0.11});
+  \fill[vHeadGreen!16, rounded corners=1.2pt]  (-2.36, {-15*\dy - 0.37}) rectangle (-1.12, {-15*\dy - 0.11});
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadPurple] at (-1.15, {-6*\dy - 0.24})  {它的};
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadGreen]  at (-1.15, {-15*\dy - 0.24}) {最缺失的};
+
+  % Sharp purple & green coreference resolution beams (Vaswani p. 14 twin!)
+  \foreach \l/\r/\col/\w in {
+    7/1/vHeadPurple/0.96,
+    7/4/vHeadPurple/0.46,
+    7/9/vHeadGreen/0.86,
+    7/11/vHeadGreen/0.64,
+    16/1/vHeadPurple/0.58,
+    16/11/vHeadPurple/0.94,
+    16/15/vHeadGreen/0.96,
+    16/9/vHeadGreen/0.74
+  } {
+    \pgfmathsetmacro{\lw}{0.30 + 2.15*\w}
+    \pgfmathsetmacro{\op}{0.12 + 0.74*\w}
+    \draw[\col, line width=\lw pt, opacity=\op]
+      (BL\l.east) .. controls (-0.25, {-(\l-1)*\dy - 0.24}) and (0.25, {-(\r-1)*\dy - 0.24}) .. (BR\r.west);
+  }
+\end{scope}
+
+\end{tikzpicture}

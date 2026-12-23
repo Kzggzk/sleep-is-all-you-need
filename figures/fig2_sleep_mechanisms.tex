@@ -1,0 +1,137 @@
+% figures/fig2_sleep_mechanisms.tex
+% Figure 2: (left) Scaled Glymphatic Dot-Product Sleep, (right) Multi-Stage Ultradian Sleep
+% Exact visual twin of Vaswani et al. (2017) Figure 2 with 3D h-stacked heads
+% Synchronized with PAPER_BLUEPRINT_AND_CITATIONS.md Equations (1)-(2)
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  font=\sffamily,
+  line cap=round,
+  line join=round,
+  arr/.style={->, line width=0.72pt, draw=vInk, rounded corners=3pt},
+  wire/.style={line width=0.72pt, draw=vInk, rounded corners=3pt},
+  box/.style={
+    rectangle,
+    rounded corners=3pt,
+    line width=0.68pt,
+    align=center,
+    text=vInk,
+    inner sep=2.5pt,
+    font=\sffamily\fontsize{7.6}{8.8}\selectfont
+  },
+  matmul/.style={box, fill=vLavender, draw=vLavenderBorder},
+  scaleb/.style={box, fill=vYellow, draw=vYellowBorder},
+  maskb/.style={box, fill=vCoral, draw=vCoralBorder},
+  softb/.style={box, fill=vGreen, draw=vGreenBorder},
+  linb/.style={box, fill=vLavender, draw=vLavenderBorder},
+  sdpa/.style={box, fill=vPeach, draw=vPeachBorder},
+  concatb/.style={box, fill=vYellow, draw=vYellowBorder},
+  shadowcard/.style={
+    rectangle,
+    rounded corners=3pt,
+    line width=0.58pt
+  }
+]
+
+% =============================================================================
+% LEFT PANEL: Scaled Glymphatic Dot-Product Sleep
+% =============================================================================
+\node[font=\sffamily\bfseries\fontsize{8.8}{10.0}\selectfont, text=vInk]
+  at (-3.15, 6.76) {Scaled Glymphatic Dot-Product Sleep};
+\node[font=\sffamily\fontsize{6.5}{7.4}\selectfont\color{vMuted}]
+  at (-3.15, 6.42) {缩放类淋巴点积睡眠机制（Eq. 1）};
+
+% Inputs Q_wake, K_hipp, V_cort (bold matrix notation matching Eq. 1)
+\node[font=\sffamily\fontsize{8.3}{9}\selectfont, text=vInk] (L_Q) at (-4.26, 0.00) {$\bm{Q}_{\text{wake}}$};
+\node[font=\sffamily\fontsize{8.3}{9}\selectfont, text=vInk] (L_K) at (-3.24, 0.00) {$\bm{K}_{\text{hipp}}$};
+\node[font=\sffamily\fontsize{8.3}{9}\selectfont, text=vInk] (L_V) at (-1.94, 0.00) {$\bm{V}_{\text{cort}}$};
+
+\node[font=\sffamily\fontsize{5.8}{6.4}\selectfont\color{vMuted}] at (-4.26, -0.35) {日间经历};
+\node[font=\sffamily\fontsize{5.8}{6.4}\selectfont\color{vMuted}] at (-3.24, -0.35) {海马索引};
+\node[font=\sffamily\fontsize{5.8}{6.4}\selectfont\color{vMuted}] at (-1.94, -0.35) {皮层权重};
+
+% Blocks (generous vertical & horizontal padding around subscripts)
+\node[matmul, minimum width=2.42cm, minimum height=0.52cm] (L_mm1) at (-3.75, 1.05) {MatMul};
+\node[scaleb, minimum width=2.42cm, minimum height=0.66cm] (L_sc)  at (-3.75, 2.06)
+  {Scale ($1/\sqrt{d_{\text{SWS}}}$)\\[-1pt]{\fontsize{5.6}{6.2}\selectfont\color{vMuted}$>60\%$ 间质扩张（小鼠）}};
+\node[maskb,  minimum width=2.42cm, minimum height=0.66cm] (L_mk)  at (-3.75, 3.12)
+  {Mask ($\bm{M}_{\text{3AM}}=-\infty$)\\[-1pt]{\fontsize{5.7}{6.3}\selectfont\color{vMuted}防凌晨3点刷手机}};
+\node[softb,  minimum width=2.42cm, minimum height=0.52cm] (L_sm)  at (-3.75, 4.12) {SoftMax};
+\node[matmul, minimum width=3.04cm, minimum height=0.56cm] (L_mm2) at (-3.10, 5.18) {MatMul};
+
+% Arrows
+\draw[arr] (L_Q.north) -- (-4.26, 0.79);
+\draw[arr] (L_K.north) -- (-3.24, 0.79);
+\draw[arr] (L_mm1.north) -- (L_sc.south);
+\draw[arr] (L_sc.north)  -- (L_mk.south);
+\draw[arr] (L_mk.north)  -- (L_sm.south);
+\draw[arr] (L_sm.north)  -- (-3.75, 4.90);
+\draw[arr] (L_V.north)   -- (-1.94, 4.90);
+\draw[arr] (L_mm2.north) -- (-3.10, 6.00);
+
+% =============================================================================
+% RIGHT PANEL: Multi-Stage Ultradian Sleep (h = 4)
+% =============================================================================
+\node[font=\sffamily\bfseries\fontsize{8.8}{10.0}\selectfont, text=vInk]
+  at (2.68, 6.76) {Multi-Stage Ultradian Sleep};
+\node[font=\sffamily\fontsize{6.5}{7.4}\selectfont\color{vMuted}]
+  at (2.68, 6.42) {多头超昼夜分期睡眠（$h=4$ 阶段，Eq. 2）};
+
+% Inputs V, K, Q (exact Vaswani Fig. 2 left-to-right order + bold Eq. 2 notation!)
+\node[font=\sffamily\fontsize{8.5}{9}\selectfont, text=vInk] (R_V) at (1.18, 0.00) {$\bm{V}$};
+\node[font=\sffamily\fontsize{8.5}{9}\selectfont, text=vInk] (R_K) at (2.68, 0.00) {$\bm{K}$};
+\node[font=\sffamily\fontsize{8.5}{9}\selectfont, text=vInk] (R_Q) at (4.18, 0.00) {$\bm{Q}$};
+
+\node[font=\sffamily\fontsize{5.8}{6.4}\selectfont\color{vMuted}] at (1.18, -0.35) {皮层权重};
+\node[font=\sffamily\fontsize{5.8}{6.4}\selectfont\color{vMuted}] at (2.68, -0.35) {海马索引};
+\node[font=\sffamily\fontsize{5.8}{6.4}\selectfont\color{vMuted}] at (4.18, -0.35) {日间经历};
+
+% 3D stacked Linear boxes (V, K, Q) — 4 layered cards depicting h=4 heads
+\foreach \cx in {1.18, 2.68, 4.18} {
+  \node[shadowcard, fill=vLavender!45, draw=vLavenderBorder!68,
+        minimum width=1.18cm, minimum height=0.52cm] at ({\cx + 0.18}, 1.40) {};
+  \node[shadowcard, fill=vLavender!66, draw=vLavenderBorder!80,
+        minimum width=1.18cm, minimum height=0.52cm] at ({\cx + 0.12}, 1.34) {};
+  \node[shadowcard, fill=vLavender!84, draw=vLavenderBorder!90,
+        minimum width=1.18cm, minimum height=0.52cm] at ({\cx + 0.06}, 1.28) {};
+}
+\node[linb, minimum width=1.18cm, minimum height=0.52cm] (R_linV) at (1.18, 1.22) {Linear};
+\node[linb, minimum width=1.18cm, minimum height=0.52cm] (R_linK) at (2.68, 1.22) {Linear};
+\node[linb, minimum width=1.18cm, minimum height=0.52cm] (R_linQ) at (4.18, 1.22) {Linear};
+
+% 3D stacked Scaled Dot-Product Sleep box (h = 4 parallel biological stages)
+\node[shadowcard, fill=vPeach!45, draw=vPeachBorder!68,
+      minimum width=4.08cm, minimum height=1.00cm] at (2.92, 3.00) {};
+\node[shadowcard, fill=vPeach!66, draw=vPeachBorder!80,
+      minimum width=4.08cm, minimum height=1.00cm] at (2.84, 2.92) {};
+\node[shadowcard, fill=vPeach!84, draw=vPeachBorder!90,
+      minimum width=4.08cm, minimum height=1.00cm] at (2.76, 2.84) {};
+\node[sdpa, minimum width=4.08cm, minimum height=1.00cm] (R_sdpa) at (2.68, 2.76)
+  {Scaled Glymphatic Dot-Product Sleep\\[-0.5pt]{\fontsize{6.1}{7.1}\selectfont\color{vMuted}N1 Gating $\cdot$ N2 Spindles $\cdot$ N3 SWS $\cdot$ REM}};
+
+% Floating h label (iconic Vaswani Fig. 2 detail!)
+\node[font=\sffamily\fontsize{8.8}{9.6}\selectfont, text=vInk] at (5.52, 2.88) {$h=4$};
+
+% Concat & Top Linear
+\node[concatb, minimum width=3.36cm, minimum height=0.54cm] (R_cat)  at (2.68, 4.24) {Concat};
+\node[linb,    minimum width=3.36cm, minimum height=0.54cm] (R_linO) at (2.68, 5.18) {Linear};
+
+% Arrows (Right panel)
+\draw[arr] (R_V.north) -- (R_linV.south);
+\draw[arr] (R_K.north) -- (R_linK.south);
+\draw[arr] (R_Q.north) -- (R_linQ.south);
+
+\draw[arr] (R_linV.north) -- (1.18, 2.26);
+\draw[arr] (R_linK.north) -- (2.68, 2.26);
+\draw[arr] (R_linQ.north) -- (4.18, 2.26);
+
+% Multi-head outputs converging into Concat
+\draw[arr] (2.68, 3.26) -- (R_cat.south);
+\draw[arr] (1.68, 3.26) -- (1.68, 3.58) -- (2.28, 3.58) -- (2.28, 3.95);
+\draw[arr] (3.68, 3.26) -- (3.68, 3.58) -- (3.08, 3.58) -- (3.08, 3.95);
+
+\draw[arr] (R_cat.north)  -- (R_linO.south);
+\draw[arr] (R_linO.north) -- (2.68, 5.98);
+
+\end{tikzpicture}

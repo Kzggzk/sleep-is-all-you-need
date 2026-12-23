@@ -1,0 +1,248 @@
+% figures/fig1_sleeper_arch.tex
+% Figure 1: The SleepFormer — biological model architecture
+% Exact structural & color-palette visual twin of Vaswani et al. (2017) Fig. 1
+% Synchronized with PAPER_BLUEPRINT_AND_CITATIONS.md Equations (1)-(4)
+% Designed natively within NeurIPS 2017 textwidth (5.5in = 13.97cm)
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  font=\sffamily,
+  line cap=round,
+  line join=round,
+  arr/.style={->, line width=0.72pt, draw=vInk, rounded corners=3.5pt},
+  wire/.style={line width=0.72pt, draw=vInk, rounded corners=3.5pt},
+  basebox/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=vInk!75,
+    line width=0.65pt,
+    align=center,
+    text=vInk,
+    inner sep=2.4pt
+  },
+  embbox/.style={
+    basebox,
+    fill=vCoral,
+    draw=vCoralBorder,
+    minimum width=3.14cm,
+    minimum height=0.80cm,
+    font=\sffamily\fontsize{7.6}{8.9}\selectfont
+  },
+  attbox/.style={
+    basebox,
+    fill=vPeach,
+    draw=vPeachBorder,
+    minimum width=3.14cm,
+    minimum height=0.90cm,
+    font=\sffamily\fontsize{7.4}{8.6}\selectfont
+  },
+  ffnbox/.style={
+    basebox,
+    fill=vBlue,
+    draw=vBlueBorder,
+    minimum width=3.14cm,
+    minimum height=0.84cm,
+    font=\sffamily\fontsize{7.4}{8.6}\selectfont
+  },
+  normbox/.style={
+    basebox,
+    fill=vYellow,
+    draw=vYellowBorder,
+    minimum width=3.14cm,
+    minimum height=0.46cm,
+    font=\sffamily\fontsize{7.4}{8.4}\selectfont
+  },
+  linbox/.style={
+    basebox,
+    fill=vLavender,
+    draw=vLavenderBorder,
+    minimum width=3.14cm,
+    minimum height=0.48cm,
+    font=\sffamily\fontsize{7.6}{8.6}\selectfont
+  },
+  softbox/.style={
+    basebox,
+    fill=vGreen,
+    draw=vGreenBorder,
+    minimum width=3.14cm,
+    minimum height=0.48cm,
+    font=\sffamily\fontsize{7.6}{8.6}\selectfont
+  },
+  stackbox/.style={
+    rectangle,
+    rounded corners=7pt,
+    fill=vGray,
+    draw=vGrayBorder,
+    line width=0.75pt
+  },
+  peplus/.style={
+    circle,
+    draw=vInk,
+    fill=white,
+    line width=0.7pt,
+    minimum size=0.42cm,
+    inner sep=0pt,
+    font=\sffamily\bfseries\fontsize{9}{9}\selectfont
+  },
+  io/.style={
+    align=center,
+    text=vInk,
+    font=\sffamily\fontsize{7.7}{9.0}\selectfont
+  }
+]
+
+% Coordinates for column centers
+\def\xE{-2.55}
+\def\xD{2.55}
+
+% -----------------------------------------------------------------------------
+% Background N x Encoder & Decoder Stack Containers (drawn first)
+% -----------------------------------------------------------------------------
+% Encoder container (left, 2 sub-layers)
+\draw[stackbox] (-4.68, 2.95) rectangle (-0.72, 7.86);
+\node[anchor=north west, font=\sffamily\fontsize{6.2}{7.0}\selectfont\color{vMuted}]
+  at (-4.55, 7.77) {Waking Encoder};
+
+% Decoder container (right, 3 sub-layers)
+\draw[stackbox] (0.72, 2.95) rectangle (4.68, 10.02);
+\node[anchor=north east, font=\sffamily\fontsize{6.2}{7.0}\selectfont\color{vMuted}]
+  at (4.55, 9.93) {Nocturnal Decoder};
+
+% N x stack multiplicity labels (iconic Vaswani left/right callouts)
+\node[align=right, font=\sffamily\fontsize{8.4}{9.6}\selectfont, text=vInk]
+  at (-5.44, 5.40) {$N\times$\\{\fontsize{6.1}{7.0}\selectfont\color{vMuted}(Waking)}};
+\node[align=left, font=\sffamily\fontsize{8.4}{9.6}\selectfont, text=vInk]
+  at (5.44, 6.48) {$N\times$\\{\fontsize{6.1}{7.0}\selectfont\color{vMuted}(5--6 Cycles)}};
+
+% -----------------------------------------------------------------------------
+% Bottom Inputs & Outputs
+% -----------------------------------------------------------------------------
+\node[io] (in_lbl) at (\xE, 0.00)
+  {Inputs\\[-1pt]{\fontsize{6.4}{7.4}\selectfont\color{vMuted}日间感官与行情输入}};
+\node[io] (out_lbl) at (\xD, 0.00)
+  {Rest Inputs (shifted right)\\[-1pt]{\fontsize{6.4}{7.4}\selectfont\color{vMuted}熄灯睡眠序列 ($<3\,\text{lux}$)}};
+
+% Embeddings
+\node[embbox] (enc_emb) at (\xE, 1.12)
+  {Hippocampal Episodic\\[-1pt]Embedding\\[-1pt]{\fontsize{6.0}{6.8}\selectfont\color{vMuted}海马体情景记忆嵌入}};
+\node[embbox] (dec_emb) at (\xD, 1.12)
+  {Dark-Room State\\[-1pt]Embedding\\[-1pt]{\fontsize{6.0}{6.8}\selectfont\color{vMuted}暗室睡眠阶段嵌入}};
+
+% Positional Encoding (+) junctions & sine-wave circles
+\node[peplus] (enc_plus) at (\xE, 2.22) {$+$};
+\node[peplus] (dec_plus) at (\xD, 2.22) {$+$};
+
+% Left sine-wave icon + label
+\draw[draw=vInk, fill=white, line width=0.68pt] (-4.12, 2.22) circle (0.28cm);
+\draw[draw=vInk, line width=0.72pt, domain=-0.20:0.20, smooth, samples=30]
+  plot ({-4.12 + \x}, {2.22 + 0.12*sin(deg(\x*15.7))});
+\node[align=right, font=\sffamily\fontsize{7.0}{8.1}\selectfont, text=vInk]
+  at (-5.48, 2.22) {Circadian\\[-1pt]Positional\\[-1pt]Encoding\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}昼夜节律 Process C}};
+\draw[arr] (-3.84, 2.22) -- (enc_plus.west);
+
+% Right sine-wave icon + label
+\draw[draw=vInk, fill=white, line width=0.68pt] (4.12, 2.22) circle (0.28cm);
+\draw[draw=vInk, line width=0.72pt, domain=-0.20:0.20, smooth, samples=30]
+  plot ({4.12 + \x}, {2.22 + 0.12*sin(deg(\x*15.7))});
+\node[align=left, font=\sffamily\fontsize{7.0}{8.1}\selectfont, text=vInk]
+  at (5.48, 2.22) {Circadian\\[-1pt]Positional\\[-1pt]Encoding\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}昼夜节律 Process C}};
+\draw[arr] (3.84, 2.22) -- (dec_plus.east);
+
+% -----------------------------------------------------------------------------
+% ENCODER SUB-LAYERS (Left Column — Waking Day Encoder)
+% -----------------------------------------------------------------------------
+\node[attbox] (enc_mha) at (\xE, 4.02)
+  {Multi-Head\\[-1pt]Waking Attention\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}日间多头注意编码}};
+\node[normbox] (enc_norm1) at (\xE, 4.92)
+  {Add \& Synaptic Load};
+
+\node[ffnbox] (enc_ffn) at (\xE, 6.12)
+  {Working Memory\\[-1pt]Feed-Forward\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}工作记忆前馈累积}};
+\node[normbox] (enc_norm2) at (\xE, 7.00)
+  {Add \& Adenosine Load};
+
+% -----------------------------------------------------------------------------
+% DECODER SUB-LAYERS (Right Column — Nocturnal SleepFormer Decoder)
+% -----------------------------------------------------------------------------
+\node[attbox] (dec_mmha) at (\xD, 4.02)
+  {Masked Multi-Head\\[-1pt]Anti-3AM Self-Sleep\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}防凌晨3点刷手机掩码}};
+\node[normbox] (dec_norm1) at (\xD, 4.92)
+  {Add \& GlymphNorm};
+
+\node[attbox] (dec_cross) at (\xD, 6.32)
+  {Multi-Stage Cross-Sleep\\[-1pt]Hipp.$\rightarrow$Cortex Replay\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}海马体—新皮层夜间重放}};
+\node[normbox] (dec_norm2) at (\xD, 7.22)
+  {Add \& GlymphNorm};
+
+\node[ffnbox] (dec_ffn) at (\xD, 8.36)
+  {SHY Synaptic\\[-1pt]Down-Selection FFN\\[-1pt]{\fontsize{5.9}{6.7}\selectfont\color{vMuted}突触稳态下调前馈}};
+\node[normbox] (dec_norm3) at (\xD, 9.24)
+  {Add \& GlymphNorm};
+
+% -----------------------------------------------------------------------------
+% TOP OUTPUT HEAD (Above Decoder)
+% -----------------------------------------------------------------------------
+\node[linbox] (top_lin) at (\xD, 10.54)
+  {Morning Awakening Linear};
+\node[softbox] (top_soft) at (\xD, 11.28)
+  {Morning Clarity Softmax};
+\node[io] (prob_lbl) at (\xD, 12.22)
+  {Clarity, Emotion \& Insight Probabilities\\[-1pt]{\fontsize{6.4}{7.4}\selectfont\color{vMuted}次日清醒度、情绪稳定与顿悟概率}};
+
+% -----------------------------------------------------------------------------
+% ARROWS & ROUTING (Zero Crossing Wires!)
+% -----------------------------------------------------------------------------
+% Bottom -> Embeddings -> Plus
+\draw[arr] (in_lbl.north) -- (enc_emb.south);
+\draw[arr] (enc_emb.north) -- (enc_plus.south);
+\draw[arr] (out_lbl.north) -- (dec_emb.south);
+\draw[arr] (dec_emb.north) -- (dec_plus.south);
+
+% Encoder Sub-layer 1: 3 prongs + Left Residual Loop
+\draw[wire] (enc_plus.north) -- (\xE, 3.24);
+\draw[arr] (\xE, 3.24) -- (enc_mha.south);
+\draw[arr] (\xE, 3.24) -| ({\xE - 0.68}, 3.57);
+\draw[arr] (\xE, 3.24) -| ({\xE + 0.68}, 3.57);
+\draw[arr] (\xE, 3.12) -- (-4.38, 3.12) -- (-4.38, 4.92) -- (enc_norm1.west);
+\draw[arr] (enc_mha.north) -- (enc_norm1.south);
+
+% Encoder Sub-layer 2: FFN + Left Residual Loop
+\draw[arr] (enc_norm1.north) -- (enc_ffn.south);
+\draw[arr] (\xE, 5.42) -- (-4.38, 5.42) -- (-4.38, 7.00) -- (enc_norm2.west);
+\draw[arr] (enc_ffn.north) -- (enc_norm2.south);
+
+% Decoder Sub-layer 1: Masked Self-Sleep 3 prongs + Right Residual Loop
+\draw[wire] (dec_plus.north) -- (\xD, 3.24);
+\draw[arr] (\xD, 3.24) -- (dec_mmha.south);
+\draw[arr] (\xD, 3.24) -| ({\xD - 0.68}, 3.57);
+\draw[arr] (\xD, 3.24) -| ({\xD + 0.68}, 3.57);
+\draw[arr] (\xD, 3.12) -- (4.38, 3.12) -- (4.38, 4.92) -- (dec_norm1.east);
+\draw[arr] (dec_mmha.north) -- (dec_norm1.south);
+
+% Iconic Vaswani Encoder -> Decoder Cross-Sleep Bridge (K & V prongs!)
+\draw[wire] (enc_norm2.north) -- (\xE, 8.10) -- (0.00, 8.10) -- (0.00, 5.50) -- ({\xD}, 5.50);
+\draw[arr] ({\xD - 0.72}, 5.50) -- ({\xD - 0.72}, 5.87);
+\draw[arr] ({\xD}, 5.50) -- ({\xD}, 5.87);
+% Crisp bold-matrix K, V, Q micro-labels matching main.tex Eq. (1)-(2)
+\node[font=\sffamily\fontsize{5.9}{6.2}\selectfont\color{vMuted}] at ({\xD - 0.96}, 5.66) {$\bm{K}$};
+\node[font=\sffamily\fontsize{5.9}{6.2}\selectfont\color{vMuted}] at ({\xD - 0.22}, 5.66) {$\bm{V}$};
+\node[font=\sffamily\fontsize{5.9}{6.2}\selectfont\color{vMuted}] at ({\xD + 0.96}, 5.66) {$\bm{Q}$};
+
+% Decoder Sub-layer 1 -> Sub-layer 2 Query (Q prong) + Right Residual Loop
+\draw[wire] (dec_norm1.north) -- (\xD, 5.32);
+\draw[arr] (\xD, 5.32) -| ({\xD + 0.72}, 5.87);
+\draw[arr] (\xD, 5.32) -- (4.38, 5.32) -- (4.38, 7.22) -- (dec_norm2.east);
+\draw[arr] (dec_cross.north) -- (dec_norm2.south);
+
+% Decoder Sub-layer 3: SHY FFN + Right Residual Loop
+\draw[arr] (dec_norm2.north) -- (dec_ffn.south);
+\draw[arr] (\xD, 7.68) -- (4.38, 7.68) -- (4.38, 9.24) -- (dec_norm3.east);
+\draw[arr] (dec_ffn.north) -- (dec_norm3.south);
+
+% Top Linear -> Softmax -> Probabilities
+\draw[arr] (dec_norm3.north) -- (top_lin.south);
+\draw[arr] (top_lin.north) -- (top_soft.south);
+\draw[arr] (top_soft.north) -- (prob_lbl.south);
+
+\end{tikzpicture}

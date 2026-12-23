@@ -1,0 +1,223 @@
+% figures/fig_empirical_benchmarks.tex
+% Main-Text Empirical Synthesis Chart (Figure 3, 2x2 pure vector TikZ)
+% Plots ONLY 100% primary-verified peer-reviewed numbers:
+%   (a) Insight Rate (Wagner et al. 2004, Nature [37]) & Memory d' (Yoo et al. 2007b [42])
+%   (b) Glymphatic Interstitial alpha & Abeta Clearance (Xie et al. 2013 [40], live mice; human CSF [16])
+%   (c) Amygdala Reactivity (Yoo et al. 2007a [41]) & Risk alpha (Venkatraman et al. 2011 [36])
+%   (d) Meta-Analytic |g| (Lim & Dinges 2010 [25]; Newbury et al. 2021 [27]) & Disruptors (Chang 2015 [10]; Drake 2013 [15])
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily,
+  panel/.style={draw=vGrayBorder, line width=0.55pt, rounded corners=3.5pt, fill=white},
+  ptitle/.style={anchor=west, font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=vInk},
+  psub/.style={anchor=west, font=\sffamily\fontsize{5.8}{6.6}\selectfont, text=vMuted},
+  barlbl/.style={font=\sffamily\fontsize{6.3}{7.0}\selectfont, text=vInk, align=center},
+  vallbl/.style={font=\sffamily\bfseries\fontsize{6.5}{7.1}\selectfont, text=vInk},
+  ax/.style={draw=vInk!70, line width=0.55pt},
+  gridl/.style={draw=vGrayBorder!60, dashed, line width=0.35pt}
+]
+
+% =============================================================================
+% Panel (a): Top-Left — Insight & Memory Encoding (Wagner 2004; Yoo 2007b)
+% =============================================================================
+\begin{scope}[shift={(-3.35, 2.25)}]
+  \draw[panel] (-3.05, -2.02) rectangle (3.05, 1.92);
+  \node[ptitle] at (-2.85, 1.66) {(a) 顿悟与记忆编码 (Insight \& Encoding)};
+  \node[psub]   at (-2.85, 1.38) {Wagner et al. (2004) Nature; Yoo et al. (2007b) Nat. Neurosci.};
+
+  % Sub-chart left: Wagner 2004 Insight % (y0 = -1.25, 60% = +0.51 -> 0.02933 cm/%)
+  \draw[gridl] (-2.65, -0.37) -- (-0.15, -0.37);
+  \draw[gridl] (-2.65,  0.51) -- (-0.15,  0.51);
+  \draw[ax] (-2.65, -1.25) -- (-0.15, -1.25);
+  \draw[ax] (-2.65, -1.25) -- (-2.65, 0.92);
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.68, -1.25) {0\%};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.68, -0.37) {30\%};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.68,  0.51) {60\%};
+
+  % Sleep 59.1% (h = 1.734cm) vs Wake 22.7% (h = 0.666cm)
+  \fill[vGreen, draw=vGreenBorder, line width=0.6pt, rounded corners=1.2pt]
+    (-2.35, -1.25) rectangle (-1.55, 0.484);
+  \node[vallbl] at (-1.95, 0.67) {59.1\%};
+  \node[barlbl] at (-1.95, -1.56) {8h 睡眠\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Sleep}};
+
+  \fill[vCoral, draw=vCoralBorder, line width=0.6pt, rounded corners=1.2pt]
+    (-1.25, -1.25) rectangle (-0.45, -0.584);
+  \node[vallbl] at (-0.85, -0.39) {22.7\%};
+  \node[barlbl] at (-0.85, -1.56) {熬夜清醒\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Wake}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=vHeadGreen]
+    at (-1.38, 1.04) {$2.6\times$ ($p=0.014$)};
+
+  % Sub-chart right: Yoo 2007b Recognition d' (linear 0..3.0 -> 2.05cm; 1.0 = 0.683cm)
+  \draw[gridl] (0.45, -0.567) -- (2.82, -0.567);
+  \draw[gridl] (0.45,  0.117) -- (2.82,  0.117);
+  \draw[gridl] (0.45,  0.800) -- (2.82,  0.800);
+  \draw[ax] (0.45, -1.25) -- (2.82, -1.25);
+  \draw[ax] (0.45, -1.25) -- (0.45, 0.92);
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.42, -1.250) {0};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.42, -0.567) {1.0};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.42,  0.117) {2.0};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.42,  0.800) {3.0};
+
+  % Rested d'=2.58 (h=1.763) vs 35h TSD d'=2.17 (h=1.483)
+  \fill[vBlue, draw=vBlueBorder, line width=0.6pt, rounded corners=1.2pt]
+    (0.75, -1.25) rectangle (1.50, 0.513);
+  \node[vallbl] at (1.125, 0.69) {$2.58$};
+  \node[barlbl] at (1.125, -1.56) {正常睡眠\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Rested $d'$}};
+
+  \fill[vPeach, draw=vPeachBorder, line width=0.6pt, rounded corners=1.2pt]
+    (1.80, -1.25) rectangle (2.55, 0.233);
+  \node[vallbl] at (2.175, 0.42) {$2.17$};
+  \node[barlbl] at (2.175, -1.56) {35h 不睡\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}TSD $d'$}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=vCoralBorder]
+    at (1.68, 1.04) {$-19\%$ ($p<0.031$)};
+\end{scope}
+
+% =============================================================================
+% Panel (b): Top-Right — Glymphatic Interstitial Space & Clearance (Xie 2013)
+% =============================================================================
+\begin{scope}[shift={(3.35, 2.25)}]
+  \draw[panel] (-3.05, -2.02) rectangle (3.05, 1.92);
+  \node[ptitle] at (-2.85, 1.66) {(b) 类淋巴冲洗扩张 (Glymphatic Flush)};
+  \node[psub]   at (-2.85, 1.38) {Xie et al. (2013) Science (live mice); human CSF: Fultz et al. (2019)};
+
+  % Left: Interstitial fraction alpha (14.1% -> 23.4%, max 30% = 2.05cm)
+  \draw[gridl] (-2.62, -0.225) -- (-0.15, -0.225);
+  \draw[gridl] (-2.62,  0.800) -- (-0.15,  0.800);
+  \draw[ax] (-2.62, -1.25) -- (-0.15, -1.25);
+  \draw[ax] (-2.62, -1.25) -- (-2.62, 0.92);
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.65, -1.250) {0\%};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.65, -0.225) {15\%};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.65,  0.800) {30\%};
+
+  \fill[vYellow, draw=vYellowBorder, line width=0.6pt, rounded corners=1.2pt]
+    (-2.32, -1.25) rectangle (-1.52, -0.286);
+  \node[vallbl, fill=white, inner sep=1pt] at (-1.92, -0.07) {14.1\%};
+  \node[barlbl] at (-1.92, -1.56) {清醒态\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Awake $\alpha$}};
+
+  \fill[vBlue, draw=vBlueBorder, line width=0.6pt, rounded corners=1.2pt]
+    (-1.22, -1.25) rectangle (-0.42, 0.349);
+  \node[vallbl] at (-0.82, 0.53) {23.4\%};
+  \node[barlbl] at (-0.82, -1.56) {睡眠态\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Sleep $\alpha$}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=vHeadBlue]
+    at (-1.35, 1.04) {$>+60\%$ ($p<0.01$)};
+
+  % Right: Relative A-beta Clearance Rate (1.0x vs 2.0x)
+  \draw[gridl] (0.48, -0.35) -- (2.82, -0.35);
+  \draw[gridl] (0.48,  0.55) -- (2.82,  0.55);
+  \draw[ax] (0.48, -1.25) -- (2.82, -1.25);
+  \draw[ax] (0.48, -1.25) -- (0.48, 0.92);
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45, -1.25) {0};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45, -0.35) {1$\times$};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45,  0.55) {2$\times$};
+
+  \fill[vGray, draw=vGrayBorder, line width=0.6pt, rounded corners=1.2pt]
+    (0.78, -1.25) rectangle (1.53, -0.35);
+  \node[vallbl] at (1.155, -0.15) {$1.0\times$};
+  \node[barlbl] at (1.155, -1.56) {清醒清除\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Awake A$\beta$}};
+
+  \fill[vGreen, draw=vGreenBorder, line width=0.6pt, rounded corners=1.2pt]
+    (1.83, -1.25) rectangle (2.58, 0.55);
+  \node[vallbl] at (2.205, 0.74) {$2.0\times$};
+  \node[barlbl] at (2.205, -1.56) {睡眠清除\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Sleep A$\beta$}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=vHeadGreen]
+    at (1.68, 1.04) {$2\times$ 代谢清理};
+\end{scope}
+
+% =============================================================================
+% Panel (c): Bottom-Left — Amygdala Hijack & Risk Shift (Yoo 2007a; Venkatraman 2011)
+% =============================================================================
+\begin{scope}[shift={(-3.35, -1.85)}]
+  \draw[panel] (-3.05, -2.02) rectangle (3.05, 1.92);
+  \node[ptitle] at (-2.85, 1.66) {(c) 情绪失控与赌徒偏移 (Limbic \& Risk)};
+  \node[psub]   at (-2.85, 1.38) {Yoo et al. (2007a) Curr. Biol.; Venkatraman et al. (2011) J. Neurosci.};
+
+  % Left: Amygdala relative reactivity (100% baseline vs 160% SD)
+  \draw[gridl] (-2.62, -0.15) -- (-0.15, -0.15);
+  \draw[gridl] (-2.62,  0.51) -- (-0.15,  0.51);
+  \draw[ax] (-2.62, -1.25) -- (-0.15, -1.25);
+  \draw[ax] (-2.62, -1.25) -- (-2.62, 0.92);
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.65, -1.25) {0};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.65, -0.15) {100\%};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (-2.65,  0.51) {160\%};
+
+  \fill[vGreen, draw=vGreenBorder, line width=0.6pt, rounded corners=1.2pt]
+    (-2.32, -1.25) rectangle (-1.52, -0.15);
+  \node[vallbl] at (-1.92, 0.04) {100\%};
+  \node[barlbl] at (-1.92, -1.56) {满睡基线\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}Rested}};
+
+  \fill[vCoral, draw=vCoralBorder, line width=0.6pt, rounded corners=1.2pt]
+    (-1.22, -1.25) rectangle (-0.42, 0.51);
+  \node[vallbl] at (-0.82, 0.70) {+60\%};
+  \node[barlbl] at (-0.82, -1.56) {睡眠剥夺\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}SD Amygdala}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.4}\selectfont, text=vCoralBorder]
+    at (-1.35, 1.04) {杏仁核 $+60\%$ ($3\times$ 体积)};
+
+  % Right: Risk Parameter alpha (0.95 loss-min -> 1.10 gain-max; zoomed axis 0.80..1.20)
+  \draw[vGrayBorder, dashed, line width=0.45pt] (0.48, -0.25) -- (2.82, -0.25);
+  \draw[gridl] (0.48, 0.75) -- (2.82, 0.75);
+  \draw[ax] (0.48, -1.25) -- (2.82, -1.25);
+  \draw[ax] (0.48, -1.25) -- (0.48, 0.92);
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45, -1.25) {0.80};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45, -0.25) {1.00};
+  \node[anchor=east, font=\sffamily\fontsize{5.5}{6}\selectfont, text=vMuted] at (0.45,  0.75) {1.20};
+
+  % alpha=0.95 -> y = -0.50 (opaque white halo keeps dashed 1.00 line from striking through label!)
+  \fill[vBlue, draw=vBlueBorder, line width=0.6pt, rounded corners=1.2pt]
+    (0.76, -1.25) rectangle (1.50, -0.50);
+  \node[vallbl, fill=white, inner sep=1.2pt, rounded corners=1pt] at (1.13, -0.30) {$\alpha=0.95$};
+  \node[barlbl] at (1.13, -1.56) {防守止损\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}$L_{\min}$}};
+
+  \fill[vPeach, draw=vPeachBorder, line width=0.6pt, rounded corners=1.2pt]
+    (1.86, -1.25) rectangle (2.60, 0.25);
+  \node[vallbl] at (2.23, 0.44) {$\alpha=1.10$};
+  \node[barlbl] at (2.23, -1.56) {激进追高\\[-1pt]{\fontsize{5.4}{6}\selectfont\color{vMuted}$G_{\max}$}};
+
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=vHeadOrange]
+    at (1.68, 1.04) {$L_{\min}\!\to\!G_{\max}$ ($p<0.05$)};
+\end{scope}
+
+% =============================================================================
+% Panel (d): Bottom-Right — Meta-Analytic |g| & Nocturnal Disruptors (Separated by Unit)
+% =============================================================================
+\begin{scope}[shift={(3.35, -1.85)}]
+  \draw[panel] (-3.05, -2.02) rectangle (3.05, 1.92);
+  \node[ptitle] at (-2.85, 1.66) {(d) 夜间干扰与元分析效应量 (Disruptors \& $|g|$)};
+  \node[psub]   at (-2.85, 1.38) {Lim \& Dinges 2010; Newbury 2021; Chang 2015; Drake 2013};
+
+  % Baseline axis strictly within [-2.90, +2.90]
+  \draw[ax] (0.24, -1.42) -- (0.24, 1.06);
+
+  % Section 1: Meta-analytic effect sizes |g| (shared scale)
+  \node[anchor=west, font=\sffamily\fontsize{5.2}{5.8}\selectfont\color{vMuted}] at (0.30, 1.08) {Meta-analytic effect size ($|g|$)};
+  \node[anchor=east, font=\sffamily\fontsize{5.9}{6.6}\selectfont, text=vInk] at (0.16,  0.74) {PVT 失神 $|\bar{g}|$ (Lim 2010)};
+  \fill[vCoral, draw=vCoralBorder, line width=0.6pt, rounded corners=1.2pt] (0.24, 0.58) rectangle (1.92, 0.90);
+  \node[anchor=west, vallbl] at (1.98, 0.74) {$0.776$};
+
+  \node[anchor=east, font=\sffamily\fontsize{5.9}{6.6}\selectfont, text=vInk] at (0.16,  0.22) {学前缺觉 $g$ (Newbury 2021)};
+  \fill[vPeach, draw=vPeachBorder, line width=0.6pt, rounded corners=1.2pt] (0.24, 0.06) rectangle (1.58, 0.38);
+  \node[anchor=west, vallbl] at (1.64, 0.22) {$0.621$};
+
+  % Subtle dotted unit separator between |g| and direct nocturnal disruptor endpoints
+  \draw[vGrayBorder, densely dotted, line width=0.65pt] (-2.84, -0.14) -- (2.84, -0.14);
+  \node[anchor=west, font=\sffamily\fontsize{5.2}{5.8}\selectfont\color{vMuted}] at (0.30, -0.28) {Direct disruptors (separate units)};
+
+  % Section 2: Direct physiological disruptors
+  \node[anchor=east, font=\sffamily\fontsize{5.9}{6.6}\selectfont, text=vInk] at (0.16, -0.60) {睡前蓝光褪黑素 (Chang 2015)};
+  \fill[vLavender, draw=vLavenderBorder, line width=0.6pt, rounded corners=1.2pt] (0.24, -0.76) rectangle (1.44, -0.44);
+  \node[anchor=west, vallbl] at (1.50, -0.60) {$-55.1\%$};
+
+  \node[anchor=east, font=\sffamily\fontsize{5.9}{6.6}\selectfont, text=vInk] at (0.16, -1.12) {400\,mg 咖啡 T$-$6\,h (Drake 2013)};
+  \fill[vYellow, draw=vYellowBorder, line width=0.6pt, rounded corners=1.2pt] (0.24, -1.28) rectangle (1.38, -0.96);
+  \node[anchor=west, vallbl] at (1.44, -1.12) {$-1.1\text{--}1.2\,\text{h}$};
+
+  \node[anchor=center, font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=vMuted]
+    at (0.00, -1.72) {All bars reflect primary-verified literature values (zero simulated data)};
+\end{scope}
+
+\end{tikzpicture}

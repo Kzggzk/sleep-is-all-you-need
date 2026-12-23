@@ -1,0 +1,591 @@
+% nips_2017_sleep.sty
+% Pixel-faithful NeurIPS 2017 bilingual (Chinese + English) XeLaTeX style file
+% Derived directly from official nips_2017.sty (March 2017) for:
+%   "Sleep Is All You Need" (Tribute to Vaswani et al., 2017, arXiv:1706.03762)
+%
+% Preserves exact NeurIPS 2017 geometry, title bars, section hierarchy,
+% author grid, abstract indentation, float spacing, and page-1 conference notice,
+% while adding:
+%   - XeLaTeX + fontspec + xeCJK Times/Noto Serif CJK SC typography
+%   - Vaswani-2017 arXiv page-1 top permission attribution banner
+%   - Vaswani-2017 arXiv page-1 left-margin vertical stamp (page 1 ONLY)
+%   - Shared Vaswani-2017 pastel vector color palette for TikZ/PGF diagrams
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nips_2017_sleep}[2026/12/23 NAPS 2026 / NeurIPS 2017 bilingual XeLaTeX style]
+
+% -----------------------------------------------------------------------------
+% Package options
+% -----------------------------------------------------------------------------
+\newif\if@nipsfinal\@nipsfinalfalse
+\DeclareOption{final}{\@nipsfinaltrue}
+
+\newif\if@natbib\@natbibtrue
+\DeclareOption{nonatbib}{\@natbibfalse}
+
+\newif\if@arxivstamp\@arxivstamptrue
+\DeclareOption{noarxiv}{\@arxivstampfalse}
+
+\newif\if@permissionbanner\@permissionbannertrue
+\DeclareOption{nobanner}{\@permissionbannerfalse}
+
+\ProcessOptions\relax
+
+% -----------------------------------------------------------------------------
+% Engine check & core packages
+% -----------------------------------------------------------------------------
+\RequirePackage{ifxetex}
+\ifxetex\else
+  \PackageError{nips_2017_sleep}{This style requires XeLaTeX}{Compile with xelatex.}
+\fi
+\RequirePackage{etoolbox}
+
+% Math & typography packages (loaded before fontspec[no-math] where appropriate)
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{bm}
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{graphicx}
+\RequirePackage[table,dvipsnames,svgnames]{xcolor}
+\RequirePackage{eso-pic}
+\RequirePackage{calc}
+\RequirePackage{url}
+
+% TikZ for publication-grade vector diagrams
+\RequirePackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  calc,
+  shapes.geometric,
+  shapes.misc,
+  fit,
+  backgrounds,
+  decorations.pathreplacing,
+  decorations.pathmorphing
+}
+
+% -----------------------------------------------------------------------------
+% Bilingual XeLaTeX Typography: Times (English) + Noto Serif CJK SC (Chinese)
+% Keeps authentic NeurIPS 2017 Times text + Computer Modern math aesthetic
+% -----------------------------------------------------------------------------
+\RequirePackage[no-math]{fontspec}
+\RequirePackage{xeCJK}
+
+% English Serif (Times metric-compatible clone, matching nips_2017 ptm)
+\IfFontExistsTF{TeX Gyre Termes}{
+  \setmainfont{TeX Gyre Termes}[
+    Ligatures=TeX,
+    BoldFont={TeX Gyre Termes Bold},
+    ItalicFont={TeX Gyre Termes Italic},
+    BoldItalicFont={TeX Gyre Termes Bold Italic}
+  ]
+}{
+  \IfFontExistsTF{Liberation Serif}{
+    \setmainfont{Liberation Serif}[Ligatures=TeX]
+  }{
+    \setmainfont{Nimbus Roman}[Ligatures=TeX]
+  }
+}
+
+% English Sans-Serif (Helvetica metric-compatible clone, matching nips_2017 phv)
+\IfFontExistsTF{TeX Gyre Heros}{
+  \setsansfont{TeX Gyre Heros}[
+    Ligatures=TeX,
+    Scale=MatchLowercase,
+    BoldFont={TeX Gyre Heros Bold},
+    ItalicFont={TeX Gyre Heros Italic},
+    BoldItalicFont={TeX Gyre Heros Bold Italic}
+  ]
+}{
+  \IfFontExistsTF{Liberation Sans}{
+    \setsansfont{Liberation Sans}[Scale=MatchLowercase]
+  }{
+    \setsansfont{Nimbus Sans}[Scale=MatchLowercase]
+  }
+}
+
+% English Monospace
+\IfFontExistsTF{TeX Gyre Cursor}{
+  \setmonofont{TeX Gyre Cursor}[Scale=0.88]
+}{
+  \IfFontExistsTF{Liberation Mono}{
+    \setmonofont{Liberation Mono}[Scale=0.86]
+  }{
+    \setmonofont{Latin Modern Mono}[Scale=0.90]
+  }
+}
+
+% Chinese CJK Serif (Noto Serif CJK SC preferred; fallback FandolSong)
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}[
+    Scale=0.92,
+    BoldFont={Noto Serif CJK SC Bold},
+    AutoFakeSlant=0.18
+  ]
+}{
+  \IfFontExistsTF{FandolSong}{
+    \setCJKmainfont{FandolSong}[
+      Scale=0.92,
+      BoldFont={FandolSong Bold},
+      AutoFakeSlant=0.18
+    ]
+  }{
+    \setCJKmainfont{Noto Sans CJK SC}[Scale=0.90]
+  }
+}
+
+% Chinese CJK Sans-Serif (for vector figures, captions accents, labels)
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}[
+    Scale=0.90,
+    BoldFont={Noto Sans CJK SC Bold},
+    AutoFakeSlant=0.18
+  ]
+}{
+  \IfFontExistsTF{FandolHei}{
+    \setCJKsansfont{FandolHei}[Scale=0.90]
+  }{}
+}
+
+% Chinese CJK Monospace
+\IfFontExistsTF{Noto Sans Mono CJK SC}{
+  \setCJKmonofont{Noto Sans Mono CJK SC}[Scale=0.86]
+}{
+  \IfFontExistsTF{Noto Sans CJK SC}{
+    \setCJKmonofont{Noto Sans CJK SC}[Scale=0.86]
+  }{}
+}
+
+% Clean CJK line breaking & punctuation compression
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+\xeCJKsetup{
+  CJKecglue = {\hskip 0.16em plus 0.06em minus 0.05em},
+  PunctStyle = quanjiao,
+  CheckSingle = true,
+  AutoFakeBold = false,
+  AutoFakeSlant = 0.18
+}
+
+% Subtle protrusion compatible with XeTeX (no font expansion in XeTeX)
+\RequirePackage[protrusion=true,expansion=false,verbose=silent]{microtype}
+
+% -----------------------------------------------------------------------------
+% Vaswani et al. (2017) Official Color Palette & Shared Diagram Styles
+% -----------------------------------------------------------------------------
+\definecolor{vPeach}{HTML}{FCE4D6}       % Multi-Head Sleep / Attention
+\definecolor{vPeachBorder}{HTML}{C98A63}
+\definecolor{vBlue}{HTML}{DAE8FC}        % Feed-Forward / Glymphatic
+\definecolor{vBlueBorder}{HTML}{6C8EBF}
+\definecolor{vYellow}{HTML}{FFF2CC}      % Add & Norm / Scale / Concat
+\definecolor{vYellowBorder}{HTML}{C8A94E}
+\definecolor{vLavender}{HTML}{E1D5E7}    % Linear / MatMul / Mask
+\definecolor{vLavenderBorder}{HTML}{9673A6}
+\definecolor{vGreen}{HTML}{D5E8D4}       % Softmax / Morning Clarity
+\definecolor{vGreenBorder}{HTML}{82B366}
+\definecolor{vCoral}{HTML}{F8CECC}       % Input/Output Embedding / Mask (opt.)
+\definecolor{vCoralBorder}{HTML}{B85450}
+\definecolor{vGray}{HTML}{F5F5F5}        % N x Encoder/Decoder stack box
+\definecolor{vGrayBorder}{HTML}{BBBBBB}
+\definecolor{vInk}{HTML}{1F2328}         % Crisp dark charcoal ink for diagrams
+\definecolor{vMuted}{HTML}{59636E}       % Secondary annotations
+\definecolor{arxivGray}{HTML}{828282}    % arXiv left-margin vertical stamp
+
+% Vaswani Appendix Figures 3-5 Attention Head Ribbon Palette
+\definecolor{vHeadPurple}{HTML}{7B4EA3}
+\definecolor{vHeadBlue}{HTML}{2B6CB0}
+\definecolor{vHeadOrange}{HTML}{D97706}
+\definecolor{vHeadGreen}{HTML}{2F855A}
+\definecolor{vHeadRed}{HTML}{C53030}
+\definecolor{vHeadTeal}{HTML}{0D9488}
+\definecolor{vHeadBrown}{HTML}{8C564B}
+\definecolor{vHeadPink}{HTML}{C2418A}
+
+% Subtle NeurIPS academic hyperlink palette
+\definecolor{nipsLink}{HTML}{1B3B6F}
+\definecolor{nipsCite}{HTML}{1B3B6F}
+\definecolor{nipsUrl}{HTML}{1B3B6F}
+
+% -----------------------------------------------------------------------------
+% Conference notice strings (NAPS 2026 — NeurIPS 2017 mirror)
+% -----------------------------------------------------------------------------
+\newcommand{\@nipsordinal}{31st}
+\newcommand{\@nipsyear}{2026}
+\newcommand{\@nipslocation}{Bedroom, Earth}
+
+\if@nipsfinal
+  \newcommand{\@noticestring}{%
+    \@nipsordinal\/ Conference on Neural Restoration and Circadian Systems
+    (NAPS \@nipsyear), \@nipslocation.%
+  }
+\else
+  \newcommand{\@noticestring}{%
+    Submitted to \@nipsordinal\/ Conference on Neural Restoration and Circadian
+    Systems (NAPS \@nipsyear). Do not distribute.%
+  }
+
+  % line numbers for submission
+  \RequirePackage{lineno}
+  \linenumbers
+
+  \AtBeginDocument{%
+    \@ifpackageloaded{amsmath}{%
+      \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+        \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+        \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+        \renewenvironment{#1}%
+          {\linenomath\csname old#1\endcsname}%
+          {\csname oldend#1\endcsname\endlinenomath}%
+      }%
+      \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+        \patchAmsMathEnvironmentForLineno{#1}%
+        \patchAmsMathEnvironmentForLineno{#1*}%
+      }%
+      \patchBothAmsMathEnvironmentsForLineno{equation}%
+      \patchBothAmsMathEnvironmentsForLineno{align}%
+      \patchBothAmsMathEnvironmentsForLineno{flalign}%
+      \patchBothAmsMathEnvironmentsForLineno{alignat}%
+      \patchBothAmsMathEnvironmentsForLineno{gather}%
+      \patchBothAmsMathEnvironmentsForLineno{multline}%
+    }{}
+  }
+\fi
+
+% Customizable conference notice setter (defaults to NAPS 2026 above)
+\newcommand{\noticestring}[1]{\renewcommand{\@noticestring}{#1}}
+
+% Vaswani-2017 Page-1 Permission Banner & arXiv Left-Margin Stamp
+\newcommand{\@permissiontext}{%
+  Provided proper attribution is provided, KZG Sleep Research hereby grants
+  permission to reproduce the tables and figures in this paper solely for use
+  in journalistic, scholarly, or bedtime works.%
+}
+\newcommand{\permissiontext}[1]{\renewcommand{\@permissiontext}{#1}}
+
+\newcommand{\@arxivstamptext}{%
+  arXiv:2612.08888v9\hspace{0.55em}[q-bio.NC]\hspace{0.55em}23 Dec 2026%
+}
+\newcommand{\arxivstamptext}[1]{\renewcommand{\@arxivstamptext}{#1}}
+
+% load natbib unless told otherwise (numeric square brackets matching Vaswani 2017)
+\if@natbib
+  \RequirePackage[numbers,sort&compress]{natbib}
+\fi
+
+% -----------------------------------------------------------------------------
+% Exact NeurIPS 2017 Page Geometry: US Letter, 5.5in x 9in, top=1in, left=1.5in
+% -----------------------------------------------------------------------------
+\RequirePackage[verbose=false,letterpaper]{geometry}
+\AtBeginDocument{
+  \newgeometry{
+    textheight=9in,
+    textwidth=5.5in,
+    top=1in,
+    left=1.5in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt
+  }
+  \@ifpackageloaded{fullpage}
+    {\PackageWarning{nips_2017_sleep}{fullpage package not allowed! Overwriting formatting.}}
+    {}
+}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\flushbottom
+\sloppy
+
+% -----------------------------------------------------------------------------
+% Font sizes (NeurIPS 2017 exact point sizes; CJK-friendly 12.2pt body leading)
+% -----------------------------------------------------------------------------
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt{12.2}%
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt{11}%
+  \abovedisplayskip      6\p@ \@plus 1.5\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@  \@plus 2\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 3\p@ \@plus 2\p@   \@minus 2\p@
+}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt{10.8}}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt{8.8}}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt{7.5}}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14.5}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{16.5}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+% -----------------------------------------------------------------------------
+% Sections (exact NeurIPS 2017 hierarchy: 12pt bold, 10pt bold, 10pt bold)
+% -----------------------------------------------------------------------------
+\providecommand{\section}{}
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+                {-2.0ex \@plus -0.5ex \@minus -0.2ex}%
+                { 1.5ex \@plus  0.3ex \@minus -0.2ex}%
+                {\large\bfseries\raggedright}%
+}
+\providecommand{\subsection}{}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+                {-1.8ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.8ex \@plus  0.2ex}%
+                {\normalsize\bfseries\raggedright}%
+}
+\providecommand{\subsubsection}{}
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+                {-1.5ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.5ex \@plus  0.2ex}%
+                {\normalsize\bfseries\raggedright}%
+}
+\providecommand{\paragraph}{}
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bfseries}%
+}
+\providecommand{\subparagraph}{}
+\renewcommand{\subparagraph}{%
+  \@startsection{subparagraph}{5}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bfseries}%
+}
+\providecommand{\subsubsubsection}{}
+\renewcommand{\subsubsubsection}{%
+  \vskip5pt{\noindent\normalsize\rmfamily\raggedright}%
+}
+
+% -----------------------------------------------------------------------------
+% Float placement & caption skips (exact NeurIPS 2017)
+% -----------------------------------------------------------------------------
+\renewcommand{\topfraction      }{0.85}
+\renewcommand{\bottomfraction   }{0.4}
+\renewcommand{\textfraction     }{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+
+\setlength{\floatsep}{10\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength{\textfloatsep}{14\p@ \@plus 3\p@ \@minus 3\p@}
+\setlength{\intextsep}{12\p@ \@plus 2\p@ \@minus 2\p@}
+
+\newlength{\@nipsabovecaptionskip}\setlength{\@nipsabovecaptionskip}{7\p@}
+\newlength{\@nipsbelowcaptionskip}\setlength{\@nipsbelowcaptionskip}{\z@}
+
+\setlength{\abovecaptionskip}{\@nipsabovecaptionskip}
+\setlength{\belowcaptionskip}{\@nipsbelowcaptionskip}
+
+% swap above/belowcaptionskip lengths for tables
+\renewenvironment{table}
+  {\setlength{\abovecaptionskip}{\@nipsbelowcaptionskip}%
+   \setlength{\belowcaptionskip}{\@nipsabovecaptionskip}%
+   \@float{table}}
+  {\end@float}
+
+% -----------------------------------------------------------------------------
+% Footnote, paragraph, and list formatting (exact NeurIPS 2017)
+% -----------------------------------------------------------------------------
+\setlength{\footnotesep }{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 12pc \kern 2.6\p@}
+\setcounter{footnote}{0}
+
+\setlength{\parindent}{\z@}
+\setlength{\parskip  }{5.5\p@ \@plus 0.8\p@ \@minus 0.3\p@}
+
+\setlength{\topsep       }{4\p@ \@plus 1\p@   \@minus 2\p@}
+\setlength{\partopsep    }{1\p@ \@plus 0.5\p@ \@minus 0.5\p@}
+\setlength{\itemsep      }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\parsep       }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\leftmargin   }{3pc}
+\setlength{\leftmargini  }{\leftmargin}
+\setlength{\leftmarginii }{2em}
+\setlength{\leftmarginiii}{1.5em}
+\setlength{\leftmarginiv }{1.0em}
+\setlength{\leftmarginv  }{0.5em}
+\def\@listi  {\leftmargin\leftmargini}
+\def\@listii {\leftmargin\leftmarginii
+              \labelwidth\leftmarginii
+              \advance\labelwidth-\labelsep
+              \topsep  2\p@ \@plus 1\p@    \@minus 0.5\p@
+              \parsep  1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+              \labelwidth\leftmarginiii
+              \advance\labelwidth-\labelsep
+              \topsep    1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \parsep    \z@
+              \partopsep 0.5\p@ \@plus 0\p@ \@minus 0.5\p@
+              \itemsep \topsep}
+\def\@listiv {\leftmargin\leftmarginiv
+              \labelwidth\leftmarginiv
+              \advance\labelwidth-\labelsep}
+\def\@listv  {\leftmargin\leftmarginv
+              \labelwidth\leftmarginv
+              \advance\labelwidth-\labelsep}
+\def\@listvi {\leftmargin\leftmarginvi
+              \labelwidth\leftmarginvi
+              \advance\labelwidth-\labelsep}
+
+% -----------------------------------------------------------------------------
+% Page-1 Vaswani-2017 arXiv Overlay (Left Stamp + Top Permission Banner)
+% Placed via eso-pic on Page 1 ONLY so body geometry stays pixel-faithful
+% -----------------------------------------------------------------------------
+\newcommand{\@renderpageoneoverlays}{%
+  \if@arxivstamp
+    \AddToShipoutPictureFG*{%
+      \AtPageLowerLeft{%
+        \put(\LenToUnit{0.44in},\LenToUnit{5.50in}){%
+          \makebox(0,0){%
+            \rotatebox{90}{%
+              {\sffamily\fontsize{18.5}{20}\selectfont\color{arxivGray}\@arxivstamptext}%
+            }%
+          }%
+        }%
+      }%
+    }%
+  \fi
+  \if@permissionbanner
+    \AddToShipoutPictureFG*{%
+      \AtPageUpperLeft{%
+        \put(\LenToUnit{1.50in},\LenToUnit{-0.52in}){%
+          \parbox[t]{5.5in}{%
+            \centering\fontsize{8}{9.8}\selectfont\rmfamily\color{black!85}%
+            \@permissiontext
+          }%
+        }%
+      }%
+    }%
+  \fi
+}
+
+% -----------------------------------------------------------------------------
+% Title creation (exact NeurIPS 2017 4pt top bar + 17pt title + 1pt bottom bar)
+% -----------------------------------------------------------------------------
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    % for perfect author name centering
+    \renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    % fix footnote mark overlap (MK)
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@renderpageoneoverlays
+    \@maketitle
+    \@thanks
+    \@notice
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+% rules for title box at top of first page (exact 4pt and 1pt rules)
+\newcommand{\@toptitlebar}{%
+  \hrule height 4\p@
+  \vskip 0.25in
+  \vskip -\parskip%
+}
+\newcommand{\@bottomtitlebar}{%
+  \vskip 0.29in
+  \vskip -\parskip
+  \hrule height 1\p@
+  \vskip 0.09in%
+}
+
+\providecommand{\@maketitle}{}
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \@toptitlebar
+    \centering
+    {\LARGE\bfseries \@title\par}
+    \@bottomtitlebar
+    \if@nipsfinal
+      \def\And{%
+        \end{tabular}\hfil\linebreak[0]\hfil%
+        \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+      }%
+      \def\AND{%
+        \end{tabular}\hfil\linebreak[4]\hfil%
+        \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+      }%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\@author\end{tabular}%
+    \else
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}
+        Anonymous Author(s) \\
+        Affiliation \\
+        Address \\
+        \texttt{email} \\
+      \end{tabular}%
+    \fi
+    \vskip 0.3in \@minus 0.1in
+  }
+}
+
+% add conference notice to bottom of first page
+\newcommand{\ftype@noticebox}{8}
+\newcommand{\@notice}{%
+  % give a bit of extra room back to authors on first page
+  \enlargethispage{2\baselineskip}%
+  \@float{noticebox}[b]%
+    \footnotesize\@noticestring%
+  \end@float%
+}
+
+% -----------------------------------------------------------------------------
+% Abstract styling (exact 12pt bold centered heading, 0.5in left/right indent)
+% -----------------------------------------------------------------------------
+\newcommand{\abstractheading}{Abstract}
+\renewenvironment{abstract}%
+{%
+  \vskip 0.075in%
+  \centerline%
+  {\large\bfseries \abstractheading}%
+  \vspace{0.5ex}%
+  \begin{quote}%
+}
+{
+  \par%
+  \end{quote}%
+  \vskip 1ex%
+}
+
+% -----------------------------------------------------------------------------
+% Hyperref loaded cleanly at end of preamble
+% -----------------------------------------------------------------------------
+\AtEndPreamble{%
+  \@ifpackageloaded{hyperref}{}{%
+    \RequirePackage[
+      unicode=true,
+      colorlinks=true,
+      linkcolor=nipsLink,
+      citecolor=nipsCite,
+      urlcolor=nipsUrl,
+      bookmarksopen=true,
+      pdfborder={0 0 0}
+    ]{hyperref}%
+  }%
+}
+
+\endinput

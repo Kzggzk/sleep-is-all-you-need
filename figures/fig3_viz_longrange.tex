@@ -1,0 +1,124 @@
+% figures/fig3_viz_longrange.tex
+% Appendix Long-Distance Cross-Night Dependency Visualization (mirrors Vaswani Fig. 3, p. 13)
+% Synchronized with PAPER_BLUEPRINT_AND_CITATIONS.md §4 Item 4:
+%   "下午四点 喝了 400mg 冰美式 凌晨两点半 还在 盯 23x5 K线 导致 次日清晨 止损 纪律 彻底 崩溃 <EOS>"
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily,
+  tokL/.style={anchor=east, font=\sffamily\fontsize{7.4}{8.2}\selectfont, text=vInk, inner sep=2pt},
+  tokR/.style={anchor=west, font=\sffamily\fontsize{7.4}{8.2}\selectfont, text=vInk, inner sep=2pt},
+  tokNoise/.style={text=vMuted!78}
+]
+
+% Outer rounded container (12.80cm = 5.04in <= 5.5in)
+\draw[draw=vGrayBorder, line width=0.55pt, rounded corners=4pt]
+  (-6.40, -6.92) rectangle (6.40, 1.12);
+
+% Header + Tensor2Tensor / Vaswani-style active head color swatches (h=4 + Debt)
+\node[anchor=west, font=\sffamily\bfseries\fontsize{7.6}{8.4}\selectfont, text=vInk]
+  at (-6.12, 0.78) {Cycle 5 (Layer 5 of 6) --- Cross-Night Causal Dependency};
+
+\foreach \col/\lbl/\xpos in {
+  vHeadPurple/N1/1.85,
+  vHeadBlue/N2/2.75,
+  vHeadOrange/N3/3.65,
+  vHeadGreen/REM/4.55,
+  vHeadRed/Debt/5.55
+} {
+  \fill[\col, opacity=0.88] (\xpos, 0.68) rectangle ({\xpos + 0.20}, 0.88);
+  \node[anchor=west, font=\sffamily\fontsize{6.0}{6.5}\selectfont, text=vMuted]
+    at ({\xpos + 0.23}, 0.78) {\lbl};
+}
+
+% Column Headers
+\node[anchor=east, font=\sffamily\bfseries\fontsize{7.0}{7.8}\selectfont\color{vMuted}]
+  at (-1.90, 0.28) {Waking Interference Stream (日间/深夜诱因)};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{7.0}{7.8}\selectfont\color{vMuted}]
+  at (1.90, 0.28) {Next-Morning Outcome (次日执行后果)};
+
+% Token vertical positions (16 tokens, dy = 0.43cm)
+\def\dy{0.43}
+\def\xL{-1.90}
+\def\xR{1.90}
+
+\foreach \i/\txt/\isinter in {
+  1/{下午四点}/0,
+  2/{喝了}/0,
+  3/{400mg}/0,
+  4/{冰美式}/0,
+  5/{凌晨两点半}/0,
+  6/{还在}/1,
+  7/{盯}/1,
+  8/{23$\times$5}/1,
+  9/{K线}/1,
+  10/{导致}/0,
+  11/{次日清晨}/0,
+  12/{止损}/0,
+  13/{纪律}/0,
+  14/{彻底}/0,
+  15/{崩溃}/0,
+  16/{<EOS>}/0
+} {
+  \pgfmathsetmacro{\yy}{-(\i-1)*\dy - 0.18}
+  \ifnum\isinter=1
+    \node[tokL, tokNoise] (L\i) at (\xL, \yy) {\txt};
+    \node[tokR, tokNoise] (R\i) at (\xR, \yy) {\txt};
+  \else
+    \node[tokL] (L\i) at (\xL, \yy) {\txt};
+    \node[tokR] (R\i) at (\xR, \yy) {\txt};
+  \fi
+}
+
+% Custom-fitted highlight pills hugging each query token cleanly
+\fill[vHeadPurple!15, rounded corners=1.5pt]
+  (-2.68, {-9*\dy - 0.34}) rectangle (-1.86, {-9*\dy - 0.02});
+\fill[vHeadOrange!15, rounded corners=1.5pt]
+  (-2.96, {-2*\dy - 0.34}) rectangle (-1.86, {-2*\dy - 0.02});
+\fill[vHeadRed!15, rounded corners=1.5pt]
+  (-3.46, {-4*\dy - 0.34}) rectangle (-1.86, {-4*\dy - 0.02});
+\node[tokL, font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=vHeadPurple]
+  at (\xL, {-9*\dy - 0.18}) {导致};
+\node[tokL, font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=vHeadOrange]
+  at (\xL, {-2*\dy - 0.18}) {400mg};
+\node[tokL, font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=vHeadRed]
+  at (\xL, {-4*\dy - 0.18}) {凌晨两点半};
+
+% Helper macro for translucent multi-head curves with optional micro-offset for clean head separation
+\newcommand{\attlink}[5][0]{% [#1=yshift_cm], #2=L_idx, #3=R_idx, #4=color, #5=weight(0..1)
+  \pgfmathsetmacro{\lw}{0.35 + 2.25*#5}
+  \pgfmathsetmacro{\op}{0.10 + 0.68*#5}
+  \draw[#4, line width=\lw pt, opacity=\op]
+    ($(L#2.east)+(0,#1)$) .. controls (-0.52, {-(#2-1)*\dy - 0.18 + #1}) and (0.52, {-(#3-1)*\dy - 0.18 + #1}) .. ($(R#3.west)+(0,#1)$);
+}
+
+% "导致" (making) reaching forward across tokens to "止损 纪律 彻底 崩溃"
+\attlink[0.02]{10}{12}{vHeadPurple}{0.90}
+\attlink[0.02]{10}{13}{vHeadPurple}{0.94}
+\attlink[0.01]{10}{14}{vHeadPurple}{0.76}
+\attlink[0.02]{10}{15}{vHeadPurple}{0.96}
+
+\attlink[-0.02]{10}{12}{vHeadBlue}{0.82}
+\attlink[-0.02]{10}{13}{vHeadBlue}{0.88}
+\attlink[-0.02]{10}{15}{vHeadBlue}{0.86}
+
+% "400mg" (T-6h caffeine, Drake 2013) reaching 10+ tokens to "止损 纪律 崩溃"
+\attlink[0.02]{3}{12}{vHeadOrange}{0.84}
+\attlink[0.02]{3}{13}{vHeadOrange}{0.92}
+\attlink[0.02]{3}{15}{vHeadOrange}{0.88}
+\attlink[0.00]{4}{13}{vHeadGreen}{0.72}
+\attlink[0.00]{4}{15}{vHeadGreen}{0.80}
+
+% "凌晨两点半" (02:30 screen exposure, Chang 2015) reaching across to "次日清晨 止损 彻底 崩溃"
+\attlink[-0.02]{5}{11}{vHeadRed}{0.68}
+\attlink[-0.02]{5}{12}{vHeadRed}{0.92}
+\attlink[-0.02]{5}{14}{vHeadRed}{0.82}
+\attlink[-0.03]{5}{15}{vHeadRed}{0.96}
+
+% Crisp right-side bracket highlighting the long-distance breakdown cluster (strictly inside border)
+\draw[decorate, decoration={brace, amplitude=4pt}, draw=vCoralBorder, line width=0.68pt]
+  (3.22, {-11*\dy - 0.04}) -- (3.22, {-14*\dy - 0.32})
+  node[midway, right=5pt, align=left, font=\sffamily\fontsize{6.3}{7.5}\selectfont, text=vCoralBorder]
+  {Next-Day Breakdown\\[-1pt]前额叶失控\\[-1pt](10+ tokens 跨夜因果)};
+
+\end{tikzpicture}

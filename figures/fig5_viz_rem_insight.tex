@@ -1,0 +1,143 @@
+% figures/fig5_viz_rem_insight.tex
+% Appendix Figure 6: Dual-Panel Stage-Specific Routing (mirrors Vaswani Fig. 5, p. 15)
+% 100% pure KZG Dec 2026 「大睡理论」 sentence (de-AI'd, zero poetic cliches):
+%   "每天 睡够 八小时 到 十小时 ， 拉长 生命 总时间 ， 复利 才够 活到 下代 模型 上线 。"
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily,
+  tokL/.style={anchor=east, font=\sffamily\fontsize{6.7}{7.5}\selectfont, text=vInk, inner sep=1.5pt},
+  tokR/.style={anchor=west, font=\sffamily\fontsize{6.7}{7.5}\selectfont, text=vInk, inner sep=1.5pt}
+]
+
+\def\dy{0.36}
+
+% Panel 1 (Left): Head 3 — N3 慢波清理头 (Local Duration & Lifespan Binding)
+\begin{scope}[shift={(-3.35, 0)}]
+  \draw[draw=vGrayBorder, line width=0.52pt, rounded corners=4pt]
+    (-3.05, -6.28) rectangle (3.05, 0.78);
+  \fill[vHeadBlue, opacity=0.88]   (-2.85, 0.34) rectangle (-2.65, 0.54);
+  \fill[vHeadPurple, opacity=0.88] (-2.58, 0.34) rectangle (-2.38, 0.54);
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{7.1}{8}\selectfont, text=vInk]
+    at (-2.30, 0.44) {Head 3：N3 慢波清理头};
+  \node[anchor=west, font=\sffamily\fontsize{5.9}{6.7}\selectfont\color{vMuted}]
+    at (-2.85, 0.14) {(N3 SWS: Local Duration \& Lifespan Consolidation)};
+
+  \foreach \i/\txt in {
+    1/{每天},
+    2/{睡够},
+    3/{八小时},
+    4/{到},
+    5/{十小时},
+    6/{，},
+    7/{拉长},
+    8/{生命},
+    9/{总时间},
+    10/{，},
+    11/{复利},
+    12/{才够},
+    13/{活到},
+    14/{下代},
+    15/{模型},
+    16/{上线},
+    17/{。}
+  } {
+    \pgfmathsetmacro{\yy}{-(\i-1)*\dy - 0.24}
+    \node[tokL] (CL\i) at (-1.15, \yy) {\txt};
+    \node[tokR] (CR\i) at ( 1.15, \yy) {\txt};
+  }
+
+  % Custom-fitted highlight pills hugging "睡够" (2) & "总时间" (9)
+  \fill[vHeadBlue!15, rounded corners=1.2pt]   (-1.86, {-1*\dy - 0.37}) rectangle (-1.12, {-1*\dy - 0.11});
+  \fill[vHeadPurple!15, rounded corners=1.2pt] (-2.12, {-8*\dy - 0.37}) rectangle (-1.12, {-8*\dy - 0.11});
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadBlue]   at (-1.15, {-1*\dy - 0.24}) {睡够};
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadPurple] at (-1.15, {-8*\dy - 0.24}) {总时间};
+
+  % Clean N3 local syntactic/duration/lifespan consolidation structure
+  \foreach \l/\r/\col/\w in {
+    1/2/vHeadBlue/0.82,
+    2/3/vHeadBlue/0.94,
+    2/5/vHeadBlue/0.88,
+    3/5/vHeadPurple/0.76,
+    7/8/vHeadPurple/0.86,
+    7/9/vHeadPurple/0.92,
+    8/9/vHeadBlue/0.84,
+    9/2/vHeadPurple/0.72,
+    11/13/vHeadBlue/0.80,
+    14/15/vHeadPurple/0.88,
+    15/16/vHeadBlue/0.90
+  } {
+    \pgfmathsetmacro{\lw}{0.28 + 2.0*\w}
+    \pgfmathsetmacro{\op}{0.12 + 0.72*\w}
+    \draw[\col, line width=\lw pt, opacity=\op]
+      (CL\l.east) .. controls (-0.25, {-(\l-1)*\dy - 0.24}) and (0.25, {-(\r-1)*\dy - 0.24}) .. (CR\r.west);
+  }
+\end{scope}
+
+% Panel 2 (Right): Head 4 — REM 跨界重组头 (Cross-Clause Compounding Insight)
+\begin{scope}[shift={(3.35, 0)}]
+  \draw[draw=vGrayBorder, line width=0.52pt, rounded corners=4pt]
+    (-3.05, -6.28) rectangle (3.05, 0.78);
+  \fill[vHeadTeal, opacity=0.88]   (-2.85, 0.34) rectangle (-2.65, 0.54);
+  \fill[vHeadOrange, opacity=0.88] (-2.58, 0.34) rectangle (-2.38, 0.54);
+  \fill[vHeadPink, opacity=0.88]   (-2.31, 0.34) rectangle (-2.11, 0.54);
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{7.1}{8}\selectfont, text=vInk]
+    at (-2.03, 0.44) {Head 4：REM 跨界重组头};
+  \node[anchor=west, font=\sffamily\fontsize{5.9}{6.7}\selectfont\color{vMuted}]
+    at (-2.85, 0.14) {(REM Insight Recombination: 59.1\% vs 22.7\% Wake)};
+
+  \foreach \i/\txt in {
+    1/{每天},
+    2/{睡够},
+    3/{八小时},
+    4/{到},
+    5/{十小时},
+    6/{，},
+    7/{拉长},
+    8/{生命},
+    9/{总时间},
+    10/{，},
+    11/{复利},
+    12/{才够},
+    13/{活到},
+    14/{下代},
+    15/{模型},
+    16/{上线},
+    17/{。}
+  } {
+    \pgfmathsetmacro{\yy}{-(\i-1)*\dy - 0.24}
+    \node[tokL] (DL\i) at (-1.15, \yy) {\txt};
+    \node[tokR] (DR\i) at ( 1.15, \yy) {\txt};
+  }
+
+  % Custom-fitted highlight pills hugging "睡够" (2), "总时间" (9), "复利" (11)
+  \fill[vHeadTeal!15, rounded corners=1.2pt]   (-1.86, {-1*\dy - 0.37})  rectangle (-1.12, {-1*\dy - 0.11});
+  \fill[vHeadOrange!15, rounded corners=1.2pt] (-2.12, {-8*\dy - 0.37})  rectangle (-1.12, {-8*\dy - 0.11});
+  \fill[vHeadPink!15, rounded corners=1.2pt]   (-1.86, {-10*\dy - 0.37}) rectangle (-1.12, {-10*\dy - 0.11});
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadTeal]   at (-1.15, {-1*\dy - 0.24})  {睡够};
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadOrange] at (-1.15, {-8*\dy - 0.24})  {总时间};
+  \node[tokL, font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=vHeadPink]   at (-1.15, {-10*\dy - 0.24}) {复利};
+
+  % Long cross-clause REM insight arcs linking Sleep 8-10h & Lifespan T -> Compounding -> Outliving to Next-Gen Models!
+  \foreach \l/\r/\col/\w in {
+    2/11/vHeadTeal/0.95,
+    2/13/vHeadTeal/0.92,
+    2/16/vHeadTeal/0.86,
+    3/11/vHeadTeal/0.80,
+    7/11/vHeadOrange/0.84,
+    9/11/vHeadOrange/0.96,
+    9/13/vHeadOrange/0.92,
+    9/15/vHeadOrange/0.84,
+    11/13/vHeadPink/0.90,
+    11/14/vHeadPink/0.82,
+    11/15/vHeadPink/0.94,
+    11/16/vHeadPink/0.92
+  } {
+    \pgfmathsetmacro{\lw}{0.28 + 2.0*\w}
+    \pgfmathsetmacro{\op}{0.12 + 0.72*\w}
+    \draw[\col, line width=\lw pt, opacity=\op]
+      (DL\l.east) .. controls (-0.25, {-(\l-1)*\dy - 0.24}) and (0.25, {-(\r-1)*\dy - 0.24}) .. (DR\r.west);
+  }
+\end{scope}
+
+\end{tikzpicture}
