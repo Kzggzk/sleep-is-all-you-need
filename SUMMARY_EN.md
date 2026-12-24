@@ -2,7 +2,7 @@
 
 > **Solo Author:** KZG (口罩哥) (`@KZG6886`) · KZG Sleep Research  
 > **Venue & Preprint:** *31st Conference on Neural Restoration and Circadian Systems (NAPS 2026)* · `arXiv:2612.08888v20 [q-bio.NC / econ.GN]` · 19 Pages · 66 Verified References  
-> **Links:** 🧪 [Live Crossover Simulator (GitHub Pages)](https://kzggzk.github.io/sleep-is-all-you-need/) · 📄 [19-Page NeurIPS PDF (`Sleep_Is_All_You_Need.pdf`)](./Sleep_Is_All_You_Need.pdf) · 📖 [Full Chinese Edition (`READ_ONLINE.md`)](./READ_ONLINE.md) · 🏠 [Repo Home (`README.md`)](./README.md)
+> **Links:** 🧪 [Live Crossover Simulator](https://sleep-is-all-you-need.netlify.app/) · 📄 [19-Page NeurIPS PDF (`Sleep_Is_All_You_Need.pdf`)](./Sleep_Is_All_You_Need.pdf) · 📖 [Full Chinese Edition (`READ_ONLINE.md`)](./READ_ONLINE.md) · 🏠 [Overview (`README.md`)](./README.md)
 
 ---
 
@@ -58,7 +58,8 @@ Hardware cost: **\$0** (dark room <3 lux, 18–20 °C, phone charging outside th
 ## 6. Reproduce & Cite
 
 ```bash
-git clone https://github.com/Kzggzk/sleep-is-all-you-need.git
+curl -LO https://sleep-is-all-you-need.netlify.app/sleep-is-all-you-need-source.zip
+unzip sleep-is-all-you-need-source.zip -d sleep-is-all-you-need
 cd sleep-is-all-you-need && pip install -r requirements.txt
 python3 -m sim.sleep_crossover_model --scenario baseline --json
 python3 -m sim.caffeine_adenosine_ode --json
@@ -74,6 +75,6 @@ python3 sim/generate_sim_data.py --check && pytest -v   # 20/20 PASS
   year      = {2026},
   address   = {Bedroom, Earth},
   note      = {Solo-author research monograph. Tribute to Vaswani et al. (2017), \emph{Attention Is All You Need}. Preprint arXiv:2612.08888v20 [q-bio.NC / econ.GN]},
-  url       = {https://github.com/Kzggzk/sleep-is-all-you-need}
+  url       = {https://sleep-is-all-you-need.netlify.app/}
 }
 ```

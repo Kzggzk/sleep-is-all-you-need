@@ -7,13 +7,13 @@
 [![NAPS 2026](https://img.shields.io/badge/NAPS-2026-163A5F?style=flat-square)](./Sleep_Is_All_You_Need.pdf)
 [![Pages: 19](https://img.shields.io/badge/Pages-19-B8292F?style=flat-square)](./Sleep_Is_All_You_Need.pdf)
 [![Citations: 66 Verified](https://img.shields.io/badge/Citations-66%20Verified-0E6B74?style=flat-square)](./READ_ONLINE.md#references)
-[![CI: pytest (GitHub Actions)](https://img.shields.io/badge/CI-pytest%20(GitHub%20Actions)-2F855A?style=flat-square)](./.github/workflows/ci.yml)
-[![Interactive Simulator: GitHub Pages](https://img.shields.io/badge/Interactive%20Simulator-GitHub%20Pages-6C8EBF?style=flat-square)](https://kzggzk.github.io/sleep-is-all-you-need/)
+[![Tests: 20/20 pytest](https://img.shields.io/badge/Tests-20%2F20%20pytest-2F855A?style=flat-square)](./tests/test_model.py)
+[![Interactive Simulator: Live](https://img.shields.io/badge/Interactive%20Simulator-Live-6C8EBF?style=flat-square)](https://sleep-is-all-you-need.netlify.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-333333?style=flat-square)](./LICENSE)
 
 <br>
 
-🧪 **[在线交互式「睡眠—AI 生产力交汇点」模拟器（GitHub Pages）](https://kzggzk.github.io/sleep-is-all-you-need/)**  
+🧪 **[在线交互式「睡眠—AI 生产力交汇点」模拟器（独立官网）](https://sleep-is-all-you-need.netlify.app/)**  
 📄 **[直接阅读 19 页完整 NeurIPS 排版 PDF（`Sleep_Is_All_You_Need.pdf`）](./Sleep_Is_All_You_Need.pdf)**  
 📖 **[手机 / 网页 Markdown 全文直读版（`READ_ONLINE.md`）](./READ_ONLINE.md)**  
 🌍 **[English Executive Summary for Global Readers (`SUMMARY_EN.md`)](./SUMMARY_EN.md)**
@@ -26,7 +26,7 @@
 
 ---
 
-> 硅基算力每半年翻倍、AI 推理单价每年砸盘十倍以上；反观人脑这套 20 W 碳基硬件，几万年来没升过级，有效内存也就 20 MB。拿老旧碳基解码器去跟硅基机房拼熬夜，从第一分钟起就赢不了。本仓库开源 **19 页 NeurIPS 排版独作论文**、**66 篇一手核验跨学科文献索引**、**零外部依赖确定性最优控制 Python 求解器（20/20 `pytest` 全绿）**，以及可实时拖动 $g_{\text{AI}}$、$M_{\text{AI}}$、$\rho$ 与 $t_{\text{UBI}}$ 验证你个人临界交汇点 $t^*$ 的 **GitHub Pages 交互模拟器**。
+> 硅基算力每半年翻倍、AI 推理单价每年砸盘十倍以上；反观人脑这套 20 W 碳基硬件，几万年来没升过级，有效内存也就 20 MB。拿老旧碳基解码器去跟硅基机房拼熬夜，从第一分钟起就赢不了。本开源包提供 **19 页 NeurIPS 排版独作论文**、**66 篇一手核验跨学科文献索引**、**零外部依赖确定性最优控制 Python 求解器（20/20 `pytest` 全绿）**，以及可实时拖动 $g_{\text{AI}}$、$M_{\text{AI}}$、$\rho$ 与 $t_{\text{UBI}}$ 验证你个人临界交汇点 $t^*$ 的 **在线交互式模拟器**（[sleep-is-all-you-need.netlify.app](https://sleep-is-all-you-need.netlify.app/)）。
 
 ---
 
@@ -159,8 +159,7 @@ sleep-is-all-you-need/
 ├── tests/
 │   └── test_model.py              # 20 项定量与理论断言单元测试（CI 全绿）
 ├── docs/
-│   └── index.html                 # 零构建 GitHub Pages 交互式「睡眠—AI 生产力交汇点」模拟器
-├── .github/workflows/ci.yml       # GitHub Actions 自动化 pytest + 数据一致性 + CLI 冒烟测试
+│   └── index.html                 # 零构建独立网页交互式「睡眠—AI 生产力交汇点」模拟器
 ├── assets/                        # 10 张 150 DPI 高清论文页面预览 PNG（page-01..19）
 └── LICENSE                        # MIT License
 ```
@@ -172,7 +171,8 @@ sleep-is-all-you-need/
 ### 1. Run the Python Optimal-Control Solver & Unit Tests
 
 ```bash
-git clone https://github.com/Kzggzk/sleep-is-all-you-need.git
+curl -LO https://sleep-is-all-you-need.netlify.app/sleep-is-all-you-need-source.zip
+unzip sleep-is-all-you-need-source.zip -d sleep-is-all-you-need
 cd sleep-is-all-you-need
 pip install -r requirements.txt
 
@@ -232,7 +232,7 @@ pytest -v
   year      = {2026},
   address   = {Bedroom, Earth},
   note      = {Solo-author research monograph. Tribute to Vaswani et al. (2017), \emph{Attention Is All You Need}. Preprint arXiv:2612.08888v20 [q-bio.NC / econ.GN]},
-  url       = {https://github.com/Kzggzk/sleep-is-all-you-need}
+  url       = {https://sleep-is-all-you-need.netlify.app/}
 }
 ```
 
@@ -241,6 +241,6 @@ pytest -v
 ## Scientific Transparency Note
 
 - **66 篇一手核验跨学科文献**：文内 `[1]–[66]` 全部经一手出处核验（涵盖神经科学、睡眠药理学、行为金融学、劳动/健康/宏观经济学与深度学习同行评审论文，以及 Epoch AI 实证推理成本报告 `[17, 23]`、NBER 工作论文 `[35, 42]` 与 UBI/UHI 一手公开论述 `[3, 44]`）。**Tables 2, 3, 5** 与 **Figure 4** 中的全部实证指标均直接取自原文献，无虚构数据；对跨物种边界（活体小鼠间质扩张 `[64]` 与人类慢波脑脊液振荡 `[24]`）、观察性长睡眠反向因果 `[15]`、METR 封闭基准局限 `[38]` 及夏令时全市场聚合收益争议 `[8, 32]` 均已作明确标注。
-- **结构最优控制模型输出**：**Figure 1**、**Table 4**、`sim/sleep_crossover_model.py` 与 GitHub Pages 模拟器输出均为基于实证常数标定的**确定性跨期最优控制模型求解结果**，用于透明检验参数敏感性与临界交汇性质，不构成临床试验结论或经济预测。
+- **结构最优控制模型输出**：**Figure 1**、**Table 4**、`sim/sleep_crossover_model.py` 与在线交互式模拟器输出均为基于实证常数标定的**确定性跨期最优控制模型求解结果**，用于透明检验参数敏感性与临界交汇性质，不构成临床试验结论或经济预测。
 - **形式化架构同构与示意可视化**：**Equations (3a)–(8b)**、**Table 1**、**Figures 2–3** 与 **Appendix Figures 5–7** 为致敬 Vaswani et al. (2017) `[57]` 的**形式化架构同构**与概念可视化，用于连接睡眠生理机制与序列建模直觉，不代表人脑皮层实际运行矩阵乘法或反向传播。
-- **免责声明**：本仓库为开源跨学科研究专论与可复现仿真项目，不构成任何医疗建议或投资建议。
+- **免责声明**：本开源项目为跨学科研究专论与可复现仿真代码包，不构成任何医疗建议或投资建议。

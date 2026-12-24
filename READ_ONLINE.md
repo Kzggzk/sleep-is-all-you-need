@@ -1,6 +1,6 @@
 # Sleep Is All You Need
 
-> 🧪 **[在线交互式模拟器（GitHub Pages）](https://kzggzk.github.io/sleep-is-all-you-need/)** ｜ 📄 **[下载 / 阅读 19 页 NeurIPS 排版 PDF（`Sleep_Is_All_You_Need.pdf`）](./Sleep_Is_All_You_Need.pdf)** ｜ 🏠 **[返回仓库主页（`README.md`）](./README.md)** ｜ 🌍 **[English Executive Summary（`SUMMARY_EN.md`）](./SUMMARY_EN.md)**
+> 🧪 **[在线交互式模拟器（独立官网）](https://sleep-is-all-you-need.netlify.app/)** ｜ 📄 **[下载 / 阅读 19 页 NeurIPS 排版 PDF（`Sleep_Is_All_You_Need.pdf`）](./Sleep_Is_All_You_Need.pdf)** ｜ 🏠 **[项目说明（`README.md`）](./README.md)** ｜ 🌍 **[English Executive Summary（`SUMMARY_EN.md`）](./SUMMARY_EN.md)**
 >
 > *Provided proper attribution is provided, KZG Sleep Research hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic, scholarly, or bedtime works.*
 >
@@ -12,11 +12,11 @@
 
 **KZG (口罩哥)**<sup>*</sup>  
 KZG Sleep Research  
-`@KZG6886` · [github.com/Kzggzk/sleep-is-all-you-need](https://github.com/Kzggzk/sleep-is-all-you-need)
+`@KZG6886` · [sleep-is-all-you-need.netlify.app](https://sleep-is-all-you-need.netlify.app/)
 
 </div>
 
-> <sup>*</sup> Solo-author research monograph written from a dark bedroom (<3 lux, 20 °C) while autonomous agents ran overnight tasks. Reproducible Python solver, LaTeX source, and interactive simulator are open-sourced at [https://github.com/Kzggzk/sleep-is-all-you-need](https://github.com/Kzggzk/sleep-is-all-you-need) and [https://kzggzk.github.io/sleep-is-all-you-need/](https://kzggzk.github.io/sleep-is-all-you-need/). Correspondence: `@KZG6886`.
+> <sup>*</sup> Solo-author research monograph written from a dark bedroom (<3 lux, 20 °C) while autonomous agents ran overnight tasks. Reproducible Python solver, LaTeX source, and interactive simulator are open-sourced at [https://sleep-is-all-you-need.netlify.app/](https://sleep-is-all-you-need.netlify.app/). Correspondence: `@KZG6886`.
 
 ---
 
@@ -509,7 +509,7 @@ $$
 
 把尺度拉长到十年、几十年来看，我觉得我在镜头前讲的「大睡理论」越来越站得住脚。现在 AI 写的代码连顶级程序员都看不懂了，物理 AI 也会用人类想不到的方式干活，复杂 UI 迟早过时。过渡期里每天照着九到十小时在床睡足、饮食干净（eat good, sleep well），先把生命总时间 $T$ 拉长。复利叠到后面，你才可能活到年龄逃逸速度、活到下一代模型与脑机接口普及的那天。熬夜卷死在黎明前的人压根没活到开奖时刻。只要睡足了，以后工具肯定越来越简单。当然生活可能会更难，具体难在哪、UBI 到底怎么落、哪一年彻底过线，我现在也不知道，到时候再看。
 
-本文完整 LaTeX 源码、Python 求解器与文献索引公开在 [https://github.com/Kzggzk/sleep-is-all-you-need](https://github.com/Kzggzk/sleep-is-all-you-need)，交互式模拟器可直接访问 [https://kzggzk.github.io/sleep-is-all-you-need/](https://kzggzk.github.io/sleep-is-all-you-need/) 实时拖动参数验证你的 $t^*$。真要复现这套架构，其实不用克隆仓库，也不用等显卡和变压器。今晚十点半前把手机扔出卧室，在终端敲完 `go` 或 `loop` 把夜班交给蜂群。拉上遮光窗帘，踏踏实实睡满八到十小时就行。
+本文完整 LaTeX 源码、Python 求解器、文献索引与交互式模拟器均公开在 [https://sleep-is-all-you-need.netlify.app/](https://sleep-is-all-you-need.netlify.app/)，可直接在线拖动参数验证你的 $t^*$ 并下载完整开源包。真要复现这套架构，其实不用下载源码，也不用等显卡和变压器。今晚十点半前把手机扔出卧室，在终端敲完 `go` 或 `loop` 把夜班交给蜂群。拉上遮光窗帘，踏踏实实睡满八到十小时就行。
 
 ## Acknowledgements
 
