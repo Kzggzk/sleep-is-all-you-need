@@ -1,3 +1,20 @@
+# 📖 《睡一觉就够了》全书开源 · The Full Book Is Now Open Source
+
+**睡一觉就够了 · Sleep Is All You Need**
+作者：KZG（口罩哥） · KZG Sleep Research · 2026
+
+> 硅基昼夜不息，碳基且先安眠。当硅基算力每半年翻倍时，睡眠是碳基人类唯一零成本的跨期看涨期权——本书用 90 篇一手核验文献与确定性跨期模型，算清熬夜这笔账：Harness 时代的算力悬殊，与人类最后的想象力护城河。
+
+📚 **全书目录与逐章全文 → [book/contents.md](./book/contents.md)**
+
+- 自序 ＋ 5 辑 14 章 ＋ 后记 ＋ 附录 A/B/C，全部章节 Markdown 全文在 [book/chapters/](./book/chapters/)，前置页（封面、版权页、献词、目录、插画与图表索引）在 [book/front-matter.md](./book/front-matter.md)
+- 在线交互站（开源求解器与模拟器）：https://sleep-is-all-you-need.netlify.app/
+- 整本印刷版 PDF（286 页，约 11.3 MB）未以单文件入仓；全书内容可直接在本仓 `book/` 逐章阅读、或在在线站阅读，与印刷版同版式的分章 PDF 将补入 `book/pdf/`
+
+**与本仓论文版的关系**：本仓原有内容是同名论文《Sleep Is All You Need》v2.0（19 页、66 篇文献，含模型与代码，见下方）；本书是其商业出版全本（286 页、90 篇文献），新增第二辑「想象力护城河」、第四辑「碳基指挥官手册」、第五辑「长寿经济学」等完整章节。论文版文件完整保留，未做删改。
+
+---
+
 <div align="center">
 
 # Sleep Is All You Need
