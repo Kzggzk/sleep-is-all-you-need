@@ -4,7 +4,7 @@
 
 作者：KZG（口罩哥） · KZG Sleep Research · 2026
 
-**[下载整本 PDF](https://sleep-is-all-you-need.netlify.app/book.pdf)**　A5 印刷版 · 286 页 · 11.3 MB
+**[下载整本 PDF](https://sleep-is-all-you-need.netlify.app/book.pdf)**　A5 印刷版 · 286 页 · 3.24 MB
 
 [GitHub 备用下载](https://github.com/Kzggzk/sleep-is-all-you-need/raw/refs/heads/main/book/Sleep_Is_All_You_Need_Book_Full.pdf) · [在线交互站](https://sleep-is-all-you-need.netlify.app/)
 

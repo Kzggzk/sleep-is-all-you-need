@@ -5,7 +5,7 @@
 
 > 硅基昼夜不息，碳基且先安眠。当硅基算力每半年翻倍时，睡眠是碳基人类唯一零成本的跨期看涨期权——本书用 90 篇一手核验文献与确定性跨期模型，算清熬夜这笔账：Harness 时代的算力悬殊，与人类最后的想象力护城河。
 
-**[免费下载《睡一觉就够了》完整 PDF](https://sleep-is-all-you-need.netlify.app/book.pdf)**　A5 印刷版 · 286 页 · 11.3 MB
+**[免费下载《睡一觉就够了》完整 PDF](https://sleep-is-all-you-need.netlify.app/book.pdf)**　A5 印刷版 · 286 页 · 3.24 MB
 
 [GitHub 备用下载](https://github.com/Kzggzk/sleep-is-all-you-need/raw/refs/heads/main/book/Sleep_Is_All_You_Need_Book_Full.pdf) · [全书目录与逐章阅读](./book/contents.md) · [分章 PDF](./book/pdf/)
 
