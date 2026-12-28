@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sleep Is All You Need (v2.0) — 跨期大睡理论、AI 生产力交汇点与 SleepFormer 架构 | KZG (口罩哥)</title>
-  <meta name="description" content="Sleep Is All You Need (v2.0) by KZG (口罩哥) — 致敬 Vaswani et al. (2017) NeurIPS 2017 经典版式，提出跨期大睡与 AI 生产力交汇最优控制理论及 SleepFormer 生物架构，附实时交互式交汇点模拟器与 66 篇跨学科一手文献库。" />
-  <meta property="og:title" content="Sleep Is All You Need (v2.0) — KZG (口罩哥)" />
-  <meta property="og:description" content="交互式 Sleep–AI 生产力交汇点模拟器 + SleepFormer 生物架构 + 66 篇神经科学与宏观经济学一手文献库。" />
+  <title>睡一觉就够了 · Sleep Is All You Need | KZG（口罩哥）</title>
+  <meta name="description" content="免费下载 KZG（口罩哥）的《睡一觉就够了》286 页完整版 PDF，逐章阅读全书，或查看 19 页同名论文、SleepFormer 架构与睡眠–AI 生产力交汇点模拟器。" />
+  <meta property="og:title" content="《睡一觉就够了》全书下载 · Sleep Is All You Need — KZG（口罩哥）" />
+  <meta property="og:description" content="免费下载 286 页 A5 印刷版 PDF，另附 19 页同名论文和交互式模拟器。" />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -372,6 +372,72 @@
       border-color: var(--crimson);
       background: var(--crimson);
       color: #FFFFFF;
+    }
+
+    .book-download {
+      display: grid;
+      grid-template-columns: 86px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin: 4px 0 20px;
+      padding: 16px 26px;
+      background: var(--paper-tint);
+      border-block: 1px solid var(--rule);
+      scroll-margin-top: 72px;
+    }
+
+    .book-download img {
+      width: 100%;
+      height: auto;
+      box-shadow: 0 1px 2px #31281533, 2px 5px 12px #31281526;
+    }
+
+    .book-download h2 {
+      margin: 0 0 4px -0.5em;
+      font: 700 23px/1.4 var(--font-serif);
+    }
+
+    .book-download p {
+      margin: 0 0 6px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
+    .book-contents {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .book-button {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    .book-button:hover {
+      background: #952e29;
+      border-color: #952e29;
+      color: #fff;
+    }
+
+    @media (max-width: 1040px) {
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .neurips-title-block h1 { font-size: min(8vw, 2.1rem); }
+      .neurips-title-block { padding: 16px 6px; }
+      .author-block { padding: 16px 0; }
+      .book-download {
+        grid-template-columns: min(22vw, 88px) 1fr;
+        gap: 10px 16px;
+        padding: 16px;
+      }
+      .book-download img { grid-row: span 2; }
+      .book-download h2 { font-size: clamp(17px, 5vw, 21px); }
+      .book-download p { font-size: 12px; margin-bottom: 2px; }
+      .book-button { padding: 10px 4px; }
+      .nav-actions .nav-source { display: none; }
     }
 
     /* NeurIPS Indented Abstract */
@@ -1744,8 +1810,9 @@
         <a href="#reproduce">复现与引用</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-pill" href="./sleep-is-all-you-need-source.zip" download>源码包 ↓</a>
-        <a class="nav-pill primary" href="./Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener">PDF 论文</a>
+        <a class="nav-pill nav-source" href="./sleep-is-all-you-need-source.zip" download>源码包 ↓</a>
+        <a class="nav-pill" href="./Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener">论文 PDF</a>
+        <a class="nav-pill primary" href="./book.pdf" download="Sleep_Is_All_You_Need_Book_PrintReady.pdf">下载全书 ↓</a>
       </div>
     </div>
   </header>
@@ -1755,10 +1822,6 @@
     <section class="masthead">
       <div class="container">
         <div class="masthead-sheet">
-          <p class="permission-banner">
-            Provided proper attribution is provided, KZG Sleep Research hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic, scholarly, or bedtime works.
-          </p>
-
           <div class="neurips-title-block">
             <h1>Sleep Is All You Need</h1>
             <p class="masthead-subtitle">睡一觉就够了：跨期大睡战略冬眠、AI 生产力交汇点与 SleepFormer 生物架构</p>
@@ -1776,12 +1839,31 @@
             </div>
           </div>
 
+          <section class="book-download" id="book" aria-labelledby="book-title">
+            <img src="./assets/book-cover.jpg" alt="《睡一觉就够了》封面" width="311" height="440" />
+            <div>
+              <h2 id="book-title">《睡一觉就够了》</h2>
+              <p>A5 印刷版 · 286 页 · 11.3 MB</p>
+              <a class="book-contents" href="https://github.com/Kzggzk/sleep-is-all-you-need/blob/main/book/contents.md" target="_blank" rel="noopener">查看目录与分章 PDF ↗</a>
+            </div>
+            <a href="./book.pdf" download="Sleep_Is_All_You_Need_Book_PrintReady.pdf" class="btn book-button">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              免费下载全书 PDF
+            </a>
+          </section>
+
           <div class="hero-actions">
             <a href="#simulator" class="btn btn-primary">🧪 交互式交汇点模拟器</a>
-            <a href="./Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener" class="btn btn-pdf">📄 下载 / 阅读 19 页 NeurIPS PDF</a>
-            <a href="./READ_ONLINE.md" target="_blank" rel="noopener" class="btn">📖 Markdown 全文版</a>
-            <a href="./sleep-is-all-you-need-source.zip" download class="btn">📦 下载完整开源源码包</a>
+            <a href="./Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener" class="btn btn-pdf">📄 19 页论文 PDF</a>
+            <a href="./READ_ONLINE.md" target="_blank" rel="noopener" class="btn">📖 论文 Markdown 版</a>
+            <a href="./sleep-is-all-you-need-source.zip" download class="btn">📦 下载论文源码包</a>
           </div>
+
+          <p class="permission-banner">
+            Provided proper attribution is provided, KZG Sleep Research hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic, scholarly, or bedtime works.
+          </p>
 
           <div class="abstract-box">
             <h2 class="abstract-heading">Abstract</h2>
@@ -2367,6 +2449,7 @@ pytest -v tests/test_model.py
             MIT Open-Source License · Built with zero external JS frameworks.
           </p>
           <div class="footer-links">
+            <a href="./book.pdf" download="Sleep_Is_All_You_Need_Book_PrintReady.pdf">全书 PDF · 286 页</a>
             <a href="./Sleep_Is_All_You_Need.pdf" target="_blank" rel="noopener">19-Page PDF</a>
             <a href="./sleep-is-all-you-need-source.zip" download>Source Bundle (.zip)</a>
             <a href="./READ_ONLINE.md" target="_blank" rel="noopener">Read Markdown</a>

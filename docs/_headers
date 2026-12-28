@@ -1,0 +1,19 @@
+/book.pdf
+  Content-Type: application/pdf
+  Content-Disposition: attachment; filename="Sleep_Is_All_You_Need_Book_PrintReady.pdf"
+
+/Sleep_Is_All_You_Need.pdf
+  Content-Type: application/pdf
+  Content-Disposition: inline; filename="Sleep_Is_All_You_Need.pdf"
+  X-Content-Type-Options: nosniff
+
+/sleep-is-all-you-need-source.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="sleep-is-all-you-need-source.zip"
+
+/*.md
+  Content-Type: text/plain; charset=utf-8
+
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
